@@ -30,7 +30,7 @@ class TourAPI:
     # ---------------------------------------------------------------- transport
     def _http(self, url):
         req = urllib.request.Request(url, headers={'User-Agent': 'GUNGRI-collector/1.0'})
-        with urllib.request.urlopen(req, timeout=60) as r:
+        with urllib.request.urlopen(req, timeout=30) as r:
             return r.read().decode('utf-8', 'replace')
 
     def _url(self, op, params):

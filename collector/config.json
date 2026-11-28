@@ -3,6 +3,8 @@
   "mobileApp": "GUNGRI",
   "dailyCallBudget": 900,
   "maxDetailsPerRun": 200,
+  "listSeconds": 780,
+  "maxSeconds": 1500,
   "listPagesPerQuery": 3,
   "numOfRows": 100,
   "regions": [
@@ -242,6 +244,6 @@
   ],
   "nameQueriesPerList": {
     "mountain100": 10,
-    "citytour": 60
+    "citytour": 30
   }
 }

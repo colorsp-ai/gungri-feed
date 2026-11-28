@@ -126,10 +126,16 @@ def collect(api, cfg, state, today, max_details, log):
     low = set(cfg.get('lowPriorityRegions', []))
     events = []
     okq = badq = 0
+    T0 = time.time()
+    list_cap = cfg.get('listSeconds', 780)   # 목록·검색 단계 한도(13분) — 넘으면 거기까지만 쓰고 상세로 넘어감
+    def list_over(): return time.time() - T0 > list_cap
     # 1) 장소 목록 (수정일순, 권역 × 유형)
     for regn in cfg['regions']:
         for ct in cfg['placeContentTypes']:
             b = []; buckets.append(b)
+            if list_over():
+                if not any('목록 시간 한도' in x for x in log): log.append('목록 시간 한도 도달 — 남은 권역은 다음 실행에서 확인합니다')
+                buckets_meta.append(regn in low); continue
             for page in range(1, cfg['listPagesPerQuery'] + 1):
                 try:
                     r = api.area_based(ct, regn, page=page, rows=cfg['numOfRows'])
@@ -153,6 +159,7 @@ def collect(api, cfg, state, today, max_details, log):
     # 1-b) 목적형 키워드 검색(유원지·먹자골목·전통시장 …) — 전국. 지방 우선, 수도권은 뒤로
     kw_hits = []; kw_seen = set(); keep_regions = region_labels(cfg)
     for word in cfg.get('keywordQueries', []):
+        if list_over(): break
         for page in range(1, cfg.get('keywordPages', 2) + 1):
             try:
                 r = api.keyword(word, page=page, rows=cfg['numOfRows']); okq += 1
@@ -188,7 +195,11 @@ def collect(api, cfg, state, today, max_details, log):
             pos = int(cur.get(ln, 0)) % len(its)
             per = int((cfg.get('nameQueriesPerList') or {}).get(ln, nq))
             okct = tuple(L.get('ctypes') or ['12', '28'])
+            done_k = 0
             for k in range(min(per, len(its))):
+                if list_over():
+                    log.append('이름 검색 시간 한도 도달 — 남은 이름은 다음 실행에서 이어 찾습니다'); break
+                done_k = k + 1
                 it = its[(pos + k) % len(its)]
                 q = it.get('q') or it['name']
                 try:
@@ -208,7 +219,7 @@ def collect(api, cfg, state, today, max_details, log):
                         continue  # 이름이 같은 다른 지역의 산은 받지 않음
                     if seen.get(cid) != mt:
                         kw_seen.add(cid); kw_hits.append(('PLACE', cid, ct, mt, False))
-            cur[ln] = (pos + per) % len(its)
+            cur[ln] = (pos + (done_k if done_k else 0)) % len(its)
     kw_hits.sort(key=lambda x: x[4])  # 지방(False) 먼저
     # 2) 행사 (오늘 이후 시작 또는 진행 중)
     start = (today - datetime.timedelta(days=30)).strftime('%Y%m%d')
@@ -252,9 +263,9 @@ def collect(api, cfg, state, today, max_details, log):
     # 3) 상세 (common + intro + image = 3건/항목)
     out = {'PLACE': [], 'EVENT': []}
     done = 0
-    t0 = time.time(); fails = 0
+    t0 = T0; fails = 0
     for kind, cid, ct, mt in todo[:max_details]:
-        if time.time() - t0 > cfg.get('maxSeconds', 1080):  # 워크플로 제한(30분) 전에 멈추고 지금까지 받은 것을 저장
+        if time.time() - t0 > cfg.get('maxSeconds', 1500):  # 워크플로 제한(30분) 전에 멈추고 지금까지 받은 것을 저장
             log.append('시간 한도 도달 — 남은 항목은 다음 실행에서 이어 받습니다'); break
         if fails >= 8:
             log.append('연속 실패 8회 — 서버가 불안정해 중단하고 지금까지 받은 것을 저장합니다'); break
