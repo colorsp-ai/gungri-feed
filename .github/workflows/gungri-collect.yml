@@ -11,7 +11,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,6 +22,7 @@ jobs:
       - name: 단위 시험
         run: python -m unittest collector.test_collector
       - name: 수집
+        timeout-minutes: 35     # 코드 안의 시간 한도(25분)가 먼저 작동 — 이건 최후의 안전장치
         env:
           TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
         run: python -m collector.run --out feed
