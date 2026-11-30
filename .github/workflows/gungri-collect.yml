@@ -53,12 +53,31 @@ jobs:
         env:
           DURUNUBI_KEY: ${{ secrets.DURUNUBI_KEY }}
         run: python -m collector.durunubi --out feed
+      - name: 피드 1차 저장(핵심 수집 결과 — 뒤 단계가 취소돼도 남김)
+        run: |
+          git config user.name  "gungri-collector"
+          git config user.email "gungri-collector@users.noreply.github.com"
+          git add feed/gungri_feed.json feed/state.json
+          if [ -f feed/gungri_jobs.json ]; then git add feed/gungri_jobs.json; fi
+          if [ -f feed/gungri_orgs.json ]; then git add feed/gungri_orgs.json; fi
+          if [ -f feed/gungri_trails.json ]; then git add feed/gungri_trails.json feed/trails_state.json; fi
+          if [ -f feed/gungri_keywords.json ]; then git add feed/gungri_keywords.json feed/kw_state.json; fi
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "feed: $(date -u +%F) 자동 수집"
+          # 수집하는 동안 저장소가 바뀌었으면(직접 올린 파일 등) 최신을 받아 이 결과를 위에 얹고 다시 저장
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            echo "저장 재시도 $i"; git rebase --abort 2>/dev/null; sleep 5
+          done
+          echo "저장 실패"; exit 1
       - name: AI 키워드 붙이기(장소 소개 글 → 단풍·야경 같은 키워드)
+        timeout-minutes: 20
         continue-on-error: true   # 실패해도 다른 수집·저장에는 영향 없음 · 하루 최대 250곳만 처리해 비용을 막음
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python -m collector.keywords --out feed
       - name: 피드 저장(바뀐 경우만)
+        if: ${{ !cancelled() }}
         run: |
           git config user.name  "gungri-collector"
           git config user.email "gungri-collector@users.noreply.github.com"
