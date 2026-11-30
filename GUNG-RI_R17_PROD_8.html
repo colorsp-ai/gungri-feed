@@ -25093,7 +25093,7 @@ function sendPlaceReq(){
   else if(a==='tour')openTour(t.getAttribute('data-id'));
   else if(a==='sido'){LS.sido=t.getAttribute('data-v')||'';openList({sido:LS.sido});}
   else if(a==='senior'){LS.senior=!LS.senior;openList({sido:LS.sido});}
-  else if(a==='go'){var k=t.getAttribute('data-k'),id=t.getAttribute('data-id');close();try{if(k==='e'&&W.guriOpenEventDetail)W.guriOpenEventDetail(id);else if(W.guriOpenPlaceDetail)W.guriOpenPlaceDetail(id);}catch(e){}}
+  else if(a==='go'){var k=t.getAttribute('data-k'),id=t.getAttribute('data-id');close();setTimeout(function(){try{if(W.guriGo)W.guriGo(k==='e'?'EVENT_DETAIL':'PLACE_DETAIL',{id:id});else if(k==='e'&&W.guriOpenEventDetail)W.guriOpenEventDetail(id);else if(W.guriOpenPlaceDetail)W.guriOpenPlaceDetail(id);}catch(e){}},450);}
  },true);
  D.addEventListener('input',function(e){if(e.target&&e.target.id==='tcQ'){LS.q=e.target.value;refreshList();}},true);
  (W.guriOverlayBacks=W.guriOverlayBacks||[]).push(function(){if(box()){close();return true;}return false;});
@@ -25475,7 +25475,7 @@ if(W.GuriHooks&&W.GuriHooks.add)W.GuriHooks.add(go);setInterval(go,1500);go();})
   else if(a==='time'){LS.t=t.getAttribute('data-v')||'';LS.n=30;openList();}
   else if(a==='sido'){LS.s=t.getAttribute('data-v')||'';LS.n=30;openList();}
   else if(a==='more'){LS.n+=30;refresh();}
-  else if(a==='go'){var pid=t.getAttribute('data-id');close();try{if(W.guriOpenPlaceDetail)W.guriOpenPlaceDetail(pid);}catch(e){}}
+  else if(a==='go'){var pid=t.getAttribute('data-id');close();setTimeout(function(){try{if(W.guriGo)W.guriGo('PLACE_DETAIL',{id:pid});else if(W.guriOpenPlaceDetail)W.guriOpenPlaceDetail(pid);}catch(e){}},450);}   /* 화면을 닫을 때 생기는 '뒤로 가기'가 끝난 뒤 이동 */
  },true);
  D.addEventListener('input',function(e){if(e.target&&e.target.id==='rtQ'){LS.q=e.target.value;LS.n=30;refresh();}},true);
  (W.guriOverlayBacks=W.guriOverlayBacks||[]).push(function(){if(box()){close();return true;}return false;});
