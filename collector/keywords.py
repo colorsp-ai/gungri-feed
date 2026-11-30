@@ -65,12 +65,12 @@ PROMPT = """당신은 한국 시니어 여행 앱의 장소 분류 담당입니�
 def call_api(prompt, key, model, fetch=None):
     body = json.dumps({'model': model, 'max_tokens': 3000, 'messages': [{'role': 'user', 'content': prompt}]}).encode('utf-8')
     last = None
-    for n in range(4):
+    for n in range(3):
         try:
             if fetch:
                 return fetch(prompt)
             req = urllib.request.Request(URL, data=body, headers={'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=60) as r:
                 d = json.loads(r.read().decode('utf-8'))
             return ''.join(b.get('text', '') for b in d.get('content', []) if b.get('type') == 'text')
         except Exception as e:
@@ -130,7 +130,10 @@ def run(places, state, out_items, key, c, fetch=None):
     todo = [p for p in places if state.get(p['id']) != digest(p) and has_text(p)]
     todo = todo[:int(c['maxPerRun'])]
     done = 0
+    t0 = time.time(); cap = float(c.get('maxSeconds', 600))   # 시간 한도: 넘으면 거기까지 저장하고 끝낸다(다음 실행이 이어서)
     for i in range(0, len(todo), int(c['batch'])):
+        if time.time() - t0 > cap:
+            print(f'  시간 한도 {int(cap)}초 도달 — {done}곳까지 저장하고 마칩니다(나머지는 다음 실행)', file=sys.stderr); break
         chunk = todo[i:i + int(c['batch'])]
         prompt = PROMPT + '\n\n'.join(f'[id={p["id"]}]\n{text_of(p)}' for p in chunk)
         try:
@@ -143,6 +146,7 @@ def run(places, state, out_items, key, c, fetch=None):
                 continue
             out_items[p['id']] = clean(e, text_of(p))
             state[p['id']] = digest(p); done += 1
+        print(f'  진행 {done}/{len(todo)} · {int(time.time() - t0)}초', flush=True)
     return done, len(todo)
 
 
