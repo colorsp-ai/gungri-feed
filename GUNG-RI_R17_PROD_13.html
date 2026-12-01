@@ -21680,18 +21680,56 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
  function mic(){var SR=W.SpeechRecognition||W.webkitSpeechRecognition;
   if(!SR){bot('이 폰의 브라우저에서는 말하기를 쓸 수 없어요. 글자로 써서 보내 주세요.');return;}
   if((W.isSecureContext===false||W.location.protocol!=='https:')){bot('지금은 파일로 열어 둔 화면이라 마이크를 쓸 수 없어요. 인터넷 주소(https)로 열면 마이크가 켜져요. 그때까지는 글자로 써서 보내 주세요.');return;}
-  if(G.micOn){G.micOn=false;G.listening=false;try{G.rec&&G.rec.stop();}catch(e){}paintBar();return;}
-  /* 한 번 켜면 계속 듣는다(말할 때마다 허락창이 뜨지 않게). 다시 누르거나 창을 닫으면 꺼진다. */
-  try{var r=new SR();r.lang='ko-KR';r.continuous=true;r.interimResults=false;r.maxAlternatives=1;G.rec=r;G.micOn=true;G.listening=true;G.micErr=0;
+  if(G.micOn){
+   G.micOn=false;G.listening=false;
+   if(G.sendTimer){clearTimeout(G.sendTimer);G.sendTimer=null;}
+   G.buf='';
+   try{G.rec&&G.rec.abort();}catch(e){}
+   paintBar();return;
+  }
+  try{
+   var r=new SR();r.lang='ko-KR';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+   G.rec=r;G.micOn=true;G.listening=true;G.micErr=0;G.buf='';
    r.onresult=function(e){
-    if(W.speechSynthesis&&W.speechSynthesis.speaking)return;
-    for(var i=e.resultIndex;i<e.results.length;i++){var x=e.results[i];if(!x.isFinal)continue;var t=x[0]&&x[0].transcript?String(x[0].transcript).trim():'';if(t){G.micErr=0;send(t);}}};
+    if(G.speaking||(G.muteUntil&&Date.now()<G.muteUntil)||(W.speechSynthesis&&W.speechSynthesis.speaking))return;
+    var finalAdd='',interim='';
+    for(var i=e.resultIndex;i<e.results.length;i++){
+     var x=e.results[i],txt=x[0]&&x[0].transcript?String(x[0].transcript).trim():'';
+     if(!txt)continue;
+     if(x.isFinal)finalAdd+=(finalAdd?' ':'')+txt;
+     else interim+=(interim?' ':'')+txt;
+    }
+    if(finalAdd)G.buf=(G.buf?G.buf+' ':'')+finalAdd;
+    var preview=(G.buf+(interim?(G.buf?' ':'')+interim:'')).trim();
+    var inp=D.getElementById('ggIn');if(inp&&preview)inp.value=preview;
+    if(!preview)return;
+    G.micErr=0;
+    if(G.sendTimer)clearTimeout(G.sendTimer);
+    var waitMs=(G.mode==='wc')?400:1500;
+    G.sendTimer=setTimeout(function(){
+     var toSend=(G.buf||preview).trim();
+     G.buf='';G.sendTimer=null;
+     var inp2=D.getElementById('ggIn');if(inp2)inp2.value='';
+     if(toSend&&!G.speaking&&!(G.muteUntil&&Date.now()<G.muteUntil)){
+      try{r.abort();}catch(err){}
+      send(toSend);
+     }
+    },waitMs);
+   };
    r.onerror=function(e){var c=e&&e.error;
     if(c==='no-speech'||c==='aborted')return;
     if(c==='not-allowed'||c==='service-not-allowed'){G.micOn=false;G.listening=false;paintBar();bot((W.isSecureContext===false||W.location.protocol!=='https:')?'파일로 연 화면에서는 마이크를 쓸 수 없어요. 인터넷 주소(https)로 열어 주세요.':'마이크를 쓸 수 있게 허락해 주세요. 카카오톡 같은 앱 안의 화면에서는 매번 물어볼 수 있어요. 크롬에서 열면 한 번만 허락하면 돼요.');return;}
     G.micErr=(G.micErr||0)+1;if(G.micErr>=3){G.micOn=false;G.listening=false;paintBar();bot('잘 못 들었어요. 마이크를 다시 눌러 주세요.');}};
-   r.onend=function(){if(G.micOn&&G.open&&(G.micErr||0)<3){setTimeout(function(){if(G.micOn&&G.open){try{r.start();}catch(x){G.micOn=false;G.listening=false;paintBar();}}},250);}else{G.listening=false;G.micOn=false;paintBar();}};
-   r.start();paintBar();}catch(e){G.micOn=false;G.listening=false;paintBar();bot('말하기를 시작하지 못했어요. 글자로 써서 보내 주세요.');}}
+   r.onend=function(){
+    if(G.micOn&&G.open&&!G.speaking&&(G.micErr||0)<3){
+     var delay=(G.muteUntil&&Date.now()<G.muteUntil)?Math.max(300,G.muteUntil-Date.now()):350;
+     setTimeout(function(){if(G.micOn&&G.open&&!G.speaking){try{r.start();}catch(x){G.micOn=false;G.listening=false;paintBar();}}},delay);
+    }else if(!G.speaking){G.listening=false;G.micOn=false;paintBar();}
+   };
+   if(!G.speaking)r.start();
+   paintBar();
+  }catch(e){G.micOn=false;G.listening=false;paintBar();bot('말하기를 시작하지 못했어요. 글자로 써서 보내 주세요.');}
+ }
  /* ---------- 화면 ---------- */
  var st=D.createElement('style');st.textContent='#grGl{position:fixed;inset:0;z-index:2147483000;background:#f4f7f6;display:flex;flex-direction:column;font-size:18px;color:#1f2a30}'+
   '#grGl .h{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0f6b45;color:#fff}#grGl .h b{flex:1;font-size:20px}#grGl .h .hv{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff}#grGl .h button{background:#fff;color:#0f6b45;border:0;border-radius:12px;padding:10px 14px;font-size:16px;font-weight:700;min-height:44px}'+
@@ -23461,7 +23499,30 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
  function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
  function me(){try{return W.me();}catch(e){return {};}}
  function perm(){try{return W.perm();}catch(e){return '';}}
- function say(t){try{W.toast(t);}catch(e){}}
+function say(t){
+  if(!G.speak||!W.speechSynthesis||!W.SpeechSynthesisUtterance)return;
+  try{
+   G.speaking=true;
+   G.muteUntil=Date.now()+15000;
+   if(G.sendTimer){clearTimeout(G.sendTimer);G.sendTimer=null;}
+   G.buf='';
+   if(G.rec){try{G.rec.abort();}catch(e){}}
+   W.speechSynthesis.cancel();
+   var u=new W.SpeechSynthesisUtterance(String(t).replace(/[“”]/g,''));
+   u.lang='ko-KR';u.rate=0.95;
+   var done=function(){
+    G.speaking=false;
+    G.muteUntil=Date.now()+800;
+    if(G.micOn&&G.open){
+     setTimeout(function(){
+      if(G.micOn&&G.open&&!G.speaking&&G.rec){try{G.rec.start();}catch(e){}}
+     },850);
+    }
+   };
+   u.onend=done;u.onerror=done;
+   W.speechSynthesis.speak(u);
+  }catch(e){G.speaking=false;G.muteUntil=0;}
+ }
  function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
  function set(k,v){try{localStorage.setItem(k,v);}catch(e){}}
  var CATTAB={NORMAL:'t',REGULAR:'m',EDU:'e',SOCIAL:'c',VOL:'v'},TABCAT={t:'NORMAL',m:'REGULAR',e:'EDU',c:'SOCIAL',v:'VOL'};
