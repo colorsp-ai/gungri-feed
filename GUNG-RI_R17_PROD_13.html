@@ -25657,4 +25657,282 @@ if(W.GuriHooks&&W.GuriHooks.add)W.GuriHooks.add(go);setInterval(go,1500);go();})
  W.guriTrails={list:openList,open:function(id){load().then(function(){openRoute(id);});},count:function(){return ALL?ALL.length:0;},ask:askMin,ctx:ctx,forPlace:function(id){return routesFor(id);},data:function(){return ALL;}};
 })();
 </script>
+<!-- ===== 궁리 AI 도우미 (2-Track + 팩트 연동) ===== -->
+<style id="gungri-ai-css">
+  #grAiFab {
+    position: fixed; right: 16px; bottom: 84px; z-index: 95;
+    background: linear-gradient(145deg, #173957, #0B2237); color: #F0D996;
+    border: 2px solid #C79228; border-radius: 999px;
+    padding: 12px 18px; font-size: 16px; font-weight: 800;
+    box-shadow: 0 6px 20px rgba(11,34,55,.28); cursor: pointer;
+    display: flex; align-items: center; gap: 7px; font-family: inherit;
+  }
+  #grAiDim {
+    position: fixed; inset: 0; z-index: 120; background: rgba(10,20,35,.55);
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  #grAiDim.on { display: flex; }
+  #grAiBox {
+    width: 100%; max-width: 560px; height: 82vh; max-height: 760px;
+    background: #F7F4EC; border-radius: 18px 18px 0 0;
+    display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 -10px 36px rgba(0,0,0,.22);
+  }
+  .grai-head {
+    background: #173957; color: #fff; padding: 14px 16px;
+    display: flex; align-items: center; gap: 10px; border-bottom: 3px solid #C79228;
+  }
+  .grai-head b { font-size: 18px; flex: 1; }
+  .grai-close {
+    background: rgba(255,255,255,.15); border: none; color: #fff;
+    border-radius: 999px; padding: 6px 13px; font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  .grai-body {
+    flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .grai-msg { display: flex; flex-direction: column; max-width: 86%; }
+  .grai-msg.user { align-self: flex-end; align-items: flex-end; }
+  .grai-msg.bot { align-self: flex-start; align-items: flex-start; }
+  .grai-bub {
+    padding: 12px 15px; border-radius: 16px; font-size: 16.5px; line-height: 1.6;
+    word-break: break-word; white-space: pre-wrap;
+  }
+  .grai-msg.user .grai-bub { background: #F5DF9E; color: #1C2730; border-bottom-right-radius: 4px; }
+  .grai-msg.bot .grai-bub { background: #fff; color: #1C2730; border: 1px solid #DDD6C8; border-bottom-left-radius: 4px; }
+  .grai-acts { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+  .grai-actbtn {
+    background: #173957; color: #fff; border: none; border-radius: 10px;
+    padding: 9px 13px; font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  .grai-foot {
+    background: #fff; border-top: 1px solid #DDD6C8; padding: 10px;
+    display: flex; gap: 8px; align-items: center;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+  .grai-foot input {
+    flex: 1; min-height: 48px; border: 1.5px solid #D5CEC1; border-radius: 999px;
+    padding: 10px 15px; font-size: 16.5px;
+  }
+  .grai-mic {
+    min-width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #D5CEC1;
+    background: #F7F4EC; font-size: 20px; cursor: pointer; flex-shrink: 0;
+  }
+  .grai-mic.rec { background: #B64336; color: #fff; border-color: #B64336; }
+  .grai-send {
+    min-height: 48px; padding: 0 18px; border-radius: 999px; border: none;
+    background: #C79228; color: #1C2730; font-size: 16px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+  }
+  .grai-send:disabled { background: #D4D0C8; color: #777; }
+</style>
+
+<button id="grAiFab" type="button" aria-label="궁리 AI 대화 열기">✨ 궁리 AI</button>
+
+<div id="grAiDim" role="dialog" aria-modal="true">
+  <div id="grAiBox">
+    <div class="grai-head">
+      <b>✨ 궁리 AI 도우미</b>
+      <button id="grAiClose" class="grai-close" type="button">닫기</button>
+    </div>
+    <div id="grAiBody" class="grai-body"></div>
+    <div class="grai-foot">
+      <button id="grAiMic" class="grai-mic" type="button" title="음성으로 말하기">🎤</button>
+      <input id="grAiInput" type="text" placeholder="가볼 곳, 모임, 날씨 뭐든 물어보세요" autocomplete="off">
+      <button id="grAiSend" class="grai-send" type="button">보내기</button>
+    </div>
+  </div>
+</div>
+
+<script id="gungri-ai-script">
+(function () {
+  "use strict";
+  var ENDPOINT = "https://gvzpdexgpaudnfncpxcs.supabase.co/functions/v1/gungri-ai";
+  var fab = document.getElementById("grAiFab");
+  var dim = document.getElementById("grAiDim");
+  var closeBtn = document.getElementById("grAiClose");
+  var bodyEl = document.getElementById("grAiBody");
+  var inputEl = document.getElementById("grAiInput");
+  var sendBtn = document.getElementById("grAiSend");
+  var micBtn = document.getElementById("grAiMic");
+
+  var history = [];
+  var sending = false;
+  var greeted = false;
+
+  function addMsg(role, text, actions) {
+    var wrap = document.createElement("div");
+    wrap.className = "grai-msg " + (role === "user" ? "user" : "bot");
+
+    var bub = document.createElement("div");
+    bub.className = "grai-bub";
+    bub.textContent = text;
+    wrap.appendChild(bub);
+
+    if (actions && actions.length) {
+      var actWrap = document.createElement("div");
+      actWrap.className = "grai-acts";
+      actions.forEach(function (a) {
+        if (!a || !a.label || !a.type || !a.target) return;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "grai-actbtn";
+        b.textContent = a.label + " →";
+        b.onclick = function () { runGungriAction(a.type, a.target); };
+        actWrap.appendChild(b);
+      });
+      wrap.appendChild(actWrap);
+    }
+
+    bodyEl.appendChild(wrap);
+    bodyEl.scrollTop = bodyEl.scrollHeight;
+    return wrap;
+  }
+
+  // 궁리 PROD_13 네이티브 화면 이동 연결
+  function runGungriAction(type, target) {
+    dim.classList.remove("on");
+    var attr = type === "go" ? "data-go" : type === "uv" ? "data-uv" : type === "act" ? "data-act" : "";
+    if (!attr) return;
+    var tmp = document.createElement("button");
+    tmp.setAttribute(attr, String(target));
+    tmp.style.display = "none";
+    document.body.appendChild(tmp);
+    tmp.click();
+    tmp.remove();
+  }
+
+  // 현재 로그인 회원 및 앱 내 실제 모임/가볼 곳 데이터 추출
+  function buildPayload(message) {
+    var u = {};
+    var p = {};
+    var spots = [];
+    var meets = [];
+    var userKey = "guest";
+
+    try {
+      if (typeof me === "function") {
+        var m = me();
+        userKey = (m && m.id) ? m.id : "guest";
+        var age = m && m.born ? (new Date().getFullYear() - m.born) : null;
+        u = {
+          name: m.n || "회원",
+          ageGroup: age ? (Math.floor(age / 10) * 10 + "대") : "5070",
+          region: m.reg || "경기 구리",
+          activityLevel: m.lv || 2,
+          interests: m.tags || [],
+          wantToLearn: m.want || []
+        };
+      }
+      if (typeof pref === "function") {
+        p = pref() || {};
+        u.walkLimit = p.walk || "40분";
+        u.preferTime = p.time || [];
+      }
+      if (typeof SPOTS !== "undefined" && Array.isArray(SPOTS)) {
+        var sList = SPOTS.slice();
+        if (typeof accessOf === "function") {
+          sList.sort(function (a, b) { return accessOf(a).km - accessOf(b).km; });
+        }
+        spots = sList.slice(0, 10).map(function (s) {
+          return { id: s.id, name: s.n, area: (s.ar || "") + " " + (s.r || ""), lv: s.lv, parking: s.pk, note: s.c || "" };
+        });
+      }
+      if (typeof MEET !== "undefined" && Array.isArray(MEET)) {
+        meets = MEET.filter(function (x) {
+          var ok = typeof isOpenMeet === "function" ? isOpenMeet(x) : x.status === "OPEN";
+          var fut = typeof futureMeet === "function" ? futureMeet(x) : true;
+          return ok && fut;
+        }).slice(0, 10).map(function (x) {
+          return {
+            id: x.id,
+            cat: typeof CAT === "function" ? CAT(x.cat) : x.cat,
+            title: x.title,
+            place: x.place,
+            date: x.date || x.days || "",
+            price: x.price || 0,
+            lv: x.lv
+          };
+        });
+      }
+    } catch (e) {}
+
+    return {
+      message: message,
+      history: history.slice(-6),
+      userContext: u,
+      gungriData: { nearbySpots: spots, openMeets: meets },
+      userKey: userKey
+    };
+  }
+
+  async function sendMessage() {
+    var txt = (inputEl.value || "").trim();
+    if (!txt || sending) return;
+    sending = true;
+    sendBtn.disabled = true;
+    inputEl.value = "";
+
+    addMsg("user", txt);
+    var loadingNode = addMsg("bot", "잠시만요, 궁리해 보고 있어요...");
+
+    try {
+      var res = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(buildPayload(txt))
+      });
+      var data = await res.json();
+      loadingNode.remove();
+
+      var reply = (data && data.reply) ? data.reply : "죄송해요, 잠시 답변을 가져오지 못했어요.";
+      addMsg("bot", reply, data && data.actions ? data.actions : []);
+
+      history.push({ role: "user", text: txt });
+      history.push({ role: "model", text: reply });
+      if (history.length > 12) history = history.slice(-12);
+    } catch (err) {
+      loadingNode.remove();
+      addMsg("bot", "네트워크 연결이 잠시 불안정해요. 잠시 후 다시 말씀해 주세요.");
+    } finally {
+      sending = false;
+      sendBtn.disabled = false;
+      inputEl.focus();
+    }
+  }
+
+  // 열기 / 닫기
+  fab.onclick = function () {
+    dim.classList.add("on");
+    if (!greeted) {
+      greeted = true;
+      var uname = (typeof me === "function" && me() && me().n && !me().guest) ? me().n + " 님, " : "";
+      addMsg("bot", uname + "안녕하세요! 가까운 가볼 곳이나 모임, 오늘 날씨처럼 궁금한 걸 편하게 물어보세요.");
+    }
+    setTimeout(function () { inputEl.focus(); }, 100);
+  };
+  closeBtn.onclick = function () { dim.classList.remove("on"); };
+  dim.onclick = function (e) { if (e.target === dim) dim.classList.remove("on"); };
+
+  sendBtn.onclick = sendMessage;
+  inputEl.onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); sendMessage(); } };
+
+  // 음성 입력 (지원 브라우저)
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    micBtn.style.display = "none";
+  } else {
+    var recog = new SR();
+    recog.lang = "ko-KR";
+    recog.interimResults = false;
+    micBtn.onclick = function () {
+      try { micBtn.classList.add("rec"); recog.start(); } catch (e) {}
+    };
+    recog.onresult = function (ev) {
+      var said = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+      if (said) { inputEl.value = said; sendMessage(); }
+    };
+    recog.onend = function () { micBtn.classList.remove("rec"); };
+    recog.onerror = function () { micBtn.classList.remove("rec"); };
+  }
+})();
+</script>
 </body></html>
