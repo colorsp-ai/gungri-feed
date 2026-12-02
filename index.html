@@ -22313,7 +22313,7 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
   (sess()?C()._fresh().catch(function(){}):Promise.resolve()).then(go).then(function(l){
    l=l||[];if(F.scope==='all')l=l.filter(function(p){return p.visibility==='ALL'||p.user_id===uid();});
    var ids=l.map(function(p){return p.id;});
-   return Promise.all([ids.length?raw('/today_reacts?select=post_id,user_id,kind&post_id=in.('+ids.join(',')+')&limit=2000'):[],
+   return Promise.all([(ids.length&&uid())?raw('/today_reacts?select=post_id,user_id,kind&post_id=in.('+ids.join(',')+')&limit=2000'):[],
     raw('/profiles?select=id,nickname&limit=500').catch(function(){return [];})]).then(function(r){
     F.posts=l;F.nick={};(r[1]||[]).forEach(function(p){F.nick[p.id]=p.nickname;});
     F.reacts={};F.mine={};(r[0]||[]).forEach(function(x){var o=F.reacts[x.post_id]=F.reacts[x.post_id]||{COOL:0,CHEER:0,ME2:0};o[x.kind]=(o[x.kind]||0)+1;if(x.user_id===uid())F.mine[x.post_id+'|'+x.kind]=1;});});
