@@ -22064,7 +22064,7 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
    return '<figure class="gcm-f"><img data-gcm-img="1" loading="lazy" alt="회원이 올린 사진" src="'+esc(pub(p.storage_path))+'"><figcaption>'+esc(p.caption||'')+
     (ok?'':' <b class="gcm-w">확인 대기 중 (나만 보여요)</b>')+(c.nick[p.user_id]?'<i> · '+esc(c.nick[p.user_id])+'</i>':'')+
     (mine&&!ok?' <button type="button" class="gcm-x" data-gcm="delp" data-id="'+esc(p.id)+'" data-path="'+esc(p.storage_path)+'">지우기</button>':'')+'</figcaption></figure>';}).join('');
-  var st=c.stories.map(function(s){return '<div class="gcm-s">“'+esc(s.body)+'”<i> — '+esc(c.nick[s.user_id]||'궁리회원')+'</i></div>';}).join('');
+  var st=c.stories.map(function(s){var ok=!s.status||s.status==='OK',own=u&&s.user_id===u;return '<div class="gcm-s">“'+esc(s.body)+'”<i> — '+esc(c.nick[s.user_id]||'궁리회원')+'</i>'+(ok?'':' <b class="gcm-w">신고로 숨겨졌어요 (나만 보여요)</b>')+(u&&!own&&ok?' <button type="button" class="gcm-x" data-gcm="rstory" data-id="'+esc(s.id)+'">신고</button>':'')+'</div>';}).join('');
   var write=u?'<div class="gcm-row"><button type="button" class="gcm-b" data-gcm="photo">📷 사진 올리기</button><button type="button" class="gcm-b gcm-g" data-gcm="story">✍ 이야기 쓰기</button></div>'+
     '<div class="gcm-sm">내가 찍은 사진만 올려 주세요. 얼굴이 크게 나온 사진은 그분의 동의가 있어야 해요. 운영진이 확인하면 모두에게 보여요.</div>':
     '<div class="gcm-row"><button type="button" class="gcm-b gcm-g" data-gcm="login">로그인하고 사진·이야기 남기기</button></div>';
@@ -22085,6 +22085,8 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
  function story(type,id){var k=type+'|'+id,s=sess();if(!s)return;var t=W.prompt?W.prompt('이야기를 적어 주세요 (500자까지)\n예) 가을엔 해 질 무렵이 제일 좋아요',''):'';
   t=String(t||'').trim();if(!t)return;say(k,'올리는 중…');
   C()._rest('/member_stories',{method:'POST',body:{user_id:s.uid,target_type:type,target_id:String(id),body:t.slice(0,500)},prefer:'return=minimal'}).then(function(){CACHE[k]=null;load(type,id);say(k,'이야기를 남겼어요.');},function(e){say(k,human(e));});}
+ function rstory(type,id,sid){var k=type+'|'+id,s=sess();if(!s||!sid)return;if(W.confirm&&!W.confirm('이 이야기를 신고할까요?\n여러 분이 신고하면 자동으로 숨겨지고, 운영진이 살펴봐요.'))return;
+  C()._rest('/member_story_reports?on_conflict=story_id,user_id',{method:'POST',body:{story_id:sid,user_id:s.uid},prefer:'resolution=ignore-duplicates,return=minimal'}).then(function(){CACHE[k]=null;load(type,id);say(k,'신고했어요. 여러 분이 신고하면 자동으로 숨겨지고 운영진이 살펴볼게요.');},function(e){say(k,human(e));});}
  function delp(type,id,pid,path){var k=type+'|'+id,s=sess();if(!s||!W.confirm('이 사진을 지울까요?'))return;
   C()._rest('/member_photos?id=eq.'+encodeURIComponent(pid),{method:'DELETE'}).then(function(){CACHE[k]=null;load(type,id);say(k,'지웠어요.');PEND=null;},function(e){say(k,human(e));});}
  /* ---- 운영진 ---- */
@@ -22119,6 +22121,7 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
   if(a==='login'){C().open('in');}
   else if(a==='photo'){var inp=D.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=function(){if(inp.files&&inp.files[0])upload(type,id,nm,inp.files[0]);};inp.click();}
   else if(a==='story')story(type,id);
+  else if(a==='rstory')rstory(type,id,b.getAttribute('data-id'));
   else if(a==='delp')delp(type,id,b.getAttribute('data-id'),b.getAttribute('data-path'));
   else if(a==='review')openReview();
   else if(a==='rclose'){var e=D.getElementById('grRv');if(e)e.style.display='none';try{W.render();}catch(x){}}
