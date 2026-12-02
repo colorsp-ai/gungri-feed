@@ -21421,7 +21421,12 @@ body.guri-r14-input-focus #v2992DevRoleBtn,body.guri-r14-input-focus #v2999QaBtn
   u.onend=done;u.onerror=done;
   var guard=function(){if(id!==TTSID)return;if(W.speechSynthesis.speaking){G.sf=setTimeout(guard,800);return;}done();};
   clearTimeout(G.sf);G.sf=setTimeout(guard,1500+txt.length*250);
-  W.speechSynthesis.speak(u);}catch(e){G.paused=false;}}
+  try{var vs=W.speechSynthesis.getVoices()||[],kv=vs.filter(function(x){return /^ko/i.test(x.lang||'');})[0];if(kv)u.voice=kv;}catch(e){}
+  u.volume=1;var started=false;u.onstart=function(){started=true;};
+  var go=function(){if(id!==TTSID)return;try{W.speechSynthesis.resume();}catch(e){}try{W.speechSynthesis.speak(u);}catch(e){}
+   setTimeout(function(){if(id!==TTSID||started||(W.speechSynthesis&&W.speechSynthesis.speaking))return;
+    if(!G.noVoice){G.noVoice=1;try{G.msgs.push({w:'bot',t:'이 화면에서는 소리가 나오지 않아요. 크롬이나 삼성 인터넷으로 열면 목소리로 들을 수 있어요. 글로는 계속 대화할 수 있어요.',cards:null,chips:null});paint();}catch(e){}}},3500);};
+  setTimeout(go,G.micOn?350:60);}catch(e){G.paused=false;}}
  function normT(s){return String(s||'').replace(/[^가-힣A-Za-z0-9]/g,'').toLowerCase();}
  function lastBotT(){for(var i=G.msgs.length-1;i>=0;i--)if(G.msgs[i].w==='bot')return G.msgs[i].t;return '';}
  function isEcho(t){var a=normT(t),b=normT(lastBotT());return a.length>=4&&b.length>0&&b.indexOf(a)>=0;}
@@ -21709,6 +21714,7 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
   bot(note+'【 '+b+' 】\n이번엔 '+startText(s.last)+'(으)로 시작하는 말이에요.',{chips:[{k:'hint',t:'힌트 주세요'},{k:'wcq',t:'그만할래요'}]});
  }
  function send(text){text=String(text==null?'':text).trim();if(!text)return;
+  if(!G.unl&&W.speechSynthesis&&W.SpeechSynthesisUtterance){G.unl=1;try{var z0=new W.SpeechSynthesisUtterance(' ');z0.volume=0;W.speechSynthesis.speak(z0);}catch(e){}}
   if(G.mode==='wc'&&G.wc&&!G.wc.over){if(G.wc.kk)kkTurn(text);else wcTurn(text);return;}
   me(text);intent(text);}
  /* ---------- 말하기(마이크) ---------- */
