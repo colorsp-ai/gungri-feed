@@ -21581,16 +21581,25 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
   (W.discEvents?W.discEvents():[]).forEach(function(e){var s0=String(W.discEventStart(e)||'').slice(0,10),en=String(e.end||e.end_date||s0).slice(0,10);if(!s0||en<a||s0>z)return;var d=null;try{d=W.discDist(e);}catch(x){}var km=d&&isFinite(d.km)&&d.km<900?Math.round(d.km*10)/10:null;if(km!=null&&km>80)return;o.push({id:e.event_id||e.id,n:W.discEventName(e),p:W.discEventPlace(e)||'',s:s0,e:en,km:km});});}catch(x){}
   function lg(v){return (Date.parse(v.e)-Date.parse(v.s))/864e5>60?1:0;}o.sort(function(p,q){return lg(p)-lg(q)||(p.km==null?999:p.km)-(q.km==null?999:q.km);});return o.slice(0,6);}
  function nowCtx(){var d=new Date(),h=d.getHours(),dw=['일','월','화','수','목','금','토'][d.getDay()];var tod=h<6?'새벽':h<11?'아침':h<14?'점심':h<18?'오후':h<21?'저녁':'밤';return {date:d.toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long'}),time:tod+' '+h+'시',weekend:(d.getDay()===0||d.getDay()===6)};}
+ function nameLookup(t){var cur=String(t||''),prev=(G.msgs||[]).filter(function(m){return m&&m.w!=='bot'&&m.t;}).slice(-4,-1).map(function(m){return m.t;}).join(' ');
+  var hasC=/\d+\s*코스/.test(cur),txt=hasC?cur+' '+prev:cur;
+  var cm=txt.match(/(\d+)\s*코스/);if(!cm)return null;var n=cm[1],stop=/^(정보|좀|줘|알려|있나|없나|맘에|드네|그쪽|궁리|궁리에|코스|어디|어떻|뭐야|뭐|해줘|알려줘|보여줘)/;
+  var words=(txt.replace(/\d+\s*코스/g,' ').match(/[가-힣A-Za-z]{2,}/g)||[]).filter(function(w){return !stop.test(w);});
+  var rx=new RegExp('(^|[^0-9])'+n+'\\s*코스');var rt=[];var NMS=(W.SPOTS||[]).map(function(p){return p&&p.n?p.n.replace(/\s+/g,''):'';}).filter(function(x){return rx.test(x);});words=words.filter(function(w){return NMS.some(function(h){return h.indexOf(w)>=0;});});
+  try{if(W.guriTrailFind)rt=W.guriTrailFind(words.join(' ')+' '+n+'코스');}catch(e){}
+  var sp=[];(W.SPOTS||[]).forEach(function(p){if(!p||p.admin_hidden===true||!p.n||!rx.test(p.n))return;var h=p.n.replace(/\s+/g,'');var sc=words.filter(function(w){return h.indexOf(w)>=0;}).length;if(words.length&&!sc)return;sp.push([sc,p]);});
+  sp.sort(function(a,b){return b[0]-a[0];});
+  return {rt:rt,sp:sp.slice(0,3).map(function(x){var p=x[1],ad=W.guriAddrText?W.guriAddrText(p):p.a;return {id:p.id,n:p.n,a:String(ad||'').slice(0,50),why:String(((p.contentDetail&&p.contentDetail.summary)||p.why||'')).slice(0,120),km:null};})};}
  function aiOrFallback(t,first){var FB='아직 그런 이야기는 잘 몰라요. 대신 이런 건 도와드릴 수 있어요.';
   if(G.aiDead){bot('대화 서버가 아직 준비되지 않았어요 (오류 404). 대신 이런 건 도와드릴 수 있어요.',{chips:MENU});return;}
   if(!W.fetch||!AIU){bot(FB,{chips:MENU});return;}
   if(W.location.protocol!=='https:'&&W.location.hostname!=='localhost'){bot('지금은 파일로 열려 있어서 대화 서버에 연결하기 어려워요. 인터넷 주소(https)로 열어 주세요. 그때까지는 끝말잇기와 길 안내만 돼요.',{chips:MENU});return;}
   G.hist=G.hist||[];G.hist.push({role:'user',content:String(t).slice(0,300)});G.hist=G.hist.slice(-12);
   G.msgs.push({w:'bot',t:'생각하고 있어요…',cards:null,chips:null});paint();var ph=G.msgs[G.msgs.length-1];
-  var cand=[],food=[],cEv=[],cRt=[];var TP=topicOf(t);try{if(/^(event|place|walk|meet|tour)$/.test(TP.k))cEv=evCtx();}catch(e){cEv=[];}try{if(/^(walk|place|tour|meet)$/.test(TP.k)&&/걷|산책|둘레|트레킹|올레|코스|하이킹|등산|\d\s*시간|반나절/.test(t)&&W.guriTrailCtx)cRt=W.guriTrailCtx(t);}catch(e){cRt=[];}
+  var cand=[],food=[],cEv=[],cRt=[];var TP=topicOf(t);var NL=null;try{NL=nameLookup(t);}catch(e){NL=null;}if(NL&&(NL.rt.length||NL.sp.length)&&!/^(job|welfare|train|volunteer|learn)$/.test(TP.k))TP={k:'walk',tier:'A'};try{if(/^(event|place|walk|meet|tour)$/.test(TP.k))cEv=evCtx();}catch(e){cEv=[];}try{if(/^(walk|place|tour|meet)$/.test(TP.k)&&/걷|산책|둘레|트레킹|올레|코스|하이킹|등산|\d\s*시간|반나절/.test(t)&&W.guriTrailCtx)cRt=W.guriTrailCtx(t);}catch(e){cRt=[];}
   function drop(){var i=G.msgs.indexOf(ph);if(i>=0)G.msgs.splice(i,1);}
   function fail(e){drop();G.hist.pop();var c=String(e&&e.message||'');var tp0=topicOf(t);if(REFTXT[tp0.k]){bot(REFTXT[tp0.k],{cards:(REFS[tp0.k]||[]).slice(0,3),chips:[{k:'menu',t:'처음으로'}]});return;}if(tp0.k==='job'){bot('일·용돈벌이는 시니어 일자리 화면에서 지금 접수 중인 공고를 볼 수 있어요.',{chips:[{k:'jobs',t:'시니어 일자리 보기'},{k:'menu',t:'처음으로'}]});return;}bot(c==='429'?'잠깐만요, 오늘은 이야기를 너무 많이 나눠서 숨이 차요. 조금 뒤에 다시 말씀해 주세요.':c==='404'?'대화 서버가 아직 준비되지 않았어요 (오류 404). 대신 이런 건 도와드릴 수 있어요.':/^\d+$/.test(c)?'대화 서버에 문제가 있어요 (오류 '+c+'). 잠시 뒤 다시 말씀해 주세요.':'대화 서버에 연결하지 못했어요. 인터넷이 되는지 확인해 주세요.',{chips:MENU});if(first)ruleIntent(t,2);}
-  var AX=null,JB=[];try{if(/^(place|walk|food|event|meet|tour)$/.test(TP.k)||(TP.tier!=='C'&&/체육관|장소|어디/.test(t))){AX=ctxPlaces2(t);cand=AX.list;}}catch(e){cand=[];}try{if(TP.k==='job')JB=jobsCtx();}catch(e){}try{if(AX&&AX.pa.region.length&&cRt.length){var rg=AX.pa.region[AX.pa.region.length-1].replace(/(구|동|시|군|읍|면)$/,'');cRt=cRt.filter(function(v){return (v.n+' '+v.sigun).indexOf(rg)>=0;});}}catch(e){}
+  var AX=null,JB=[];try{if(/^(place|walk|food|event|meet|tour)$/.test(TP.k)||(TP.tier!=='C'&&/체육관|장소|어디/.test(t))){AX=ctxPlaces2(t);cand=AX.list;}}catch(e){cand=[];}try{if(TP.k==='job')JB=jobsCtx();}catch(e){}try{if(NL){if(NL.rt.length)cRt=NL.rt;if(NL.sp.length)cand=NL.sp;}}catch(e){}try{if(AX&&AX.pa.region.length&&cRt.length){var rg=AX.pa.region[AX.pa.region.length-1].replace(/(구|동|시|군|읍|면)$/,'');cRt=cRt.filter(function(v){return (v.n+' '+v.sigun).indexOf(rg)>=0;});}}catch(e){}
   var fp=(TP.k==='food'&&wantFood(t)&&W.guriFood&&W.guriFood.pick)?W.guriFood.pick(t,6).catch(function(){return [];}):Promise.resolve([]);
   fp.then(function(fd){food=fd||[];var ctl=new AbortController(),to=setTimeout(function(){ctl.abort();},22000);
    return fetch(AIU,{method:'POST',headers:{'Content-Type':'application/json','apikey':AIK,'Authorization':'Bearer '+AIK},body:JSON.stringify({messages:G.hist,routes:cRt.map(function(v){return {n:v.n,km:v.km,min:v.min,p:v.sigun};}),events:cEv.map(function(v){return {n:v.n,p:v.p,s:v.s,e:v.e,km:v.km};}),places:cand.map(function(p){return {n:p.n,a:p.a,why:p.why,km:p.km};}),food:food.map(function(f){return {n:f.n,k:f.k,g:f.g,d:f.d,m:(f.m||[]).slice(0,2).map(function(m){return m[0]+' '+won(m[1]);}).join(', ')};}),now:nowCtx(),date:nowCtx().date,region:memberSido()||'',ask:AX?{region:AX.info.region,action:AX.info.action,kw:AX.info.kw,miss:AX.info.miss,widened:AX.info.widened||''}:null,topic:TP.k,tier:TP.tier,jobs:JB}),signal:ctl.signal}).then(function(r){clearTimeout(to);if(!r.ok){if(r.status===404)G.aiDead=true;throw new Error(r.status);}return r.json();});})
@@ -25681,6 +25690,10 @@ if(W.GuriHooks&&W.GuriHooks.add)W.GuriHooks.add(go);setInterval(go,1500);go();})
   if(want)a=a.filter(function(t){return t.min<=want*1.15&&t.min>=want*0.4;});
   var s=sortList(a);if(want)s=s.slice(0,40).sort(function(x,y){return (tier(x).k-tier(y).k)||(Math.abs(x.min-want)-Math.abs(y.min-want));});
   return s.slice(0,5).map(function(t){return {id:t.id,n:t.n,km:t.km,min:t.min,sigun:t.sigun,line:!!t.line};});}
+ function find(q){if(!ALL){load();return [];}var toks=String(q||'').split(/\s+/),course=null,base=[];toks.forEach(function(t){var m=t.match(/^(\d+)\s*코스$/);if(m)course=m[1];else if(norm(t).length>=2)base.push(norm(t));});
+  if(!course&&!base.length)return [];var res=ALL.filter(function(t){var h=norm(t.n+t.sigun+t.from+t.to);return base.every(function(b){return h.indexOf(b)>=0;})&&(!course||new RegExp('(^|[^0-9])'+course+'\\s*코스').test(t.n));});
+  return res.slice(0,4).map(function(t){return {id:t.id,n:t.n,km:t.km,min:t.min,sigun:t.sigun,line:!!t.line};});}
+ W.guriTrailFind=find;
  W.guriTrailCtx=ctx;
  W.guriTrails={list:openList,open:function(id){load().then(function(){openRoute(id);});},count:function(){return ALL?ALL.length:0;},ask:askMin,ctx:ctx,forPlace:function(id){return routesFor(id);},data:function(){return ALL;}};
 })();
