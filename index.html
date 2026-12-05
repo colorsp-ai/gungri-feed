@@ -24981,7 +24981,7 @@ function sendPlaceReq(){
   try{var E=W.discEvents();for(i=0;i<E.length;i++){if([evName(E[i]),E[i].region||E[i].area||'',E[i].place_name||E[i].venue_text||E[i].address||''].join(' ').indexOf(t)>=0)return true;}}catch(x){}return false;}
  var TT={};function titleOnly(u){if(TT[u]!==undefined)return TT[u];var S=W.SPOTS||[],r=false,dr=/^\d+코스$/.test(u)?new RegExp('(^|[^0-9])'+u):null;for(var i=0;i<S.length;i++){if(S[i]&&S[i].n&&(dr?dr.test(S[i].n):S[i].n.indexOf(u)>=0)){r=true;break;}}return TT[u]=r;}
  var NZ=/^(오늘|내일|모레|주말|이번주|요즘|지금|가족|가족끼리|친구|친구들|부모님|혼자|아이|부부|같이|함께|갈만한곳|갈만한|가볼만한곳|가볼만한|가볼곳|갈곳|할곳|할만한곳|해볼만한곳|곳|어디|추천|알려줘|알려주세요|좀|근처|주변|쪽|뭐|있어요|있나요|뭐하지|뭐할까|뭐할까요|뭐하면)$/;
- function interpret(q){if(IC[q]!==undefined)return IC[q];var terms=[],chips=[],seen={},names=[],rest=[];
+ function interpret(q){q=String(q==null?'':q).replace(/([가-힣])(\d)/g,'$1 $2');if(IC[q]!==undefined)return IC[q];var terms=[],chips=[],seen={},names=[],rest=[];
   q.split(/[\s,#]+/).forEach(function(t){t=t.trim();if(!t)return;if(NZ.test(t.replace(/\s+/g,''))){rest.push(t);return;}try{var pt=W.guriParseAsk&&W.guriParseAsk(t);if(pt&&pt.action&&!pt.region.length){rest.push(t);return;}}catch(e){}var u=t.replace(PART,'');if(u.length<2)u=t;
    var kwFull=C().some(function(c){return new RegExp('^(?:'+c[3]+')$').test(u);})||/^(봄|여름|가을|겨울)/.test(u);
    if(!kwFull&&(((u.length>=4||/^\d+코스$/.test(u))&&titleOnly(u))||(u.length>=2&&!GEN.test(u)&&!WORDS.some(function(w){return w[0].test(u);})&&!scnHit(u).length&&nameHit(u))))names.push(u);else rest.push(t);});
