@@ -21926,7 +21926,7 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
  function rest(path,opt){return fresh().then(function(t){return raw('/rest/v1'+path,opt,t);});}
  function meId(){try{var m=W.me();return m&&m.role!=='GUEST'&&m.id?m.id:null;}catch(e){return null;}}
  function isGuest(){try{return typeof W.isGuest==='function'?W.isGuest():!meId();}catch(e){return !meId();}}
- function redraw(){try{if(OPEN)paint();W.render&&W.render();}catch(e){}}
+ function redraw(){try{if(OPEN)paint();W.render&&W.render();}catch(e){} try{W.guriSyncChrome&&W.guriSyncChrome();}catch(e){}}
  function out(){S=null;save();}
  /* ---- 서버 로그인 → 앱 회원으로 연결 (새 폰·새 PC에서도 바로 회원 화면) ---- */
  /* 같은 이름의 기존 회원(서버 연결 전)이 있으면 새로 만들지 않고 그 회원에 연결한다 */
@@ -21988,7 +21988,7 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
   return p.then(function(j){BUSY=false;
    if(!j||!j.access_token){say(isMail?'메일로 확인 안내를 보냈어요. 메일의 확인 단추를 누른 뒤 “로그인” 해 주세요.':'문자로 인증번호를 보냈어요. 인증 뒤 “로그인” 해 주세요.');return false;}
    var cur=meId();setSess(j,null);S.localId=mode==='up'?cur:null;S.nick=String(nick||'').trim().slice(0,20)||S.nick;save();say('');OPEN=false;closeSheet();
-   return (mode==='up'?Promise.resolve():decideLink(cur)).then(function(){return adopt();}).then(function(){return pushProfile();}).then(function(){return sync(true);}).then(function(){loadMembers();redraw();return true;});
+   return (mode==='up'?Promise.resolve():decideLink(cur)).then(function(){return adopt();}).then(function(){redraw();return pushProfile();}).then(function(){return sync(true);}).then(function(){loadMembers();redraw();return true;});
   },function(e){BUSY=false;say(human(e));return false;});}
  function signOut(){var t=S&&S.access_token;var cm=false;try{var mm=W.me();cm=mm&&(mm.cloud||(S&&S.localId&&S.localId===mm.id));}catch(e){}out();if(cm){try{W.ACC='guest';W.UV='h';}catch(e){}}if(t)raw('/auth/v1/logout',{method:'POST'},t).catch(function(){});LAST='';redraw();}
  /* ---- 도장(경험) 보관·불러오기 ---- */
