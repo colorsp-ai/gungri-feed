@@ -22050,7 +22050,7 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
    '<label for="clEm">휴대전화 번호 (로그인할 때 쓰는 번호)</label><input id="clEm" name="username" type="text" inputmode="text" autocomplete="username" placeholder="예) 010-1234-5678">'+'<div class="cl-sm">운영진은 이메일(@ 포함)을 적으셔도 돼요.</div>'+
    '<label for="clPw">비밀번호 (6자 이상)</label><input id="clPw" type="password" autocomplete="'+(up?'new-password':'current-password')+'">'+
    '<div class="cl-msg" id="grClMsg" role="status">'+esc(MSG)+'</div>'+
-   '<button type="button" class="cl-go" data-cl="go">'+(up?'가입하고 보관 시작':'로그인')+'</button>'+
+   '<button type="button" class="cl-go" data-cl="go">'+(up?'가입하고 보관 시작':'로그인')+'</button>'+(up?'':'<button type="button" class="rc-link" data-rc="open">비밀번호를 잊으셨나요?</button>')+
    '<div class="cl-pv">가입하면 <b>전화번호(또는 이메일), 별명, 도장 기록</b>이 궁리 서버에 저장돼요. 다른 곳에 쓰지 않아요. 비밀번호는 서버도 알 수 없게 암호화돼요.</div></div>';}
  function openSheet(m){MODE=m||MODE;OPEN=true;MSG='';var el=D.getElementById('grCl');if(!el){el=D.createElement('div');el.id='grCl';D.body.appendChild(el);}el.style.display='block';paint();}
  function closeSheet(){OPEN=false;var el=D.getElementById('grCl');if(el)el.style.display='none';}
@@ -24658,13 +24658,13 @@ function sendPlaceReq(){
   if(R.step==='id'){
    h='<div class="rc-s">가입할 때 쓴 휴대전화 번호를 적어 주세요. 문자로 인증번호를 보내 드려요.<br>운영진은 이메일(@ 포함)을 적으면 메일로 안내해 드려요.</div>'+
     '<label for="rcId">휴대전화 번호 또는 이메일</label><input id="rcId" type="text" inputmode="text" autocomplete="username" placeholder="예) 010-1234-5678" value="'+esc(R.id)+'">'+
-    '<button type="button" class="rc-go" data-rc="send">인증번호 받기</button>';
+    '<button type="button" class="rc-go" data-rc="send">인증번호 받기</button>'+'<div class="rc-s" style="margin-top:14px">문자나 메일이 오지 않으면 <a href="http://pf.kakao.com/_XLAxmX/chat" target="_blank" rel="noopener" style="color:#0f6b45;font-weight:800">카카오톡 1:1 상담</a>으로 알려 주세요. 본인 확인 뒤 도와 드려요.</div>';
   }else if(R.step==='code'){
    h='<div class="rc-s"><b>'+esc(R.phone.replace(/^\+82/,'0'))+'</b> 번호로 문자를 보냈어요. 받은 6자리 숫자를 적어 주세요.</div>'+
     '<label for="rcCode">인증번호 (6자리)</label><input id="rcCode" type="text" inputmode="numeric" maxlength="8" autocomplete="one-time-code">'+
     (R.mode==='reset'?'<label for="rcPw">새 비밀번호 (6자 이상)</label><input id="rcPw" type="password" autocomplete="new-password"><label for="rcPw2">새 비밀번호 한 번 더</label><input id="rcPw2" type="password" autocomplete="new-password">':'')+
     '<button type="button" class="rc-go" data-rc="verify">'+(R.mode==='reset'?'확인하고 비밀번호 바꾸기':'인증하고 시작하기')+'</button>'+
-    '<button type="button" class="rc-o" data-rc="resend"'+(R.cool>0?' disabled':'')+'>'+(R.cool>0?'다시 받기 ('+R.cool+'초 뒤)':'인증번호 다시 받기')+'</button>';
+    '<button type="button" class="rc-o" data-rc="resend"'+(R.cool>0?' disabled':'')+'>'+(R.cool>0?'다시 받기 ('+R.cool+'초 뒤)':'인증번호 다시 받기')+'</button>'+'<div class="rc-s" style="margin-top:14px">문자가 오지 않으면 <a href="http://pf.kakao.com/_XLAxmX/chat" target="_blank" rel="noopener" style="color:#0f6b45;font-weight:800">카카오톡 1:1 상담</a>으로 알려 주세요.</div>';
   }else if(R.step==='newpw'){
    h='<div class="rc-s">새 비밀번호를 정해 주세요.</div><label for="rcPw">새 비밀번호 (6자 이상)</label><input id="rcPw" type="password" autocomplete="new-password"><label for="rcPw2">새 비밀번호 한 번 더</label><input id="rcPw2" type="password" autocomplete="new-password">'+
     '<button type="button" class="rc-go" data-rc="setpw">비밀번호 바꾸기</button>';
