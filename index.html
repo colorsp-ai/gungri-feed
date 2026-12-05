@@ -17580,7 +17580,7 @@ window.GUNGRI_UNIFIED_PLACE_EVENT_DETAIL_V150=true;
  function list(items){items=(items||[]).filter(has);if(!items.length)return '';return '<ul>'+items.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';}
  function safeUrl(u){u=String(u||'').trim();return /^https?:\/\//i.test(u)?u:'';}
  function isStreet(a){return typeof W.guriIsStreetAddress==='function'?W.guriIsStreetAddress(a):/\d/.test(String(a||''));}
- function mapUrl(name,addr){return 'https://map.kakao.com/?q='+encodeURIComponent(isStreet(addr)?addr:pick(name,addr));}
+ function mapUrl(name,addr,pt){try{if(pt){var la=+(pt.lat!=null&&pt.lat!==''?pt.lat:pt.feedLat),ln=+(pt.lng!=null&&pt.lng!==''?pt.lng:pt.feedLng);if(isFinite(la)&&isFinite(ln)&&la>32&&la<39.5&&ln>123&&ln<132.5){var nm=String(name||'').replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim()||String(name||'');if(nm.length>22)nm=nm.slice(0,22);return 'https://map.kakao.com/link/map/'+encodeURIComponent(nm)+','+la.toFixed(6)+','+ln.toFixed(6);}}}catch(e){}return 'https://map.kakao.com/?q='+encodeURIComponent(isStreet(addr)?addr:pick(name,addr));}
  /* 주소: 도로명/지번이면 그대로, 권역 표기면 '상세 주소 확인 중'을 붙임 */
  function addrText(x){var a=pick(x.a);if(!a)return '';if(x.addressType==='COURSE')return a;if(!isStreet(a))return a+' · 상세 주소 확인 중';return a+(x.addressType==='REPRESENTATIVE'?' (대표 주소)':'');}
  W.guriAddrText=addrText;
@@ -17607,7 +17607,7 @@ window.GUNGRI_UNIFIED_PLACE_EVENT_DETAIL_V150=true;
     row('🔖','스탬프',pick(co.stamps&&co.stamps.join(', '))),
     row('🗓','최종 확인일',pick(M.checkedAt,cd.verified))
    ].join(''):[
-    row('📍','주소',addrText(x),(has(x.a)?mapBtn(mapUrl(x.n,x.a)):'')+provOf('PLACE',x,'address',x.a)),
+    row('📍','주소',addrText(x),(has(x.a)?mapBtn(mapUrl(x.n,x.a,x)):'')+provOf('PLACE',x,'address',x.a)),
     row('🕘','운영시간',pick(M.openingHours),provOf('PLACE',x,'openingHours',pick(M.openingHours))),
     row('🚫','휴무',pick(M.closedDays,x.cl),provOf('PLACE',x,'closedDays',pick(M.closedDays,x.cl))),
     row('💰','이용요금',pick(M.fee),provOf('PLACE',x,'fee',pick(M.fee))+(W.guriBenefitBadge?W.guriBenefitBadge(W.guriBenefitOf(pick(M.fee))):'')),
@@ -17627,7 +17627,7 @@ window.GUNGRI_UNIFIED_PLACE_EVENT_DETAIL_V150=true;
    actions:[
     {label:((W.GR?GR.isSaved('PLACE',x.id,me().id):false)?'♥ 저장됨':'♡ 저장하기'),attr:'data-gr-save-place="'+esc(x.id)+'"'},
     {label:'이곳으로 모임 만들기',attr:'data-placegather="'+esc(x.id)+'"',main:true},
-    {label:'지도로 보기',attr:'data-guri-map="'+esc(co?mapUrl(co.start,co.start):mapUrl(x.n,x.a))+'"'}
+    {label:'지도로 보기',attr:'data-guri-map="'+esc(co?mapUrl(co.start,co.start):mapUrl(x.n,x.a,x))+'"'}
    ]};
   vm.photos=W.GR&&GR.photosFor?GR.photosFor('PLACE',x.id):null;
   vm.benefit=W.guriBenefitOf?W.guriBenefitOf(pick(M.fee)):null;
@@ -21578,7 +21578,7 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
    return {p:p,n:n,a:a,km:kmOf(p)};});
   var needAct=tg.length>0,good=sc.filter(function(o){return o.n>0;});
   if(needAct&&good.length>=3)sc=good;else if(good.length>=1&&(kwL.length||fw.length))sc=good.length>=3?good:sc;
-  var noReg=!pa.region.length||info.miss;sc.forEach(function(o){o.s=o.n+(noReg&&o.km!=null?1.5/(1+o.km/6):0);});
+  var noReg=!pa.region.length||info.miss;sc.forEach(function(o){o.s=o.n+(noReg&&o.km!=null?4/(1+o.km/5)-(o.km>35?2:0):0);});
   sc.sort(function(a,b){return (b.s-a.s)||((a.km==null?999:a.km)-(b.km==null?999:b.km));});
   var pick=sc.slice(0,6);if(info.miss)pick=pick.filter(function(o){return o.km!=null;}).sort(function(a,b){return a.km-b.km;}).slice(0,4);
   return {info:info,pa:pa,list:pick.map(function(o){var p=o.p,ad=W.guriAddrText?W.guriAddrText(p):p.a;return {id:p.id,n:p.n,a:String(ad||'').slice(0,50),why:String(((p.contentDetail&&p.contentDetail.summary)||p.why||'')).slice(0,120),km:o.km==null?null:Math.round(o.km*10)/10,score:o.n};})};}
@@ -25760,11 +25760,20 @@ if(W.GuriHooks&&W.GuriHooks.add)W.GuriHooks.add(go);setInterval(go,1500);go();})
   if(m=q.match(/(\d+)\s*분/))return parseInt(m[1],10);return 0;}
  var RGS=null;function regionHit(q){if(!RGS){RGS={};ALL.forEach(function(t){var tl=String(t.sigun||'').split(/\s+/).pop();if(tl)RGS[tl]=1;});RGS=Object.keys(RGS);}
   var out=[];q=String(q||'');RGS.forEach(function(T){var S=T.replace(/(특별자치시|특별시|광역시|시|군|구)$/,'');if(q.indexOf(T)>=0||(S.length>=2&&q.indexOf(S)>=0))out.push(T);});return out;}
+ var CEN=null;function cen(){if(CEN)return CEN;var set={},acc={};ALL.forEach(function(t){var tl=String(t.sigun||'').split(/\s+/).pop();if(tl)set[tl]=1;});
+  (W.SPOTS||[]).forEach(function(p){var a=String(p&&p.a||''),m=a.match(/[가-힣]+(?:시|군|구)/g),pt=null;if(!m)return;try{pt=filterPoint(p);}catch(e){}if(!pt||!isFinite(pt.lat)||!isFinite(pt.lng))return;
+   m.forEach(function(k){if(!set[k])return;var c=acc[k]||(acc[k]={y:0,x:0,n:0});c.y+=pt.lat;c.x+=pt.lng;c.n++;});});
+  CEN={};Object.keys(acc).forEach(function(k){var c=acc[k];CEN[k]={lat:c.y/c.n,lng:c.x/c.n};});return CEN;}
  function ctx(q){if(!ALL){load();return [];}var want=askMin(q),a=ALL.filter(function(t){return !bad(t)&&t.min;}),rg=[];
   try{rg=regionHit(q);}catch(e){rg=[];}
   if(rg.length){var ra=a.filter(function(t){var sg=String(t.sigun||'');return rg.some(function(g){return sg.indexOf(g)>=0;});});if(ra.length)a=ra;else rg=[];}
   if(want){var wa=a.filter(function(t){return t.min<=want*1.15&&t.min>=want*0.4;});if(wa.length||!rg.length)a=wa;}
-  var s=sortList(a);if(want)s=s.slice(0,40).sort(function(x,y){return (tier(x).k-tier(y).k)||(Math.abs(x.min-want)-Math.abs(y.min-want));});
+  var s=sortList(a);
+  if(!rg.length){var near=false;try{var C=cen(),b=basePt(),pos={};s.forEach(function(t,i){pos[t.id]=i;});
+   var dk=function(t){if(t.start)return haversine(b.lat,b.lng,t.start[0],t.start[1]);var c=C[String(t.sigun||'').split(/\s+/).pop()];return c?haversine(b.lat,b.lng,c.lat,c.lng):999;};
+   s=s.slice().sort(function(x,y){return (tier(x).k-tier(y).k)||(Math.round(dk(x)/8)-Math.round(dk(y)/8))||(want?Math.abs(x.min-want)-Math.abs(y.min-want):0)||(pos[x.id]-pos[y.id]);});near=true;}catch(e){near=false;}
+   if(!near&&want)s=s.slice(0,40).sort(function(x,y){return (tier(x).k-tier(y).k)||(Math.abs(x.min-want)-Math.abs(y.min-want));});}
+  else if(want)s=s.slice(0,40).sort(function(x,y){return (tier(x).k-tier(y).k)||(Math.abs(x.min-want)-Math.abs(y.min-want));});
   return s.slice(0,5).map(function(t){return {id:t.id,n:t.n,km:t.km,min:t.min,sigun:t.sigun,line:!!t.line};});}
  function find(q){if(!ALL){load();return [];}var toks=String(q||'').split(/\s+/),course=null,base=[];toks.forEach(function(t){var m=t.match(/^(\d+)\s*코스$/);if(m)course=m[1];else if(norm(t).length>=2)base.push(norm(t));});
   if(!course&&!base.length)return [];var res=ALL.filter(function(t){var h=norm(t.n+t.sigun+t.from+t.to);return base.every(function(b){return h.indexOf(b)>=0;})&&(!course||new RegExp('(^|[^0-9])'+course+'\\s*코스').test(t.n));});
@@ -25820,4 +25829,115 @@ function fixFoot(){[].forEach.call(D.querySelectorAll('.ui-foot span'),function(
 var T=null;function go(){if(T)return;T=setTimeout(function(){T=null;try{addView();fixFoot();}catch(e){}},120);}
 if(W.GuriHooks&&W.GuriHooks.add)W.GuriHooks.add(go);setInterval(go,1500);go();
 })();</script>
+
+<script id="gungri-dup-tools">
+(function(){'use strict';
+ var W=window;if(W.__gdupTools)return;W.__gdupTools=1;
+ function G(){return W.GR;}
+ function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+ function role(){try{return W.me().role;}catch(e){return '';}}
+ function canAdmin(){var r=role();return r==='ADMIN'||r==='OWNER';}
+ function stOf(p){try{return G().contentState('PLACE',p.id)||p.status||'';}catch(e){return p.status||'';}}
+ function nn(n){return String(n||'').replace(/\[[^\]]*\]|\([^)]*\)/g,'').replace(/[\s·\-_.,]/g,'');}
+ function na(a){return String(a||'').replace(/\([^)]*\)/g,'').replace(/[\s,]/g,'');}
+ function bg(s){var o={};for(var i=0;i<s.length-1;i++)o[s.substr(i,2)]=1;return o;}
+ function sim(a,b){if(!a||!b)return 0;if(a===b)return 1;if(a.length>=3&&b.length>=3&&(a.indexOf(b)>=0||b.indexOf(a)>=0)&&Math.min(a.length,b.length)/Math.max(a.length,b.length)>=.7)return .9;var x=bg(a),y=bg(b),i=0,u=0,k;for(k in x){u++;if(y[k])i++;}for(k in y){if(!x[k])u++;}return u?i/u:0;}
+ function key(p){var la=+(p.lat!=null&&p.lat!==''?p.lat:p.feedLat),ln=+(p.lng!=null&&p.lng!==''?p.lng:p.feedLng);if(isFinite(la)&&isFinite(ln)&&la&&ln)return 'C'+la.toFixed(3)+','+ln.toFixed(3);var a=na(p.a);return a.length>=8?'A'+a:'';}
+ var CACHE=null;
+ function groups(){
+  var S=(W.SPOTS||[]).filter(function(p){return p&&p.id&&p.n&&p.admin_hidden!==true;});var B={};
+  S.forEach(function(p){var k=key(p);if(!k)return;(B[k]=B[k]||[]).push(p);});
+  var out=[],seen={};
+  Object.keys(B).forEach(function(k){var L=B[k];if(L.length<2||L.length>40)return;
+   L.forEach(function(p,i){if(seen[p.id])return;var g=[p];for(var j=i+1;j<L.length;j++){var q=L[j];if(seen[q.id])continue;if(sim(nn(p.n),nn(q.n))>=.6)g.push(q);}
+    if(g.length>1){g.forEach(function(x){seen[x.id]=1;});out.push(g);}});});
+  /* 이름이 완전히 같은 것(주소가 달라도) */
+  var N={};S.forEach(function(p){if(seen[p.id])return;var k=nn(p.n);if(k.length>=4)(N[k]=N[k]||[]).push(p);});
+  Object.keys(N).forEach(function(k){if(N[k].length>1)out.push(N[k]);});
+  return out;}
+ function label(s){return {PUBLISHED:'공개',HOLD:'숨김(보류)',QA_PENDING:'검수대기',APPROVED:'승인',NEEDS_FIX:'보완필요'}[s]||s||'-';}
+ function item(p,rec){var s=stOf(p),h=s==='HOLD';
+  var meta=[p.id,label(s),(p.contentDetail&&p.contentDetail.summary?'요약 있음':'요약 없음'),p.a||''].join(' · ');
+  return '<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid #eee"><div style="min-width:0"><b>'+esc(p.n)+'</b><div class="sm mute" style="word-break:break-all">'+esc(meta)+'</div></div>'+
+   '<button class="btn btn-s '+(h?'btn-o':'btn-g')+'" data-gdup-do="'+esc(p.id)+'" data-gdup-act="'+(h?'show':'hide')+'">'+(h?'다시 공개':'숨기기')+'</button></div>';}
+ function dupHtml(){var G_=groups();CACHE=G_;
+  var h='<div class="card" style="border:2px solid #b35c00"><div class="tt">중복 장소 정리</div><div class="sm mute">같은 위치에 이름이 비슷한 장소 '+G_.length+'묶음. 남길 것은 두고, 나머지만 "숨기기"를 누르세요(삭제가 아니라 보류 처리라 되돌릴 수 있고 모든 회원 앱에 반영됩니다).</div>';
+  if(!canAdmin())h+='<div class="sm" style="color:#b00020;margin-top:6px">숨기기는 관리자·대표 권한에서만 됩니다.</div>';
+  h+='<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">중복 후보 보기</summary><div id="gdupList">';
+  G_.slice(0,80).forEach(function(g,i){h+='<div style="margin:10px 0;padding:8px;background:#fafafa;border-radius:8px"><div class="sm mute">묶음 '+(i+1)+' · '+g.length+'곳</div>'+g.map(item).join('')+'</div>';});
+  if(G_.length>80)h+='<div class="sm mute">나머지 '+(G_.length-80)+'묶음은 앞쪽을 정리한 뒤 다시 열면 보입니다.</div>';
+  if(!G_.length)h+='<div class="sm mute">중복 후보가 없습니다.</div>';
+  h+='</div></details>';
+  h+='<div style="margin-top:12px"><b>이름으로 찾아 숨기기</b><input id="gdupQ" type="search" placeholder="예: 장자호수" style="width:100%;margin-top:6px;padding:10px;border:1px solid #ccc;border-radius:8px"><div id="gdupRes" class="sm mute" style="margin-top:6px">이름이나 주소 일부를 입력하세요.</div></div></div>';
+  return h;}
+ function wrap(){var o=W.aSpotM;if(typeof o!=='function'||o.__gdup)return;
+  var f=function(){var h=o.apply(this,arguments);try{var box=dupHtml();var k='<h3 style="font-size:17px;margin:18px 0 10px">콘텐츠 작업함';var i=h.indexOf(k);return i>=0?h.slice(0,i)+box+h.slice(i):box+h;}catch(e){return h;}};f.__gdup=1;W.aSpotM=f;try{aSpotM=f;}catch(e){}}
+ wrap();setTimeout(wrap,0);setTimeout(wrap,1500);
+ function search(q){var R=document.getElementById('gdupRes');if(!R)return;q=String(q||'').replace(/\s/g,'');if(q.length<2){R.className='sm mute';R.textContent='이름이나 주소 일부를 입력하세요.';return;}
+  var L=(W.SPOTS||[]).filter(function(p){return p&&p.n&&(String(p.n).replace(/\s/g,'').indexOf(q)>=0||String(p.a||'').replace(/\s/g,'').indexOf(q)>=0);}).slice(0,30);
+  R.className='';R.innerHTML=L.length?L.map(item).join(''):'<div class="sm mute">찾지 못했습니다.</div>';}
+ document.addEventListener('input',function(e){if(e.target&&e.target.id==='gdupQ')search(e.target.value);},true);
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-gdup-do]');if(!b)return;e.preventDefault();e.stopPropagation();
+  if(!canAdmin()){try{W.toast('숨기기·다시 공개는 관리자·대표 권한입니다');}catch(x){}return;}
+  var id=b.getAttribute('data-gdup-do'),act=b.getAttribute('data-gdup-act'),p=(W.SPOTS||[]).find(function(x){return x.id===id;});if(!p)return;
+  var ok=false;try{ok=G().contentTo('PLACE',id,act==='hide'?'HOLD':'PUBLISHED',{actor:'OWNER',note:act==='hide'?'중복·오류 정리':'다시 공개'});}catch(x){}
+  if(!ok){try{W.toast(act==='hide'?'숨기지 못했습니다(이미 보류이거나 권한·상태 문제)':'다시 공개하지 못했습니다(필수 정보 부족일 수 있음)');}catch(x){}return;}
+  try{if(typeof W.LOG!=='undefined'&&W.LOG.unshift)W.LOG.unshift({when:'지금',who:role(),act:act==='hide'?'PLACE 숨김(중복정리)':'PLACE 다시 공개',tgt:id+' '+p.n});}catch(x){}
+  b.textContent=act==='hide'?'다시 공개':'숨기기';b.setAttribute('data-gdup-act',act==='hide'?'show':'hide');b.className='btn btn-s '+(act==='hide'?'btn-o':'btn-g');
+  try{W.toast(act==='hide'?'숨겼습니다. 회원 화면에서 빠집니다':'다시 공개했습니다');}catch(x){}
+ },true);
+ W.gungriDupGroups=function(){return groups().map(function(g){return g.map(function(p){return p.id+':'+p.n;});});};
+})();
+</script>
+
+<script id="gungri-place-requests">
+(function(){'use strict';
+ var W=window,D=document;if(W.__gPlaceReq)return;W.__gPlaceReq=1;
+ var QK='GUNGRI_PLACEREQ_Q';
+ function C(){return W.guriCloud;}
+ function sess(){try{return C()&&C()._sess&&C()._sess();}catch(e){return null;}}
+ function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+ function qget(){try{return JSON.parse(localStorage.getItem(QK)||'[]');}catch(e){return [];}}
+ function qput(a){try{localStorage.setItem(QK,JSON.stringify(a.slice(-30)));}catch(e){}}
+ function who(){try{return W.me().n||'';}catch(e){return '';}}
+ function send(row){var q=qget();q.push(row);qput(q);flush();}
+ var busy=false;
+ function flush(){if(busy)return;var q=qget();if(!q.length)return;if(!sess()||!C()._rest)return;busy=true;
+  (function next(){var q=qget();if(!q.length){busy=false;return;}var r=q[0];
+   C()._rest('/place_requests',{method:'POST',body:r,prefer:'return=minimal'}).then(function(){var a=qget();a.shift();qput(a);next();},function(){busy=false;});})();}
+ setInterval(flush,20000);setTimeout(flush,4000);
+ D.addEventListener('visibilitychange',function(){if(!D.hidden)flush();});
+ /* A) 가볼 곳 제보(검색해서 고르는 방식) */
+ function wrapSubmit(){var o=W.grSubmitMemberPlace;if(typeof o!=='function'||o.__pr)return;
+  var f=function(i,u){var r=o.apply(this,arguments);try{if(r&&r.result==='NEW_CANDIDATE')send({by_name:String(u||who()).slice(0,40),kind:'장소',name:String(i.title||'').slice(0,100),address:String(i.address||'').slice(0,200),memo:String(i.reason||'').slice(0,500),for_meet:false});}catch(e){}return r;};f.__pr=1;W.grSubmitMemberPlace=f;}
+ wrapSubmit();setTimeout(wrapSubmit,500);setTimeout(wrapSubmit,3000);
+ /* B) 모임 만들기에서 "찾는 곳이 없어요" 요청 */
+ function fv(n){var e=D.querySelector('[data-f="'+n+'"]');return e?String(e.value||'').trim():'';}
+ D.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-grr="sendreq"]');if(!b)return;
+  var nm=fv('rqName'),sd=fv('sido'),sg=fv('sigungu');if(nm.length<2||!sd||!sg)return;
+  send({by_name:who().slice(0,40),kind:fv('rqKind')||'장소',name:nm.slice(0,100),address:[sd,sg,fv('rqAddr')].filter(Boolean).join(' ').slice(0,200),memo:((fv('rqKind')||'장소')+' 등록 요청 · 모임 만들기용').slice(0,500),for_meet:true});
+ },true);
+ /* 운영자 화면: 서버에 쌓인 요청 */
+ var LIST=null,LOADING=false,ERR='';
+ function load(){if(LOADING||!sess()||!C()._rest)return;LOADING=true;
+  C()._rest('/place_requests?select=id,by_name,kind,name,address,memo,for_meet,status,created_at&status=eq.NEW&order=created_at.desc&limit=50').then(function(r){LIST=Array.isArray(r)?r:[];ERR='';LOADING=false;paint();},function(){ERR='요청 목록을 불러오지 못했습니다(운영진 계정으로 로그인했는지, SQL을 실행했는지 확인).';LOADING=false;paint();});}
+ function html(){var h='<div class="card" id="gprBox" style="border:2px solid #1a73e8"><div class="tt">등록 요청함(서버)</div>';
+  if(!sess())return h+'<div class="sm mute">운영진 계정으로 서버 로그인하면 회원이 보낸 등록 요청이 여기에 보입니다.</div></div>';
+  if(ERR)return h+'<div class="sm" style="color:#b00020">'+esc(ERR)+'</div><button class="btn btn-s btn-o" data-gpr-reload="1">다시 불러오기</button></div>';
+  if(LIST==null){setTimeout(load,0);return h+'<div class="sm mute">불러오는 중…</div></div>';}
+  h+='<div class="sm mute">처리 대기 '+LIST.length+'건 · 확인 후 위의 "가볼 곳 등록"으로 등록하고 "처리됨"을 누르세요. 이미 있는 곳이면 "보류"로 두세요.</div>';
+  LIST.forEach(function(r){h+='<div style="padding:8px 0;border-top:1px solid #eee"><b>'+esc(r.name)+'</b> <span class="chip">'+esc(r.kind)+'</span>'+(r.for_meet?' <span class="chip">모임용</span>':'')+'<div class="sm mute">'+esc(r.address||'')+' · '+esc(r.by_name||'')+' · '+esc(String(r.created_at||'').slice(0,10))+'</div>'+(r.memo?'<div class="sm">'+esc(r.memo)+'</div>':'')+
+   '<div style="display:flex;gap:6px;margin-top:6px"><button class="btn btn-s btn-g" data-gpr-set="DONE" data-id="'+r.id+'">처리됨</button><button class="btn btn-s btn-o" data-gpr-set="HOLD" data-id="'+r.id+'">보류</button></div></div>';});
+  if(!LIST.length)h+='<div class="sm mute" style="margin-top:6px">대기 중인 요청이 없습니다.</div>';
+  return h+'<button class="btn btn-s btn-o" data-gpr-reload="1" style="margin-top:8px">새로 불러오기</button></div>';}
+ function paint(){var b=D.getElementById('gprBox');if(b){var t=D.createElement('div');t.innerHTML=html();b.replaceWith(t.firstChild);}}
+ function wrap(){var o=W.aSpotM;if(typeof o!=='function'||o.__gpr)return;var f=function(){var h=o.apply(this,arguments);try{var k='<h3 style="font-size:17px;margin:18px 0 10px">콘텐츠 작업함';var i=h.indexOf(k);var box=html();return i>=0?h.slice(0,i)+box+h.slice(i):box+h;}catch(e){return h;}};f.__gpr=1;W.aSpotM=f;try{aSpotM=f;}catch(e){}}
+ setTimeout(wrap,50);setTimeout(wrap,1800);
+ D.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-gpr-reload],[data-gpr-set]');if(!b)return;e.preventDefault();e.stopPropagation();
+  if(b.hasAttribute('data-gpr-reload')){LIST=null;ERR='';paint();return;}
+  var id=b.getAttribute('data-id'),st=b.getAttribute('data-gpr-set');
+  C()._rest('/place_requests?id=eq.'+encodeURIComponent(id),{method:'PATCH',body:{status:st},prefer:'return=minimal'}).then(function(){LIST=(LIST||[]).filter(function(r){return String(r.id)!==String(id);});paint();try{W.toast(st==='DONE'?'처리됨으로 표시했습니다':'보류했습니다');}catch(x){}},function(){try{W.toast('상태를 바꾸지 못했습니다');}catch(x){}});
+ },true);
+})();
+</script>
 </body></html>
