@@ -1770,15 +1770,26 @@ function discEventDetail(){
  (function(){var ek=guriEntityKey("EVENT",(e.event_id||e.id)),ml=MEET.filter(function(m){return m.sourceEntityKey===ek&&meetState(m)!=="CANCELLED";});if(!ml.length)return "";var mh='<div class="sec-h serif" style="margin-top:18px">이 행사로 만든 모임</div>';ml.forEach(function(m){mh+='<div class="card" style="margin-bottom:9px"><div class="tt">'+m.title+'</div><div class="sm mute">'+fdate(m.date)+' '+ftime(m.time)+' · '+m.book.length+'/'+m.seats+'명</div><div style="height:9px"></div><button class="btn btn-o w100" data-go="m:'+m.id+'">모임 상세보기</button></div>';});return mh;})()+
  '<div style="height:14px"></div><button class="btn btn-g w100" data-eventgather="'+(e.event_id||e.id)+'">이 행사로 사람 모으기</button></div></div><div class="pad"></div>';
 }
+/* 행사 위치: 행사에는 좌표가 없어서 ① 연결된 장소 ② 장소명이 같은 등록 장소 ③ 시·군 중심(대략) 순으로 찾는다 */
+var EVPT={};
+function evNorm(t){return String(t||"").replace(/\[[^\]]*\]|\([^)]*\)/g,"").replace(/[\s·\-_.,]/g,"");}
+function evSpotPt(p){var la=+(p.lat||p.feedLat),ln=+(p.lng||p.feedLng);return(isFinite(la)&&isFinite(ln)&&la>32&&la<39.5&&ln>123&&ln<132.5)?{lat:la,lng:ln,approx:false}:null;}
+function evPoint(e){var id=String(e.event_id||e.id||""),h=EVPT[id];if(h!==undefined)return h;var pt=null;
+ try{if(e.feedLat&&e.feedLng)pt=evSpotPt({lat:e.feedLat,lng:e.feedLng});var pid=e.placeId||e.place_id;if(!pt&&pid){var sp=SPOTS.filter(function(x){return x.id===pid;})[0];if(sp)pt=evSpotPt(sp);}
+ if(!pt){var pn=evNorm(e.place_name||e.place||"");if(pn.length>=3){var best=null;SPOTS.forEach(function(x){if(best||x.admin_hidden===true)return;var n=evNorm(x.n);if(n&&(n===pn||(n.length>=4&&pn.length>=4&&(n.indexOf(pn)>=0||pn.indexOf(n)>=0)))){var q=evSpotPt(x);if(q)best=q;}});pt=best;}}
+ if(!pt){var f=filterPoint({address:e.address||e.addr||"",ar:e.region||e.area||"",r:e.city||"",n:(e.place_name||"")+" "+(e.name||"")});if(f)pt={lat:f.lat,lng:f.lng,approx:true};}}catch(x){}
+ return EVPT[id]=pt;}
+function evDist(e){var p=evPoint(e);if(!p)return null;return {km:dist(p.lat,p.lng),approx:!!p.approx};}
+window.guriEvDist=evDist;window.guriEvPoint=evPoint;
 function uSpots(){
  var places=SPOTS.filter(function(x){return x.admin_hidden!==true&&discPlacePass(x);});
  places.sort(function(a,b){var da=discDist(a),db=discDist(b);return (da?da.km:99999)-(db?db.km:99999);});
- var events=DISC_KM>0?[]:discEvents().filter(discEventPass),h="";
+ var events=discEvents().filter(discEventPass),h="";if(DISC_KM>0)events=events.filter(function(e){var d=evDist(e);return d&&d.km<=DISC_KM;});var _byDist=(GPSON||DISC_KM>0);
  places.forEach(function(x){h+='<button class="card" data-go="s:'+x.id+'"><div class="row"><span class="chip c-ok">장소</span><span class="sm mute" style="margin-left:auto">'+(x.axis||"")+'</span></div><div class="serif" style="font-size:19px;font-weight:800;margin-top:7px">'+x.n+'</div><div class="sm mute">'+x.ar+' '+x.r+' · '+(window.guriSubTag&&guriSubTag(x)?'<b data-gr-sub="1">'+guriSubTag(x)+'</b>':(x.k||[]).join(", "))+'</div><div style="margin-top:8px;font-size:15.5px">📍 '+x.a+'</div><div class="row" style="margin-top:7px;flex-wrap:wrap">'+(function(){var d=discDist(x);return d?'<span class="acc">'+(d.approx?'대략 ':'')+(d.km<10?d.km.toFixed(1):Math.round(d.km))+'km</span>':accessTag(x);})()+'<span class="stars">'+stars(x.lv)+'</span><span class="sm mute">'+lvName(x.lv)+'</span>'+(window.guriBenefitBadge?guriBenefitBadge(guriBenefitPlace(x)):'')+'</div></button>';});
  function _ymd(d){var m=d.getMonth()+1,dd=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(dd<10?"0":"")+dd;}
  function _dd(x,y){return Math.round((new Date(y+"T00:00:00")-new Date(x+"T00:00:00"))/864e5);}
  function _evBadge(o,td){var n;if(o.L>180)return "";if(o.s<=td){n=_dd(td,o.en);return n===0?"오늘 끝나요":(n<=7?"D-"+n+" 끝나요":"");}n=_dd(td,o.s);return n===1?"내일 시작":(n<=7?n+"일 뒤 시작":"");}
- function evCardHTML(e,bd){var id=e.event_id||e.id,th=e.theme||[];if(typeof th==="string")th=[th];return '<button class="card" data-goevent="'+id+'"><div class="row"><span class="chip c-b">행사</span><span class="sm mute" style="margin-left:auto">'+(e.region||"")+'</span></div><div class="serif" style="font-size:19px;font-weight:800;margin-top:7px">'+discEventName(e)+'</div><div class="sm mute">'+(window.guriEvSub&&guriEvSub(e)?'<b data-gr-sub="1">'+guriEvSub(e)+'</b> · ':'')+th.join(" · ")+'</div><div style="margin-top:8px;font-size:15.5px">📍 '+discEventPlace(e)+'</div><div class="sm mute" style="margin-top:5px">📅 '+discEventStart(e)+(e.end||e.end_date?' ~ '+(e.end||e.end_date):'')+(bd?'<span style="display:inline-block;margin-left:6px;padding:2px 9px;border-radius:999px;background:#fff1d6;color:#8a4b00;font-weight:800;font-size:14px">'+bd+'</span>':'')+(window.guriBenefitBadge?guriBenefitBadge(guriBenefitEvent(e)):'')+'</div></button>';}
+ function evCardHTML(e,bd){var id=e.event_id||e.id,th=e.theme||[];if(typeof th==="string")th=[th];return '<button class="card" data-goevent="'+id+'"><div class="row"><span class="chip c-b">행사</span><span class="sm mute" style="margin-left:auto">'+(e.region||"")+'</span></div><div class="serif" style="font-size:19px;font-weight:800;margin-top:7px">'+discEventName(e)+'</div><div class="sm mute">'+(window.guriEvSub&&guriEvSub(e)?'<b data-gr-sub="1">'+guriEvSub(e)+'</b> · ':'')+th.join(" · ")+'</div><div style="margin-top:8px;font-size:15.5px">📍 '+discEventPlace(e)+(function(){var d=evDist(e);return d?' <span class="acc">'+(d.approx?'대략 ':'')+(d.km<10?d.km.toFixed(1):Math.round(d.km))+'km</span>':'';})()+'</div><div class="sm mute" style="margin-top:5px">📅 '+discEventStart(e)+(e.end||e.end_date?' ~ '+(e.end||e.end_date):'')+(bd?'<span style="display:inline-block;margin-left:6px;padding:2px 9px;border-radius:999px;background:#fff1d6;color:#8a4b00;font-weight:800;font-size:14px">'+bd+'</span>':'')+(window.guriBenefitBadge?guriBenefitBadge(guriBenefitEvent(e)):'')+'</div></button>';}
  var _td=_ymd(new Date()),_dw=new Date().getDay(),_sat=new Date();_sat.setDate(_sat.getDate()+(_dw===6?0:_dw===0?-1:6-_dw));var _sun=new Date(_sat);_sun.setDate(_sun.getDate()+1);
  var _wkS=_ymd(_sat)<_td?_td:_ymd(_sat),_wkE=_ymd(_sun),_G={wk:[],end:[],soon:[],now:[],far:[],long:[]};
  events=events.filter(function(e){var s=String(discEventStart(e)||"").slice(0,10),en=String(e.end||e.end_date||s).slice(0,10);if(!s)return true;return en>=_td;});
@@ -1791,9 +1802,12 @@ function uSpots(){
   (_dd(_td,s)<=30?_G.soon:_G.far).push(o);});
  function _by(k,k2){return function(x,y){return x[k]<y[k]?-1:x[k]>y[k]?1:(x[k2]<y[k2]?-1:x[k2]>y[k2]?1:0);};}
  _G.wk.sort(_by("s","en"));_G.end.sort(_by("en","s"));_G.soon.sort(_by("s","en"));_G.now.sort(_by("en","s"));_G.far.sort(_by("s","en"));
+ if(_byDist){var _dk=function(o){var d=evDist(o.e);return d?d.km:99999;},_sd=function(a,b){return _dk(a)-_dk(b);};["wk","end","soon","now","far","long"].forEach(function(k){_G[k].sort(_sd);});}
  function _head(t,n,sub){return '<div data-ev-group="1" style="grid-column:1/-1;margin:14px 0 2px"><b style="font-size:19px">'+t+'</b> <span class="sm mute">'+n+'건'+(sub?' · '+sub:'')+'</span></div>';}
  function _grp(t,arr,sub){if(!arr.length)return "";return _head(t,arr.length,sub)+arr.map(function(o){return evCardHTML(o.e,_evBadge(o,_td));}).join("");}
  var _others=_G.wk.length+_G.end.length+_G.soon.length+_G.now.length+_G.far.length;
+ var _all=[].concat(_G.wk,_G.end,_G.soon,_G.now,_G.far,_G.long).sort(function(a,b){var x=evDist(a.e),y=evDist(b.e);return (x?x.km:99999)-(y?y.km:99999);});
+ if(_byDist){h+=_all.length?_head("가까운 순",_all.length,"기준: "+(GPSON?"지금 계신 곳":basePt().name))+_all.map(function(o){return evCardHTML(o.e,_evBadge(o,_td));}).join(""):"";}else
  h+=_grp("이번 주말에 가요",_G.wk,"하루·며칠짜리 행사")+_grp("곧 끝나요",_G.end,"7일 안")+_grp("곧 시작해요",_G.soon,"30일 안")+_grp("지금 하고 있어요",_G.now,"끝나는 순")+_grp("더 먼 일정",_G.far,"")
  +(_G.long.length?'<details data-ev-group="long" style="grid-column:1/-1;margin-top:14px"'+((String(DISC_Q||"").trim()||!_others)?' open':'')+'><summary style="cursor:pointer;min-height:48px;font-size:19px;font-weight:800;padding:10px 0">상시 운영 · 언제든 갈 수 있어요 <span class="sm mute">'+_G.long.length+'건 · 눌러서 펼치기</span></summary><div class="grid2" style="margin-top:8px">'+_G.long.map(function(o){return evCardHTML(o.e,"");}).join("")+'</div></details>':"");
  return head("t")+'<div class="sec">'+discFilterUI()+'<div class="row" style="margin:16px 0 9px"><b style="font-size:19px">찾아본 결과</b><span class="sm mute" style="margin-left:auto">장소 '+places.length+' · 행사 '+events.length+'</span></div>'+(h?'<div class="grid2">'+h+'</div>':emptyBox())+
@@ -17689,6 +17703,32 @@ window.GUNGRI_UNIFIED_PLACE_EVENT_DETAIL_V150=true;
   var top=sc.slice().sort(function(a,b){return b.s-a.s||a.i-b.i;}).slice(0,3).sort(function(a,b){return a.i-b.i;}).map(function(o){return o.x;});
   var good=top.concat(tags.slice(0,4));
   return {hook:hook,good:good};}
+ /* ---------- 인근 추천: 장소 → 근처 행사 / 행사 → 근처 장소 (정확한 좌표가 있는 것만) ---------- */
+ function nbPt(o,isEv){try{if(isEv){if(o.feedLat&&o.feedLng)return {lat:+o.feedLat,lng:+o.feedLng};var q=W.guriEvPoint&&W.guriEvPoint(o);return q&&!q.approx?{lat:q.lat,lng:q.lng}:null;}
+   var la=+(o.lat||o.feedLat),ln=+(o.lng||o.feedLng);return (isFinite(la)&&isFinite(ln)&&la>32&&la<39.5&&ln>123&&ln<132.5)?{lat:la,lng:ln}:null;}catch(e){return null;}}
+ function nbKm(a,b){var dy=(a.lat-b.lat)*111,dx=(a.lng-b.lng)*111*Math.cos((a.lat+b.lat)/2*Math.PI/180);return Math.sqrt(dx*dx+dy*dy);}
+ function nbKmTxt(k){return k<1?Math.max(50,Math.round(k*20)*50)+'m':(k<10?k.toFixed(1):Math.round(k))+'km';}
+ function nbNorm(t){return String(t||'').replace(/\[[^\]]*\]|\([^)]*\)/g,'').replace(/[\s·\-_.,]/g,'');}
+ function nbPubP(p){try{var st=(W.GR&&GR.contentState)?GR.contentState('PLACE',p.id):null;return (st||p.status)==='PUBLISHED';}catch(e){return p.status==='PUBLISHED';}}
+ function nbPubE(e){try{var st=(W.GR&&GR.contentState)?GR.contentState('EVENT',e.event_id||e.id):null;return (st||e.gr_state||e.publication_state)==='PUBLISHED';}catch(e2){return false;}}
+ function nbCat(p){var t=(p.k||[]).join(' ')+' '+(p.n||'');return /식당|맛집|카페|시장|음식|먹거리|빵|디저트/.test(t)?'food':/공원|둘레길|산책|호수|숲|걷|습지|수목원|정원|해안/.test(t)?'walk':'see';}
+ function nbCard(kind,id,title,sub,km){return '<button class="card" '+(kind==='E'?'data-goevent="':'data-go="s:')+esc(id)+'" style="width:100%;text-align:left;margin:8px 0 0;padding:12px 14px"><div class="row"><span class="chip '+(kind==='E'?'c-b':'c-ok')+'">'+(kind==='E'?'행사':'장소')+'</span><span class="sm mute" style="margin-left:auto">'+esc(nbKmTxt(km))+'</span></div><div class="serif" style="font-size:18px;font-weight:800;margin-top:6px">'+esc(title)+'</div>'+(sub?'<div class="sm mute" style="margin-top:3px">'+esc(sub)+'</div>':'')+'</button>';}
+ function nearbyHTML(vm){
+  var ev=vm.kind==='EVENT',td=new Date(),ymd=td.getFullYear()+'-'+('0'+(td.getMonth()+1)).slice(-2)+'-'+('0'+td.getDate()).slice(-2),out='';
+  if(!ev){
+   var sp=(W.SPOTS||[]).filter(function(x){return x.id===vm.id;})[0];if(!sp)return '';var c=nbPt(sp,false);if(!c)return '';
+   var L=[];(typeof discEvents==='function'?discEvents():[]).forEach(function(e){if(!nbPubE(e))return;var en=String(e.end||e.end_date||e.start||e.start_date||'').slice(0,10);if(en&&en<ymd)return;var q=nbPt(e,true);if(!q)return;var k=nbKm(c,q);if(k<=5)L.push({e:e,k:k,s:String(e.start||e.start_date||'').slice(0,10)});});
+   if(!L.length)return '';L.sort(function(a,b){var an=a.s<=ymd?0:1,bn=b.s<=ymd?0:1;return a.k-b.k+(an-bn)*0.0001;});
+   out='<div class="gd150-panel" data-gr-nearby="event"><h3>🎪 이 근처에서 열리는 행사</h3>'+L.slice(0,3).map(function(o){var e=o.e,s=o.s,en=String(e.end||e.end_date||'').slice(0,10);return nbCard('E',e.event_id||e.id,(typeof discEventName==='function'?discEventName(e):e.name),(s?s.slice(5).replace('-','/'):'')+(en&&en!==s?' ~ '+en.slice(5).replace('-','/'):''),o.k);}).join('')+'</div>';
+   return out;}
+  var e0=(typeof discEvents==='function'?discEvents():[]).filter(function(x){return String(x.event_id||x.id)===String(vm.id);})[0];if(!e0)return '';var c0=nbPt(e0,true);if(!c0)return '';
+  var venue=nbNorm(e0.place_name||''),C=[];
+  (W.SPOTS||[]).forEach(function(p){if(!p||p.admin_hidden===true||!nbPubP(p))return;var q=nbPt(p,false);if(!q)return;var k=nbKm(c0,q);if(k>3)return;var tg=p.k||[];if(tg.indexOf('시장·쇼핑')>=0&&!tg.some(function(t){return /^(시장|전통시장|오일장)$/.test(t);}))return;var n=nbNorm(p.n);if(venue.length>=3&&n&&(n===venue||(n.length>=4&&venue.length>=4&&(n.indexOf(venue)>=0||venue.indexOf(n)>=0))))return;
+   var cd=p.contentDetail||{};C.push({p:p,k:k,r:(cd.summary||p.why)?0:1,c:nbCat(p)});});
+  if(!C.length)return '';C.sort(function(a,b){return a.r-b.r||a.k-b.k;});
+  var pick=[],cnt={};C.forEach(function(o){if(pick.length>=4)return;if((cnt[o.c]||0)>=2)return;cnt[o.c]=(cnt[o.c]||0)+1;pick.push(o);});
+  pick.sort(function(a,b){return a.k-b.k;});
+  return '<div class="gd150-panel" data-gr-nearby="place"><h3>🚶 행사 앞뒤로 들르기 좋은 곳</h3>'+pick.map(function(o){var p=o.p;return nbCard('P',p.id,p.n,[p.ar,p.r].filter(Boolean).join(' ')+(o.c==='food'?' · 먹거리':o.c==='walk'?' · 걷기':' · 구경'),o.k);}).join('')+'</div>';}
  function renderVM(vm,extra){
   var ev=vm.kind==='EVENT';
   try{var nh=nz(vm.hook||''),dup=nh.length>=12&&(vm.good||[]).some(function(g){var ng=nz(g);return ng.length>=12&&(ng.indexOf(nh)>=0||nh.indexOf(ng)>=0);});
@@ -17716,7 +17756,7 @@ window.GUNGRI_UNIFIED_PLACE_EVENT_DETAIL_V150=true;
    '<div class="gd150-panel gd150-good"><h3>👍 '+(ev?'이런 분께 좋습니다':'이래서 좋습니다')+'</h3>'+(good||'<div class="gd-unknown">'+UNKNOWN+'</div>')+'</div>'+
    '<div class="gd150-panel gd150-know gd-know7" data-gr-know="7"><h3>ⓘ 알고 가세요</h3>'+senior+(vm.stay?row('⏱','머무는 시간',vm.stay):'')+(know||'')+'</div>'+
    '<div class="gd150-source"><b>🧳 '+(ev?'공식 행사정보':'공식정보 확인')+'</b>'+srcHtml+'<small>검증되지 않은 값은 임의로 채우지 않고 ‘확인 중’으로 둡니다.</small></div>'+
-   (extra||'')+
+   (extra||'')+(function(){try{return nearbyHTML(vm);}catch(e){return '';}})()+
    '<div class="gd-cta-spacer"></div><div class="gd150-actions gd-fixed-cta" data-gr-fixed-cta="1">'+vm.actions.map(function(a){return '<button class="'+(a.main?'primary':'')+'" '+a.attr+'>'+a.label+'</button>';}).join('')+'</div>'+
   '</div>';
  }
@@ -19395,6 +19435,7 @@ body.gr-phview-open{overflow:hidden}
  function fillEvent(e,x){var n=[];
   [['place_name','place_name'],['address','address'],['hours','hours'],['fee','fee'],['organizer','organizer'],['phone','phone'],['why','why']].forEach(function(k){if(has(x[k[1]])&&!has(e[k[0]])&&!locked('EVENT',e.event_id||e.id,k[0])){e[k[0]]=x[k[1]];n.push(k[0]);mark(e,k[0],x.checkedAt);}});
   if(n.length){source('EVENT',e.event_id||e.id,x.source_url,x.source_label,x.checkedAt);}
+  if(x.lat&&x.lng&&!(e.feedLat&&e.feedLng)){e.feedLat=x.lat;e.feedLng=x.lng;}
   e.feedId=x.feedId;return n.length;}
  /* R18: 장소 맞춤 색인 — 장소마다 전체를 훑던 방식(약 12초 먹통)을 id·이름 색인으로 교체. 새 장소가 SPOTS에 추가되면 이어서 색인 */
  var MIDX={S:null,n:0,id:null,nm:null};
@@ -19439,7 +19480,7 @@ body.gr-phview-open{overflow:hidden}
    if(e){if(fillEvent(e,x))st.filledEvents++;var eid=e.event_id||e.id;if(Array.isArray(x.photos)){st.photos+=photos('EVENT',eid,x.photos);if(opt.from!=='cache')pruneAuto('EVENT',eid,x.photos);}return;}
    var o={event_id:x.feedId,id:x.feedId,feedId:x.feedId,name:x.name,title:x.name,start_date:x.start_date||'',start:x.start_date||'',end_date:x.end_date||'',end:x.end_date||'',
     place_name:x.place_name||'',address:x.address||'',region:x.region||'',city:(x.city||'').replace(/(시|군|구)$/,''),hours:x.hours||'',fee:x.fee||'',organizer:x.organizer||'',phone:x.phone||'',
-    why:x.why||'',summary:x.summary||'',theme:(x.theme||[]).slice(),source_url:x.source_url||'',source_label:x.source_label||'',verified:x.checkedAt||'',checked_at:x.checkedAt||'',cart:[],contentOrigin:'TOURAPI_FEED',feedSub:x.sub||'',curation:(x.curation||[]).slice()};
+    why:x.why||'',summary:x.summary||'',theme:(x.theme||[]).slice(),source_url:x.source_url||'',source_label:x.source_label||'',verified:x.checkedAt||'',checked_at:x.checkedAt||'',cart:[],contentOrigin:'TOURAPI_FEED',feedSub:x.sub||'',feedLat:x.lat||null,feedLng:x.lng||null,curation:(x.curation||[]).slice()};
    ['place_name','address','hours','fee','organizer','phone'].forEach(function(k){if(has(x[k]))mark(o,k,x.checkedAt);});
    source('EVENT',o.event_id,x.source_url,x.source_label,x.checkedAt);
    g.contentIngest('EVENT',o,{note:'TourAPI 자동 수집 '+(feed.generatedAt||'').slice(0,10)});
