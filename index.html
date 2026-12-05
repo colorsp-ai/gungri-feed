@@ -21767,7 +21767,7 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
  W.addEventListener('resize',fit);
  function closeG(){kkClear();clearTimeout(G.bt);clearTimeout(G.idle);clearTimeout(G.sf);TTSID++;G.paused=false;G.buf='';var e=box();if(e)e.remove();D.body.classList.remove('gr-reg-open');G.open=false;G.micOn=false;try{if(G.rec)G.rec.abort();}catch(x){}G.listening=false;try{W.speechSynthesis&&W.speechSynthesis.cancel();}catch(x){}}
  function goFind(){closeG();var c=D.querySelector('[data-ui-axis="place"]');if(c&&D.body.classList.contains('visual-home')){c.click();return;}try{D.body.classList.remove('visual-home');W.UV='t';W.SUB='spot';W.render();}catch(e){}}
- function goPlace(id){closeG();try{W.guriGo('PLACE_DETAIL',{id:id});}catch(e){}}
+ function goPlace(id){closeG();setTimeout(function(){try{W.guriGo('PLACE_DETAIL',{id:id});}catch(e){}},450);}
  D.addEventListener('click',function(ev){var t=ev.target;if(!t||!t.closest)return;
   var mc=t.closest('#frontAiMascot,.front-ai-mascot');if(mc){ev.preventDefault();ev.stopPropagation();openG();return;}
   var tt=t.closest('[data-ggtour]');if(tt){ev.preventDefault();var tid=tt.getAttribute('data-ggtour');closeG();setTimeout(function(){try{W.guriTours&&W.guriTours.open(tid);}catch(e){}},450);return;}
