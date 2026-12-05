@@ -4159,14 +4159,14 @@ function mReject(){
 function tabs(){
  var t;
  if(me().role==="USER"){
-  t=isGuest()?[["h","⌂"],["today","☀"],["week","📅"],["signup","＋"]]:[["h","⌂"],["today","☀"],["week","📅"],["mine","🗂"],["passport","🎫"]];
+  t=isGuest()?[["h","⌂"],["disc","🧭"],["week","📅"],["signup","＋"]]:[["h","⌂"],["disc","🧭"],["week","📅"],["mine","🗂"],["passport","🎫"]];
   return '<div class="tabs">'+t.map(function(x){
    var nb=myNoticeCount();var b=(x[0]==="h"&&nb)?'<span class="bdg">'+nb+'</span>':'';
    var on=(UV===x[0])||
     (x[0]==="h"&&["detail","spot","room","capapply","spotreq","trust","compnew","phnew","done","signup","friendinvite","eventspot","quicknew"].indexOf(UV)>=0)||
-    (x[0]==="today"&&["what","who","why","c","v","e","m","t"].indexOf(UV)>=0)||
+    (x[0]==="disc"&&["today","what","who","why","c","v","e","m","t"].indexOf(UV)>=0)||
     (x[0]==="mine"&&["tk","exc","excd","history","prof","invset","blocked","onb"].indexOf(UV)>=0);
-   return '<button class="tab'+(on?' on':'')+'" '+(x[0]==="h"?'data-home="1"':'data-uv="'+x[0]+'"')+'><i>'+x[1]+'</i>'+({h:'홈',today:'오늘 궁리',week:'이번 주',mine:'나의 궁리',passport:'궁리여권',signup:'가입'}[x[0]])+b+'</button>';}).join('')+'</div>';}
+   return '<button class="tab'+(on?' on':'')+'" '+(x[0]==="h"?'data-home="1"':x[0]==="disc"?'data-gr-route="DISCOVERY"':'data-uv="'+x[0]+'"')+'><i>'+x[1]+'</i>'+({h:'홈',disc:'어디가볼까',today:'오늘 궁리',week:'이번 주',mine:'나의 궁리',passport:'궁리여권',signup:'가입'}[x[0]])+b+'</button>';}).join('')+'</div>';}
  if(isCap()){
   var rs=roomsOf(me().n),un=0;rs.forEach(function(r){un+=unread(r);});
   t=[["chome","⌂","홈"],["today","☀","오늘 궁리"],["week","📅","이번 주"],["cops","🛠","운영"],["mine","🗂","나의 궁리"],["cmore","☰","더보기"]];
@@ -19042,6 +19042,7 @@ window.GUNGRI_UNIFIED_PLACE_EVENT_DETAIL_V150=true;
  W.guriNavKeys=function(){return STACK.map(key);};
  W.addEventListener('popstate',function(){
   if(IGNORE_POP){IGNORE_POP=false;return;}
+  if(W.__grOvBack)return; /* 겹창을 닫느라 생긴 뒤로가기 — 화면 이동 금지 */
   if(overlayBack()){if(STACK.length)histPush();return;} /* 등록·초대 창이 열려 있으면 창만 닫고 화면은 그대로 */
   SENT=false;
   if(STACK.length){var now=snap(),nk=key(now);while(STACK.length){var s=STACK.pop();if(s.ACC===now.ACC&&key(s)!==nk){restore(s);break;}}if(STACK.length)histPush();}
@@ -25304,10 +25305,12 @@ function sendPlaceReq(){
  '#grTc ol{margin:0;padding:0;list-style:none}#grTc li{padding:9px 0;border-top:1px solid #edf1ef;display:flex;gap:10px;align-items:center}#grTc li:first-child{border-top:0}#grTc li i{flex:none;width:26px;height:26px;border-radius:50%;background:#0f6b45;color:#fff;font-style:normal;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}#grTc li span{flex:1}#grTc li button{flex:none;min-height:40px;padding:0 12px;border:2px solid #0f6b45;border-radius:12px;background:#fff;color:#0f6b45;font-size:15px;font-weight:800}'+
  '#grTc .note{font-size:14px;color:#5b6a63;line-height:1.5;margin:6px 2px}#grTc .chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}#grTc .chips button{min-height:40px;padding:0 14px;border:1px solid #bbb;border-radius:20px;background:#fff;font-size:15px;font-weight:700;color:#333}#grTc .chips button.on{background:#0f6b45;color:#fff;border-color:#0f6b45}'+
  '#grTc input[type=search]{width:100%;box-sizing:border-box;height:48px;border:2px solid #9cc9b4;border-radius:14px;padding:0 12px;font-size:17px;margin:0 0 10px}#grTc .cd{display:block;width:100%;text-align:left;background:#fff;border:1px solid #d7e2dc;border-radius:14px;padding:12px 14px;margin:0 0 9px;font-size:17px;line-height:1.45;color:#1f2a30}#grTc .cd b{display:block;font-size:18px}#grTc .cd small{display:block;color:#5b6a63;font-size:14px;margin-top:2px}'+
- '.tc-panel{margin:12px 0;padding:12px 14px;background:#eef7f2;border:2px solid #0f6b45;border-radius:16px}.tc-panel h3{margin:0 0 8px;font-size:18px;color:#0f6b45}.tc-panel button{display:block;width:100%;text-align:left;min-height:52px;margin:0 0 8px;padding:8px 12px;background:#fff;border:1px solid #9cc9b4;border-radius:12px;font-size:16px;font-weight:700;color:#1f2a30;line-height:1.4}.tc-panel button small{display:block;font-size:13.5px;font-weight:600;color:#5b6a63}.tc-home{display:flex;align-items:center;gap:12px;width:calc(100% - 24px);min-height:76px;margin:14px 12px;padding:12px 16px;background:#0f6b45;color:#fff;border:0;border-radius:18px;text-align:left;box-shadow:0 3px 10px rgba(15,107,69,.35)}.tc-home .tc-ic{font-size:34px;line-height:1}.tc-home .tc-tx{flex:1}.tc-home b{display:block;font-size:19px;font-weight:800}.tc-home small{display:block;font-size:14px;font-weight:600;opacity:.95;margin-top:2px}.tc-home .tc-go{font-size:30px;font-weight:700}.tc-entry{display:block;width:100%;min-height:56px;margin:10px 0;padding:10px 14px;background:#fff;border:2px solid #0f6b45;border-radius:16px;font-size:17px;font-weight:800;color:#0f6b45;text-align:left}.tc-entry small{display:block;font-size:13.5px;font-weight:600;color:#5b6a63}';
+ '.tc-entry,.rt-entry{display:none!important}.tc-panel{margin:12px 0;padding:12px 14px;background:#eef7f2;border:2px solid #0f6b45;border-radius:16px}.tc-panel h3{margin:0 0 8px;font-size:18px;color:#0f6b45}.tc-panel button{display:block;width:100%;text-align:left;min-height:52px;margin:0 0 8px;padding:8px 12px;background:#fff;border:1px solid #9cc9b4;border-radius:12px;font-size:16px;font-weight:700;color:#1f2a30;line-height:1.4}.tc-panel button small{display:block;font-size:13.5px;font-weight:600;color:#5b6a63}.tc-home{display:flex;align-items:center;gap:12px;width:calc(100% - 24px);min-height:76px;margin:14px 12px;padding:12px 16px;background:#0f6b45;color:#fff;border:0;border-radius:18px;text-align:left;box-shadow:0 3px 10px rgba(15,107,69,.35)}.tc-home .tc-ic{font-size:34px;line-height:1}.tc-home .tc-tx{flex:1}.tc-home b{display:block;font-size:19px;font-weight:800}.tc-home small{display:block;font-size:14px;font-weight:600;opacity:.95;margin-top:2px}.tc-home .tc-go{font-size:30px;font-weight:700}.tc-entry{display:block;width:100%;min-height:56px;margin:10px 0;padding:10px 14px;background:#fff;border:2px solid #0f6b45;border-radius:16px;font-size:17px;font-weight:800;color:#0f6b45;text-align:left}.tc-entry small{display:block;font-size:13.5px;font-weight:600;color:#5b6a63}';
  D.head.appendChild(st);
  function box(){return D.getElementById('grTc');}
  function close(){var e=box();if(e)e.remove();}
+ var VIEW='',FROML=false;
+ function up(){if(VIEW==='tour'&&FROML){FROML=false;openList({sido:LS.sido});return;}close();}
  function shell(title,body){close();var e=D.createElement('div');e.id='grTc';e.setAttribute('role','dialog');e.setAttribute('aria-label',title);e.innerHTML='<div class="h"><b>'+esc(title)+'</b><button type="button" data-tc="close">닫기 ✕</button></div><div class="b">'+body+'</div>';D.body.appendChild(e);return e;}
  function badges(t){var o='';if(t.senior)o+='<span class="bd">경로 할인 있음</span>';if(t.paused)o+='<span class="bd r">운영 중단 안내</span>';if(stale(t))o+='<span class="bd w">오래된 정보('+esc(String(t.date).slice(0,4))+')</span>';return o;}
  function openTour(id){var t=byId(id);if(!t)return;build();var m=IDX.tp[t.id]||[],ph=phoneOf(t);
@@ -25321,7 +25324,7 @@ function sendPlaceReq(){
    (t.around&&t.around.length?'<div class="r"><small>👀 주변에서 볼 만한 곳</small>'+t.around.slice(0,12).map(esc).join(' · ')+'</div>':'')+
    '<div class="r"><small>☎ 문의·예약</small>'+(ph?'<a href="tel:'+esc(ph.replace(/-/g,''))+'">'+esc(ph)+' 전화하기</a><br>':'')+(t.ask&&!ph?esc(t.ask)+'<br>':'')+(/^https?:\/\//i.test(t.url)?'<a href="'+esc(t.url)+'" target="_blank" rel="noopener">홈페이지에서 확인하기</a>':'')+(t.org?'<br><span style="font-size:15px;color:#444">관리: '+esc(t.org)+'</span>':'')+'</div>'+
    '<div class="note">자료 기준일 '+esc(t.date||'확인 중')+'. 운영일과 요금은 바뀔 수 있어요. 가시기 전에 전화나 홈페이지로 꼭 확인해 주세요. 출처: 전국시티투어정보표준데이터(공공데이터포털).</div>';
-  shell(t.name,body);}
+  shell(t.name,body);VIEW='tour';}
  var LS={sido:'',q:'',senior:false};
  function listHTML(){var me=myReg(),a=TOURS.filter(function(t){if(LS.sido&&t.sido!==LS.sido)return false;if(LS.senior&&!t.senior)return false;if(LS.q){var q=normAll(LS.q);if((normAll(t.name+t.gu+t.sidoName+t.stops.join(' '))).indexOf(q)<0)return false;}return true;});
   a.sort(function(x,y){return (me&&(y.sido===me)-(x.sido===me))||rank(x,y)||String(x.sido).localeCompare(y.sido);});
@@ -25330,21 +25333,21 @@ function sendPlaceReq(){
   var sd=[];TOURS.forEach(function(t){if(sd.indexOf(t.sido)<0)sd.push(t.sido);});var me=myReg();sd.sort(function(a,b){return (b===me)-(a===me)||a.localeCompare(b);});
   var body='<div class="note">차를 몰지 않아도 되는 시티투어예요. 전국 '+TOURS.length+'개 코스. 가시기 전에 꼭 문의처로 확인해 주세요.</div><input type="search" id="tcQ" placeholder="지역·장소로 찾기 (예: 파주, 수목원)" value="'+esc(LS.q)+'" aria-label="시티투어 찾기">'+
    '<div class="chips"><button type="button" data-tc="sido" data-v=""'+(LS.sido?'':' class="on"')+'>전체</button>'+sd.map(function(s){return '<button type="button" data-tc="sido" data-v="'+esc(s)+'"'+(LS.sido===s?' class="on"':'')+'>'+esc(s)+'</button>';}).join('')+'</div><div class="chips"><button type="button" data-tc="senior"'+(LS.senior?' class="on"':'')+'>경로 할인 있는 코스만</button></div><div id="tcList">'+listHTML()+'</div>';
-  shell('🚌 시티투어',body);}
+  shell('🚌 시티투어',body);VIEW='list';FROML=false;}
  function refreshList(){var l=D.getElementById('tcList');if(l)l.innerHTML=listHTML();}
  D.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest?ev.target.closest('[data-tc],[data-tcopen],[data-tclist]'):null;if(!t)return;
   var a=t.getAttribute('data-tc');
-  if(t.hasAttribute('data-tcopen')){ev.preventDefault();ev.stopPropagation();openTour(t.getAttribute('data-tcopen'));return;}
+  if(t.hasAttribute('data-tcopen')){ev.preventDefault();ev.stopPropagation();openTour(t.getAttribute('data-tcopen'));FROML=false;return;}
   if(t.hasAttribute('data-tclist')){ev.preventDefault();ev.stopPropagation();openList();return;}
   ev.preventDefault();
-  if(a==='close')close();
-  else if(a==='tour')openTour(t.getAttribute('data-id'));
+  if(a==='close')up();
+  else if(a==='tour'){openTour(t.getAttribute('data-id'));FROML=true;}
   else if(a==='sido'){LS.sido=t.getAttribute('data-v')||'';openList({sido:LS.sido});}
   else if(a==='senior'){LS.senior=!LS.senior;openList({sido:LS.sido});}
   else if(a==='go'){var k=t.getAttribute('data-k'),id=t.getAttribute('data-id');close();setTimeout(function(){try{if(W.guriGo)W.guriGo(k==='e'?'EVENT_DETAIL':'PLACE_DETAIL',{id:id});else if(k==='e'&&W.guriOpenEventDetail)W.guriOpenEventDetail(id);else if(W.guriOpenPlaceDetail)W.guriOpenPlaceDetail(id);}catch(e){}},450);}
  },true);
  D.addEventListener('input',function(e){if(e.target&&e.target.id==='tcQ'){LS.q=e.target.value;refreshList();}},true);
- (W.guriOverlayBacks=W.guriOverlayBacks||[]).push(function(){if(box()){close();return true;}return false;});
+ (W.guriOverlayBacks=W.guriOverlayBacks||[]).push(function(){if(box()){up();return true;}return false;});
  /* ---------- 장소·행사 상세 아래 / 찾기 화면 위에 자동으로 붙이기 ---------- */
  function decorate(){
   var d=D.querySelector('.gd150[data-gr-detail]');
@@ -25515,7 +25518,7 @@ function sync(){
  }
  for(i=OPEN.length-1;i>=0;i--)if(now.indexOf(OPEN[i])<0){
   var id=OPEN.splice(i,1)[0];
-  IGN=true;try{history.back();}catch(e){}setTimeout(function(){IGN=false;},350);
+  IGN=true;W.__grOvBack=1;try{history.back();}catch(e){}setTimeout(function(){IGN=false;W.__grOvBack=0;},450);
  }
 }
 function sched(){if(TS)return;TS=setTimeout(sync,30);}
@@ -25524,7 +25527,7 @@ addEventListener('popstate',function(){
  if(IGN)return;
  var st=history.state;
  if(OPEN.length){
-  var id=OPEN.pop();IGN=true;closeOv(id);setTimeout(function(){IGN=false;sync();},350);
+  var id=OPEN.pop();IGN=true;W.__grOvBack=1;closeOv(id);setTimeout(function(){IGN=false;W.__grOvBack=0;sync();},450);
  }
 });
 /* 관찰기 — 앱은 MutationObserver를 GuriHooks로 바꿔 놓았으므로 훅에 직접 등록 */
@@ -25706,6 +25709,8 @@ if(W.GuriHooks&&W.GuriHooks.add)W.GuriHooks.add(go);setInterval(go,1500);go();})
  function sumLine(t){var a=[];if(t.km)a.push((Math.round(t.km*10)/10)+'km');a.push(hm(t.min));if(t.level)a.push(t.level);if(t.start){var tr=tier(t);a.push('구리에서 약 '+Math.round(tr.d)+'km');}return a.join(' · ');}
  function mapQ(t,s){var q=String(t.sigun||'').replace(/^(한국관광공사|두루누비).*/,'')+' '+s;return 'https://map.kakao.com/link/search/'+encodeURIComponent(q.replace(/\s+/g,' ').trim());}
  var CURT=null;
+ var VIEW='',FROML=false;
+ function up(){if(VIEW==='route'&&FROML){FROML=false;openList();return;}close();}
  function openRoute(id){var t=byId(id);if(!t)return;CURT=t;
   var warn=bad(t)?'<div class="r" style="border-color:#e0a050;background:#fff8ec"><small>⚠ 확인이 필요해요</small>공공데이터에 적힌 '+(t.flags.join(', '))+'. 걷기 전에 관리 기관에 꼭 문의해 주세요.</div>':'';
   var PP=t.line?pointsOf(t):[];var stops='';if(!t.line&&(t.via&&t.via.length||t.from)){var seq=[t.from].concat(t.via||[]).concat([t.to]).filter(function(x,i,a){return x&&a.indexOf(x)===i;});
@@ -25720,7 +25725,7 @@ if(W.GuriHooks&&W.GuriHooks.add)W.GuriHooks.add(go);setInterval(go,1500);go();})
    (t.summary?'<div class="r"><small>📝 소개</small>'+esc(t.summary)+'</div>':'')+stops+pl+
    '<div class="r"><small>☎ 문의</small>'+(ph?'<a href="tel:'+esc(ph.replace(/-/g,''))+'">'+esc(ph)+' 전화하기</a><br>':'')+esc(t.org||'')+'</div>'+
    '<div class="note">자료 기준일 '+esc(t.asof||'확인 중')+'. 길 상태·통제는 바뀔 수 있어요. 가시기 전에 꼭 확인해 주세요. 출처: '+esc(t.src)+'.</div>';
-  shell(t.n,body);}
+  shell(t.n,body);VIEW='route';}
  function filtered(){var q=norm(LS.q),a=ALL.filter(function(t){if(LS.t&&bucket(t)!==LS.t&&!(LS.t==='4'&&(bucket(t)==='1'||bucket(t)==='2')))return false;if(LS.t==='2'&&bucket(t)==='1'){}if(LS.s&&t.sido!==LS.s)return false;if(q&&norm(t.n+t.sigun+t.from+t.to+(t.via||[]).join(''))().indexOf(q)<0)return false;return true;});
   return a;}
  function sortList(a){return a.map(function(t){return {t:t,r:tier(t)};}).sort(function(x,y){return (x.r.k-y.r.k)||((bad(x.t)?1:0)-(bad(y.t)?1:0))||((x.r.d==null?9999:x.r.d)-(y.r.d==null?9999:y.r.d))||((x.t.min||9999)-(y.t.min||9999));}).map(function(o){return o.t;});}
@@ -25733,15 +25738,15 @@ if(W.GuriHooks&&W.GuriHooks.add)W.GuriHooks.add(go);setInterval(go,1500);go();})
    var body='<div class="note">걷기 좋은 길 '+ALL.length+'개예요. 가까운 길부터 보여 드려요. 시간은 안내 기관이 적은 값이니 가시기 전에 꼭 확인해 주세요.</div><input type="search" id="rtQ" placeholder="길 이름·동네로 찾기 (예: 구리, 둘레길)" value="'+esc(LS.q)+'" aria-label="길 찾기">'+
     '<div class="chips" role="group" aria-label="걷는 시간">'+T.map(function(x){return '<button type="button" data-rt="time" data-v="'+x[0]+'"'+(LS.t===x[0]?' class="on"':'')+'>'+x[1]+'</button>';}).join('')+'</div>'+
     '<div class="chips" role="group" aria-label="지역">'+SD.map(function(x){return '<button type="button" data-rt="sido" data-v="'+x+'"'+(LS.s===x?' class="on"':'')+'>'+(x||'전국')+'</button>';}).join('')+'</div><div id="rtList">'+listHTML()+'</div>';
-   shell('🥾 걷기 좋은 길',body);};
+   shell('🥾 걷기 좋은 길',body);VIEW='list';FROML=false;};
   if(ALL)go();else{shell('🥾 걷기 좋은 길','<div class="note">길 정보를 불러오는 중이에요…</div>');load().then(function(a){if(!a||!a.length){shell('🥾 걷기 좋은 길','<div class="note">길 정보를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.</div>');return;}go();});}}
  function refresh(){var l=D.getElementById('rtList');if(l)l.innerHTML=listHTML();}
  D.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest?ev.target.closest('[data-rt],[data-rtopen],[data-rtlist]'):null;if(!t)return;
   if(t.hasAttribute('data-rtlist')){ev.preventDefault();ev.stopPropagation();openList();return;}
-  if(t.hasAttribute('data-rtopen')){ev.preventDefault();ev.stopPropagation();var id=t.getAttribute('data-rtopen');load().then(function(){openRoute(id);});return;}
+  if(t.hasAttribute('data-rtopen')){ev.preventDefault();ev.stopPropagation();var id=t.getAttribute('data-rtopen');load().then(function(){openRoute(id);FROML=false;});return;}
   var a=t.getAttribute('data-rt');ev.preventDefault();
   if(a==='me'){whereAmI(t);return;}
-  if(a==='close')close();else if(a==='open')openRoute(t.getAttribute('data-id'));
+  if(a==='close')up();else if(a==='open'){openRoute(t.getAttribute('data-id'));FROML=true;}
   else if(a==='time'){LS.t=t.getAttribute('data-v')||'';LS.n=30;openList();}
   else if(a==='sido'){LS.s=t.getAttribute('data-v')||'';LS.n=30;openList();}
   else if(a==='more'){LS.n+=30;refresh();}
@@ -25761,7 +25766,7 @@ if(W.GuriHooks&&W.GuriHooks.add)W.GuriHooks.add(go);setInterval(go,1500);go();})
   },function(e){out.textContent=(e&&e.code===1)?'위치 사용이 꺼져 있어요. 휴대폰 설정에서 브라우저의 위치 권한을 허용해 주세요.':'위치를 가져오지 못했어요. 잠시 뒤 다시 눌러 주세요.';},{enableHighAccuracy:true,timeout:12000,maximumAge:15000});}
  D.addEventListener('click',function(ev){var g=ev.target&&ev.target.closest?ev.target.closest('[data-rtp]'):null;if(!g)return;var li=D.getElementById('rtp'+g.getAttribute('data-rtp'));if(li){li.scrollIntoView({block:'center',behavior:'smooth'});li.style.background='#fff3c4';setTimeout(function(){li.style.background='';},1600);}},true);
  D.addEventListener('input',function(e){if(e.target&&e.target.id==='rtQ'){LS.q=e.target.value;LS.n=30;refresh();}},true);
- (W.guriOverlayBacks=W.guriOverlayBacks||[]).push(function(){if(box()){close();return true;}return false;});
+ (W.guriOverlayBacks=W.guriOverlayBacks||[]).push(function(){if(box()){up();return true;}return false;});
  /* ---------- 홈·찾기 화면 입구 / 장소 상세 아래 '이 장소를 지나는 길' ---------- */
  function routesFor(pid){var o=[];(ALL||[]).forEach(function(t){if(t.places&&t.places.indexOf(pid)>=0)o.push(t);});return o;}
 
