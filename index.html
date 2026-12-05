@@ -8510,20 +8510,49 @@ body:not(.gate-dev) #quickRecommendBtn{display:none!important}
  window.GATE_RELEASE=RELEASE;
 
  // Dev tools are hidden from normal users. Enable with ?dev=1 or 5 taps on invisible bottom-left target.
- function setDev(on){
+ /* 운영진 전용: DEV 도구는 운영진(staff_roles 등록 계정)으로 로그인했을 때만 켜진다.
+    ?dev=1 · 저장값 · 좌하단 5회 탭 모두 같은 확인을 거친다. 일반 방문자는 켤 수 없다. */
+ function setDev(on,keep){
    document.body.classList.toggle("gate-dev",!!on);
+   if(keep)return;
    try{localStorage.setItem("GUNGRI_DEV_MODE",on?"1":"0");}catch(e){}
  }
- function initDev(){
-   var on=false;
+ function checkStaff(){
    try{
-     on=new URLSearchParams(location.search).get("dev")==="1" || localStorage.getItem("GUNGRI_DEV_MODE")==="1";
+     var c=window.guriCloud;
+     if(!c||!c._sess||!c._sess())return Promise.resolve(null);
+     return c._rest("/staff_roles?select=role").then(function(r){return !!(r&&r.length);},function(){return null;});
+   }catch(e){return Promise.resolve(null);}
+ }
+ function waitStaff(cb){
+   var n=0;(function tick(){checkStaff().then(function(v){
+     if(v!==null){cb(v);return;}
+     if(++n<40)setTimeout(tick,500);else cb(null);
+   });})();
+ }
+ function initDev(){
+   var want=false;
+   try{
+     want=new URLSearchParams(location.search).get("dev")==="1" || localStorage.getItem("GUNGRI_DEV_MODE")==="1";
    }catch(e){}
-   setDev(on);
+   setDev(false,true);
+   if(want)waitStaff(function(v){
+     if(v===true)setDev(true);
+     else if(v===false)setDev(false);
+   });
    var taps=0,timer=null,t=document.getElementById("gateDevToggle");
    if(t)t.addEventListener("click",function(){
      taps++;clearTimeout(timer);timer=setTimeout(()=>taps=0,1400);
-     if(taps>=5){setDev(!document.body.classList.contains("gate-dev"));taps=0;}
+     if(taps>=5){
+       taps=0;
+       if(document.body.classList.contains("gate-dev")){setDev(false);return;}
+       waitStaff(function(v){
+         try{
+           if(v===true){setDev(true);}
+           else alert(v===null?"운영진 계정으로 로그인한 뒤 다시 시도해 주세요.":"운영진 권한이 없는 계정입니다.");
+         }catch(e){}
+       });
+     }
    });
  }
 
