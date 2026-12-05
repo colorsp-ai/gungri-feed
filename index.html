@@ -20261,7 +20261,7 @@ body.guri-r14-input-focus #v2992DevRoleBtn,body.guri-r14-input-focus #v2999QaBtn
  var PURPOSE=[['나가요',/경관|정원|수목원|해안|수변|호수|전망|섬|공원|산/],['움직여요',/걷기|산책|둘레길|숲|COURSE|트레킹|오름|벼랑길|케이블카|습지/],['배워요',/박물관|미술관|전시|과학|역사|유적|문학|도서관|체험|공예|도자|한지|목공|창작/],['만나요',/시장|먹거리|음식|식문화|골목|카페|복합문화/],['나눠요',/봉사|나눔|농촌|생활체험/]];
  function placeText(p){var d=p.contentDetail||{};return [(p.k||[]).join(' '),p.n,d.companions||'',d.notice||'',d.facilities||'',d.bestTime||'',d.stay||''].join(' ');}
  function purposesOf(p){var t=(p.k||[]).join(' ')+' '+p.n;return PURPOSE.filter(function(x){return x[1].test(t);}).map(function(x){return x[0];});}
- function cityOf(p){var t=String(p.a||'').split(/\s+/),c=(t[1]||'').replace(/특별시|광역시/,'');return /^[가-힣]{1,6}(시|군|구)$/.test(c)?c:'';}
+ function cityOf(p){return W.guriCityOf?W.guriCityOf(p):'';}
  function soloFit(p){var d=p.contentDetail||{};return /혼자/.test(d.companions||'')||/미술관|박물관|전시|도서관|수목원|정원|산책|걷기|둘레길|COURSE|숲/.test((p.k||[]).join(' '));}
  function groupFit(p){var d=p.contentDetail||{};return /친구|모임|가족|부부|동행/.test(d.companions||'')||hasOpenMeet('PLACE',p.id);}
  function hasOpenMeet(kind,id){var k=kind+':'+id;return meets().some(function(m){return m.sourceEntityKey===k&&live(m)&&publicMeet(m);});}
@@ -21417,7 +21417,7 @@ body.guri-r14-input-focus #v2992DevRoleBtn,body.guri-r14-input-focus #v2999QaBtn
  var bpp=W.discPlacePass,bep=W.discEventPass;
  if(typeof bpp==='function')W.discPlacePass=function(x){if(!bpp(x))return false;if(W.DISC_SIDO!=='ALL'&&sidoOfPlace(x)!==W.DISC_SIDO)return false;return true;};
  if(typeof bep==='function')W.discEventPass=function(e){if(!bep(e))return false;if(W.DISC_SIDO!=='ALL'&&sidoOfEvent(e)!==W.DISC_SIDO)return false;return true;};
- function cityOf(p){var t=String(p.a||'').split(/\s+/),c=(t[1]||'').replace(/특별시|광역시/,'');return /^[가-힣]{1,6}(시|군|구)$/.test(c)?c:'';}
+ function cityOf(p){return W.guriCityOf?W.guriCityOf(p):'';}
  function citiesOf(sd){var c={},save=W.DISC_CITY;W.DISC_CITY='ALL';  /* 지금 조건으로 실제 보이는 곳이 있는 시·군·구만 목록에 */
   try{(W.SPOTS||[]).forEach(function(p){if(p.admin_hidden===true||sidoOfPlace(p)!==sd)return;var k=cityOf(p);if(!k)return;if(typeof W.discPlacePass==='function'&&!W.discPlacePass(p))return;c[k]=1;});}finally{W.DISC_CITY=save;}
   return Object.keys(c).sort();}
@@ -25957,6 +25957,87 @@ if(W.GuriHooks&&W.GuriHooks.add)W.GuriHooks.add(go);setInterval(go,1500);go();
   var id=b.getAttribute('data-id'),st=b.getAttribute('data-gpr-set');
   C()._rest('/place_requests?id=eq.'+encodeURIComponent(id),{method:'PATCH',body:{status:st},prefer:'return=minimal'}).then(function(){LIST=(LIST||[]).filter(function(r){return String(r.id)!==String(id);});paint();try{W.toast(st==='DONE'?'처리됨으로 표시했습니다':'보류했습니다');}catch(x){}},function(){try{W.toast('상태를 바꾸지 못했습니다');}catch(x){}});
  },true);
+})();
+</script>
+
+<style id="gdr-style">
+#gdrMore{margin:12px 0 4px;border:1px solid #cfd8d2;border-radius:14px;padding:4px 14px;background:#fbfcfb}
+#gdrMore>summary{cursor:pointer;font-weight:800;font-size:18px;padding:12px 0;list-style:none}
+#gdrMore>summary::-webkit-details-marker{display:none}
+#gdrMore>summary:after{content:"▾";float:right}
+#gdrMore[open]>summary:after{content:"▴"}
+#gdrBar{margin:12px 0 2px;padding:10px 12px;background:#eef6f1;border-radius:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#gdrBar .t{font-weight:800;font-size:16px}
+#gdrBar .c{border:1px solid #168b56;background:#fff;color:#0f6b45;border-radius:999px;padding:7px 12px;font-size:15px;font-weight:700;min-height:38px}
+#gdrBar .r{margin-left:auto;border:0;background:#0f6b45;color:#fff;border-radius:10px;padding:9px 14px;font-weight:800;font-size:16px;min-height:42px}
+</style>
+<script id="gungri-disc-simplify">
+(function(){'use strict';
+ var W=window,D=document;if(W.__gdr)return;W.__gdr=1;
+ function g(n,d){var v=W[n];return v==null||v===''?d:v;}
+ function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+ function conds(){var o=[];
+  if(+g('DISC_KM',0)>0)o.push(['km',g('DISC_KM',0)+'km 안']);
+  var k=g('DISC_KIND','ALL');if(k!=='ALL')o.push(['kind',k==='EVENT'?'행사만':'장소만']);
+  var w=g('DISC_WHEN','ANY');if(w!=='ANY')o.push(['when',w==='TODAY'?'오늘':'이번 주말']);
+  var sd=g('DISC_SIDO','ALL');if(sd!=='ALL')o.push(['sido',sd]);
+  var ct=g('DISC_CITY','ALL');if(ct!=='ALL')o.push(['city',ct]);
+  var ax=g('DISC_AX','ALL');if(ax!=='ALL')o.push(['ax','분류 '+ax]);
+  var q=String(g('DISC_Q','')).trim();if(q)o.push(['q','“'+(q.length>10?q.slice(0,10)+'…':q)+'”']);
+  return o;}
+ function clear(k){
+  if(k==='km'){W.DISC_KM=0;W.DIST_F=0;}
+  else if(k==='kind')W.DISC_KIND='ALL';
+  else if(k==='when')W.DISC_WHEN='ANY';
+  else if(k==='sido'){W.DISC_SIDO='ALL';W.DISC_CITY='ALL';W.DISC_REGION='ALL';}
+  else if(k==='city')W.DISC_CITY='ALL';
+  else if(k==='ax')W.DISC_AX='ALL';
+  else if(k==='q')W.DISC_Q='';}
+ var base=W.uSpots;
+ W.uSpots=function(){
+  W.DISC_WHO='ANY';   /* '누구와' 조건은 화면에서 뺐으므로 남아 있는 값이 몰래 걸러내지 않게 한다 */
+  var h=base.apply(this,arguments);
+  try{
+   if(h.indexOf('id="discQ"')<0)return h;
+   var o=h,take=function(re){var m=o.match(re);if(!m)return null;o=o.replace(re,'');return m[0];};
+   var who=take(/<div class="disc-row"><b>누구와<\/b>[\s\S]*?<\/div><\/div>/);
+   var search=take(/<div class="row"[^>]*><input id="discQ"[\s\S]*?<\/button><\/div>/);
+   var when=take(/<div class="disc-row"><b>언제<\/b>[\s\S]*?<\/div><\/div>/);
+   var ax=take(/<div class="disc-row gr-axrow">[\s\S]*?<\/div><\/div>/);
+   var area=take(/<div class="row gr3-disc2"[\s\S]*?<\/select><\/div>(<div class="sm mute"[^>]*>[^<]*<\/div>)?/);
+   if(!who||!search||!when||!ax||!area)return h;   /* 구조가 다르면 손대지 않는다 */
+   var intro='가볼 곳과 행사를 한 번에 찾아요.</div>',i=o.indexOf(intro);if(i<0)return h;
+   o=o.slice(0,i)+'지역별 '+intro+area+search+o.slice(i+intro.length);
+   var kre=/<div class="disc-row"><b>무엇을<\/b>[\s\S]*?<\/div><\/div>/,km=o.match(kre);if(!km)return h;
+   var ev=g('DISC_KIND','ALL')==='EVENT',cs=conds();
+   var n=0;['ax'].forEach(function(k){if(cs.some(function(c){return c[0]===k;}))n++;});if(!ev&&cs.some(function(c){return c[0]==='when';}))n++;
+   var more='<details id="gdrMore"'+((n>0||W.__gdrOpen)?' open':'')+'><summary>상세 조건'+(n?' ('+n+')':'')+'</summary>'+(ev?'':when)+ax+'</details>';
+   var bar='';if(cs.length)bar='<div id="gdrBar"><span class="t">적용 중</span>'+cs.map(function(c){return '<button type="button" class="c" data-gdr-clear="'+c[0]+'">'+esc(c[1])+' ✕</button>';}).join('')+'<button type="button" class="r" data-gdr-reset="1">조건 초기화</button></div>';
+   o=o.replace(kre,function(m){return m+(ev?when:'')+more+bar;});
+   return o;
+  }catch(e){return h;}
+ };
+ try{uSpots=W.uSpots;}catch(e){}
+ D.addEventListener('toggle',function(e){if(e.target&&e.target.id==='gdrMore')W.__gdrOpen=e.target.open;},true);
+ D.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-gdr-clear],[data-gdr-reset]');if(!b)return;e.preventDefault();e.stopPropagation();
+  if(b.hasAttribute('data-gdr-reset')){['km','kind','when','sido','city','ax','q'].forEach(clear);W.__gdrOpen=false;try{W.toast('조건을 모두 지웠습니다');}catch(x){}}
+  else clear(b.getAttribute('data-gdr-clear'));
+  (W.renderKeepScroll||W.render)();},true);
+})();
+</script>
+
+<script id="gungri-cityof">
+(function(){'use strict';
+ var W=window;
+ var PROV=/^(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충청|충북|충남|전북|전남|전라|경북|경남|경상|제주)/;
+ var BAD={'입구':1,'출구':1,'어귀':1,'광장':1,'마을':1};
+ var CK={},MAP=null,SEOUL='강남 강동 강북 강서 관악 광진 구로 금천 노원 도봉 동대문 동작 마포 서대문 서초 성동 성북 송파 양천 영등포 용산 은평 종로 중랑'.split(' ');
+ function strict(a){var t=String(a||'').trim().split(/\s+/);if(t.length<2||!PROV.test(t[0]))return '';var c=t[1].replace(/특별시|광역시/,'');return /^[가-힣]{1,6}(시|군|구)$/.test(c)&&!BAD[c]?c:'';}
+ function build(){MAP={};(W.SPOTS||[]).forEach(function(p){if(!p||!p.ar)return;var c=strict(p.a);if(!c)return;var b=c.replace(/(시|군|구)$/,'');MAP[p.ar+'|'+b]=c;});}
+ W.guriCityOf=function(p){if(!p)return '';var k=(p.id||'')+'|'+(p.a||'')+'|'+(p.r||'');if(CK[k]!==undefined)return CK[k];
+  var c=strict(p.a);
+  if(!c&&p.r&&p.ar){if(!MAP)build();var b=String(p.r).replace(/(시|군|구)$/,'');c=MAP[p.ar+'|'+b]||'';if(!c&&p.ar==='서울'&&SEOUL.indexOf(b)>=0)c=b+'구';}
+  return CK[k]=c;};
 })();
 </script>
 </body></html>
