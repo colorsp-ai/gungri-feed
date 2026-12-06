@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ko"><head>
-<meta name="gungri-build" content="p51-20261206">
+<meta name="gungri-build" content="p54-20261206">
 <script id="guri-r17-kernel">
 /* ==========================================================================
    GUNG-RI R17 · STAGE 5 kernel (first script in the document)
@@ -1642,8 +1642,7 @@ function photoBlock(id,name){
  (h.indexOf("ph")>=0?'<div class="pgrid">'+h+'</div>':h)+
  '<div style="height:11px"></div>'+
  (canAct(id)?'<button class="btn btn-o w100" data-phnew="'+id+'|'+name+'">사진 올리기 (최대 10매)</button>':needApplyNote())+
- '<div class="note">참석하신 분끼리는 바로 보이고, <b>전체 사진첩에는 스텝 승인 후</b> 올라갑니다. '+
- '얼굴이 나온 사진은 신고해 주시면 24시간 안에 내려드립니다.</div>';}
+ '<div class="note">올리면 <b>바로 모두에게 보입니다</b>. 얼굴이 나온 사진 등 문제가 있으면 사진을 눌러 신고해 주세요. 신고하면 숨겨지고 운영진이 확인합니다.</div>';}
 
 /* ===== 목록 카드 ===== */
 function card(m){
@@ -3123,7 +3122,7 @@ function uPhotoNew(){
  '<div class="hello serif" style="font-size:20px">사진 올리기</div><div class="sub">'+p[1]+'</div></div></div>'+
  '<div class="sec"><div class="card">'+
  '<div class="info" style="margin-top:0">한 번에 <b>최대 10매</b>까지 올리실 수 있습니다. '+
- '참석하신 분들에게는 바로 보이고, 전체 사진첩에는 스텝 승인 후 올라갑니다.</div>'+
+ '올리면 바로 모두에게 보입니다. 내가 찍은 사진, 다른 분 얼굴이 크게 나오지 않은 사진만 올려 주세요.</div>'+
  '<label class="req">사진 고르기 (최대 10장)</label>'+
  '<input type="file" id="ph_file" accept="image/*" multiple>'+
  '<div class="sm mute" style="margin-top:5px">앨범에서 여러 장을 한 번에 고르실 수 있습니다. 사진기로 바로 찍으셔도 됩니다.</div>'+
@@ -3688,8 +3687,7 @@ function aPhoto(){
  var oh="";ok.forEach(function(x){
   oh+='<div class="ph" data-phide="'+x.id+'">'+guriPhImg(x)+'<b>'+x.cap+' · ♥ '+x.likes.length+'</b></div>';});
  return '<h2 style="font-size:21px">사진 승인</h2>'+
- '<div class="info">참석하신 분들에게는 이미 보이고 있습니다. <b>전체 사진첩 노출만</b> 승인으로 결정됩니다. '+
- '이의 제기가 들어오면 바로 비노출로 전환하세요.</div>'+
+ '<div class="info">모임 사진은 <b>올리면 바로 공개</b>됩니다. 아래 "공개 중인 사진"을 훑어보고 문제가 있으면 눌러서 <b>숨기기 또는 삭제</b>하세요. 신고가 들어온 사진은 자동으로 숨겨집니다.</div>'+
  (h?'<div class="cards">'+h+'</div>':'<div class="card">승인할 사진이 없습니다.</div>')+
  '<h3 style="font-size:17px;margin:20px 0 10px">공개 중인 사진</h3><div class="sm mute" style="margin:-4px 0 10px">사진을 누르면 크게 보고, 크게 보기 안에서 비노출로 바꿀 수 있습니다.</div>'+
  '<div class="pgrid">'+oh+'</div>';}
@@ -4671,7 +4669,7 @@ document.addEventListener("click",function(e){
  if(q=t.closest("[data-pok]")){var po=find(PHOTOS,q.dataset.pok);po.st="OK";LOG.unshift({when:"방금",who:me().n,act:"사진 공개 승인",tgt:po.tname});render();toast("전체 공개했습니다");return;}
  if(q=t.closest("[data-pno]")){PHOTOS=PHOTOS.filter(function(x){return x.id!==q.dataset.pno;});
   render();toast("비노출 처리했습니다");return;}
- if(q=t.closest("[data-phide]")){find(PHOTOS,q.dataset.phide).st="PENDING";render();toast("비노출로 전환했습니다");return;}
+ if(q=t.closest("[data-phide]")){find(PHOTOS,q.dataset.phide).st="HIDDEN";render();toast("숨겼습니다");return;}
  if(q=t.closest("[data-sqok]")){SQFILL=find(SPOTREQ,q.dataset.sqok);
   SPOTREQ=SPOTREQ.filter(function(x){return x.id!==q.dataset.sqok;});
   NEWCAT="SPOT";MODAL=mSpot();render();toast("제보 내용이 채워졌습니다. 확인 후 등록하세요");return;}
@@ -5053,8 +5051,8 @@ var PENDPHOTO=null,PENDBUY=null,SQFILL=null;
 function addPhoto(tgt,mg){
  var m=find(MEET,tgt)||find(SPOTS,tgt);
  PHOTOS.push({id:"ph"+(++SEQ),tgt:tgt,tname:(m?(m.title||m.n):"사진첩"),by:mg?mg.w:me().n,
-  cap:(mg&&mg.t)||"대화방에서 올린 사진",st:"PENDING",likes:[]});
- toast((m?(m.title||m.n):"")+" 사진첩에 올렸습니다. 스텝 승인 후 전체 공개됩니다");}
+  cap:(mg&&mg.t)||"대화방에서 올린 사진",st:"OK",likes:[],at:new Date().toISOString()});
+ toast((m?(m.title||m.n):"")+" 사진첩에 올렸습니다. 바로 모두에게 보입니다");}
 var CDRAFT={};
 var ADRAFT={};
 function captainDraftObj(){var d={};Object.keys(CDRAFT||{}).forEach(function(k){if(k.indexOf("k_")===0)d[k.slice(2)]=CDRAFT[k];});
@@ -5244,7 +5242,7 @@ function savePhoto(){
  var n=Math.min(10,Math.max(1,+val("ph_n")||1)),p=PHTGT.split("|");
  for(var i=0;i<n;i++){
   PHOTOS.push({id:"ph"+(++SEQ),tgt:p[0],tname:p[1],by:me().n,
-   cap:val("ph_cap")+(n>1?" ("+(i+1)+")":""),st:"PENDING",likes:[]});}
+   cap:val("ph_cap")+(n>1?" ("+(i+1)+")":""),st:"OK",likes:[],at:new Date().toISOString()});}
  if(isCap())CV="detail";else UV=CURT==="s"?"spot":"detail";render();
  toast(n+"장 올렸습니다. 참석하신 분께는 바로 보이고, 전체 공개는 스텝 승인 후입니다");}
 
@@ -8760,7 +8758,7 @@ body.visual-ui:not(.visual-home) #visualShell{display:none}
     </div></section>
 <section class="ui-sec"><div class="ui-sec-head"><h2>궁리가 추천한 활동이에요</h2><button data-ui-route="what">더보기 ›</button></div><div class="ui-rec-grid" id="uiRecommendations"></div></section>
 <section class="ui-end"><div class="ui-end-copy"><h2>찾는 만남에서,<br>이어지는 관계로.</h2><p>전문가가 아니어도 동네 친구를 모을 수 있어요.<br>모임을 직접 열어보고 싶다면, 캡틴이 되어보세요.</p></div><button class="ui-end-btn" data-ui-route="captain">캡틴 신청하기 →</button></section>
-<footer class="ui-foot"><b>궁리 GUNG-RI · 온라인에서 만나, 세상 밖으로.</b><span>이용약관　 개인정보처리방침　 고객센터　 © 2026 GUNG-RI　 빌드 p51 · 12/6</span></footer>
+<footer class="ui-foot"><b>궁리 GUNG-RI · 온라인에서 만나, 세상 밖으로.</b><span>이용약관　 개인정보처리방침　 고객센터　 © 2026 GUNG-RI　 빌드 p54 · 12/6</span></footer>
 </div></div><button id="uiBackHome" class="ui-back ui-back-mascot" aria-label="궁리 프론트 홈" title="궁리 홈으로"><img src="data:image/jpeg;base64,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" alt="궁리"></button>
 
 <script id="v2923-ui-controller">
@@ -18445,10 +18443,11 @@ window.GUNGRI_UNIFIED_PLACE_EVENT_DETAIL_V150=true;
   GR.photos.push(ph);GR.log('PHOTO',ph.photoId,null,'CANDIDATE');var r=ensure(o.entityType,o.entityId);if(r)stage(r,'PHOTO_CANDIDATE','DONE',ph.photoId,actorRole());return ph;
  };
  GR.photoTo=function(pid,to){var ph=GR.photos.filter(function(x){return x.photoId===pid;})[0];if(!ph)return false;var a=actorRole(),allow=(PH_RULES[ph.rightsState]||{})[to];
+  if(to==='VERIFIED'&&ph.rightsState==='RIGHTS_CHECK'&&ph.license==='운영진 직접 촬영'&&/^(STAFF|ADMIN|OWNER)$/.test(a))allow=[a];
   if(!allow||allow.indexOf(a)<0)return false;if(to==='VERIFIED'&&!(has(ph.license)&&has(ph.source)&&ph.url))return false;
   var from=ph.rightsState;ph.rightsState=to;ph.history.push({at:now(),actor:a,from:from,to:to});if(to==='VERIFIED')ph.checkedAt=today();GR.log('PHOTO',pid,from,to);
   var r=ensure(ph.entityType,ph.entityId);if(r&&(to==='VERIFIED'||to==='REJECTED'))stage(r,'RIGHTS_CHECK','DONE',pid+' '+to,a);return true;};
- GR.canPhotoTo=function(pid,to){var ph=GR.photos.filter(function(x){return x.photoId===pid;})[0];if(!ph)return false;var allow=(PH_RULES[ph.rightsState]||{})[to];return !!allow&&allow.indexOf(actorRole())>=0;};
+ GR.canPhotoTo=function(pid,to){var ph=GR.photos.filter(function(x){return x.photoId===pid;})[0];if(!ph)return false;var allow=(PH_RULES[ph.rightsState]||{})[to];if(to==='VERIFIED'&&ph.rightsState==='RIGHTS_CHECK'&&ph.license==='운영진 직접 촬영')allow=[actorRole()];return !!allow&&allow.indexOf(actorRole())>=0;};
  /* member-facing: VERIFIED only · 대표 1 + 갤러리 최대 5 + 현장 포인트 */
  GR.photosFor=function(t,id){var v=GR.photos.filter(function(p){return p.entityType===t&&p.entityId===id&&p.rightsState==='VERIFIED';});
   var main=v.filter(function(p){return p.role==='MAIN';})[0]||null,gal=v.filter(function(p){return p.role==='GALLERY';}).slice(0,5),pts=v.filter(function(p){return p.role!=='MAIN'&&p.role!=='GALLERY';});
@@ -19283,10 +19282,10 @@ body.gr-phview-open{overflow:hidden}
    BUSY=false;
    if(!list.length){if(btn){btn.disabled=false;btn.textContent='올리기';}if(err)err.innerHTML='<div class="err">사진을 읽지 못했습니다. 다른 사진(JPG·PNG)으로 골라 주세요.</div>';return;}
    var n=list.length,skip=W.guriPhotoDraft('ph_file').files.length-n;
-   list.forEach(function(x,i){W.PHOTOS.push({id:'ph'+(++W.SEQ),tgt:tg[0],tname:tg[1],by:W.me().n,byId:W.me().id,cap:cap+(n>1?' ('+(i+1)+')':''),st:'PENDING',likes:[],src:x.src,w:x.w,h:x.h,face:face,at:new Date().toISOString()});});
+   list.forEach(function(x,i){W.PHOTOS.push({id:'ph'+(++W.SEQ),tgt:tg[0],tname:tg[1],by:W.me().n,byId:W.me().id,cap:cap+(n>1?' ('+(i+1)+')':''),st:'OK',likes:[],src:x.src,w:x.w,h:x.h,face:face,at:new Date().toISOString()});});
    DRAFT={id:null,files:[],jobs:[]};
    if(W.isCap())W.CV=W.CURT==='s'?'spot':'detail';else W.UV=W.CURT==='s'?'spot':'detail';W.render();
-   W.toast(n+'장 올렸습니다'+(skip>0?' ('+skip+'장은 형식을 읽지 못해 제외)':'')+'. 참석하신 분께는 바로 보이고, 전체 공개는 스텝 승인 후입니다');
+   W.toast(n+'장 올렸습니다'+(skip>0?' ('+skip+'장은 형식을 읽지 못해 제외)':'')+'. 바로 모두에게 보입니다');
   },function(){BUSY=false;if(btn){btn.disabled=false;btn.textContent='올리기';}if(err)err.innerHTML='<div class="err">사진을 읽는 중 문제가 생겼습니다. 다시 골라 주세요.</div>';});
  };
 
@@ -19304,9 +19303,9 @@ body.gr-phview-open{overflow:hidden}
   var liked=(p.likes||[]).indexOf(me().n)>=0,n=VIEW.ids.length,adm=isAdmin();
   o.innerHTML='<div class="gr-phview-top"><span>'+(VIEW.i+1)+' / '+n+'</span><button class="gr-phview-x" data-grpv="close" aria-label="닫기">닫기 ✕</button></div>'+
    '<div class="gr-phview-stage">'+(n>1?'<button class="gr-phview-nav" data-grpv="prev" aria-label="이전 사진">‹</button>':'')+'<img src="'+esc(p.src)+'" alt="'+esc(p.cap)+'">'+(n>1?'<button class="gr-phview-nav" data-grpv="next" aria-label="다음 사진">›</button>':'')+'</div>'+
-   '<div class="gr-phview-cap">'+esc(p.cap)+' · '+esc(p.by)+(p.st==='PENDING'?' · 승인 대기':'')+'</div>'+
+   '<div class="gr-phview-cap">'+esc(p.cap)+' · '+esc(p.by)+(p.st==='PENDING'?' · 승인 대기':p.st==='HIDDEN'?' · 숨김':'')+'</div>'+
    '<div class="gr-phview-acts">'+(p.st==='OK'?'<button data-grpv="like" class="'+(liked?'on':'')+'">'+(liked?'♥ 좋아요 취소':'♡ 좋아요')+' · '+(p.likes||[]).length+'</button>':'')+
-   (adm&&p.st==='PENDING'?'<button data-grpv="ok" class="ok">승인 (전체 공개)</button>':'')+(adm&&p.st==='OK'?'<button data-grpv="hide" class="hide">비노출로 바꾸기</button>':'')+'</div>';
+   (adm&&p.st==='PENDING'?'<button data-grpv="ok" class="ok">승인 (전체 공개)</button>':'')+(adm&&p.st==='OK'?'<button data-grpv="hide" class="hide">숨기기</button>':'')+(adm&&p.st==='HIDDEN'?'<button data-grpv="ok" class="ok">다시 보이기</button>':'')+(adm?'<button data-grpv="del" class="hide">삭제</button>':'')+(!adm&&p.st==='OK'&&p.by!==me().n?'<button data-grpv="rep" class="hide">신고</button>':'')+'</div>';
  }
  W.guriPhotoView=function(ids,id){VIEW.ids=ids.slice();VIEW.i=Math.max(0,ids.indexOf(id));draw();};
  W.addEventListener('click',function(e){
@@ -19320,7 +19319,9 @@ body.gr-phview-open{overflow:hidden}
    if(!p)return;
    if(a==='like'){keep(function(){var k=p.likes.indexOf(me().n);if(k<0)p.likes.push(me().n);else p.likes.splice(k,1);});draw();return;}
    if(a==='ok'&&isAdmin()){keep(function(){p.st='OK';try{W.LOG.unshift({when:'방금',who:me().n,act:'사진 공개 승인',tgt:p.tname});}catch(x){}});draw();if(W.toast)W.toast('전체 공개했습니다');return;}
-   if(a==='hide'&&isAdmin()){keep(function(){p.st='PENDING';});close();if(W.toast)W.toast('비노출로 전환했습니다');return;}
+   if(a==='hide'&&isAdmin()){keep(function(){p.st='HIDDEN';});close();if(W.toast)W.toast('숨겼습니다');return;}
+   if(a==='del'&&isAdmin()){if(W.confirm&&!W.confirm('이 사진을 지울까요?'))return;keep(function(){W.PHOTOS=W.PHOTOS.filter(function(x){return x.id!==p.id;});try{PHOTOS=W.PHOTOS;}catch(x){}});close();if(W.toast)W.toast('지웠습니다');return;}
+   if(a==='rep'){W.guriAskReason(function(r){keep(function(){p.rep=p.rep||[];var u=me().id||me().n;if(p.rep.indexOf(u)<0)p.rep.push(u);p.repWhy=r;if(r!=='OTHER'||p.rep.length>=3)p.st='HIDDEN';try{W.REPORTS.unshift({id:'rp'+(++W.SEQ),target:'사진 #'+p.id.replace(/^p/,''),why:r,by:me().n,st:'접수'});}catch(x){}});if(p.st==='HIDDEN')close();else draw();if(W.toast)W.toast(p.st==='HIDDEN'?'신고했습니다. 바로 숨겨지고 운영진이 확인합니다':'신고했습니다. 여러 분이 신고하면 숨겨집니다');});return;}
    return;}
   var tile=t.closest('.ph');if(!tile)return;
   var im=tile.querySelector('img[data-gr-phview]');if(!im)return; /* 이미지 없는 예전 칸은 기존 동작 */
@@ -19331,6 +19332,46 @@ body.gr-phview-open{overflow:hidden}
   W.guriPhotoView(ids.length?ids:[p.id],p.id);
  },true);
  W.addEventListener('popstate',close);
+})();
+</script>
+<script id="guri-r17-contentphotos">
+/* 운영진이 장소·행사에 올린 사진을 서버(content_photos)에 저장 → 모든 회원 앱에 표시 (사용권 확인된 것만) */
+(function(){'use strict';var W=window,D=document;
+ function C(){return W.guriCloud;}
+ function sess(){try{return C()&&C()._sess&&C()._sess();}catch(e){return null;}}
+ function G(){return W.GR;}
+ function pub(p){return C()._url+'/storage/v1/object/public/member-photos/'+String(p).split('/').map(encodeURIComponent).join('/');}
+ function uuid(){try{return crypto.randomUUID();}catch(e){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);}}
+ function isAdm(){try{return W.me().role==='ADMIN';}catch(e){return false;}}
+ var ST={msg:'',ok:0,fail:0};W.guriContentPhotoState=ST;
+ function tell(m){ST.msg=m;try{if(W.toast)W.toast(m);}catch(e){}}
+ function sync(ph){ph.__p=(ph.__p||Promise.resolve()).then(function(){
+   var s=sess();if(!s||!isAdm()||!ph.url||ph.rightsState==='CANDIDATE'&&!ph.cpId&&false)return;
+   if(ph.__sy===ph.rightsState&&ph.cpId)return;
+   var up=ph.cpPath?Promise.resolve(ph.cpPath):fetch(ph.url).then(function(r){return r.blob();}).then(function(b){var path=s.uid+'/cp-'+uuid()+'.jpg';return W.guriCommunity.upload(path,b).then(function(){ph.cpPath=path;return path;});});
+   return up.then(function(path){ph.cpId=ph.cpId||('cp'+uuid());
+    return C()._rest('/content_photos?on_conflict=id',{method:'POST',body:{id:ph.cpId,entity_type:ph.entityType,entity_id:String(ph.entityId),storage_path:path,role:ph.role,license:ph.license||'',source:ph.source||'',rights_state:ph.rightsState,created_by:s.uid,checked_at:ph.checkedAt||null},prefer:'resolution=merge-duplicates,return=minimal'});
+   }).then(function(){ph.__sy=ph.rightsState;ST.ok++;if(ph.rightsState==='VERIFIED')tell('사진을 서버에 저장했어요. 모든 회원 앱에 표시돼요.');},function(e){ST.fail++;tell('사진을 서버에 저장하지 못했어요. 이 기기에만 보관돼요. ('+String((e&&(e.msg||e.message))||e).slice(0,80)+')');});
+  }).catch(function(){});}
+ function hook(){var g=G();if(!g||!g.photoTo||g.photoTo.__cp)return false;
+  var a=g.photoAdd,t=g.photoTo;
+  g.photoAdd=function(o){var ph=a.apply(this,arguments);if(ph)sync(ph);return ph;};
+  g.photoTo=function(pid,to){var r=t.apply(this,arguments);if(r){var ph=g.photos.filter(function(x){return x.photoId===pid;})[0];if(ph)sync(ph);}return r;};
+  g.photoTo.__cp=1;return true;}
+ var LAST=0;
+ function pull(){var g=G();if(!g||!C()||!C()._url)return;LAST=Date.now();
+  var q='/content_photos?select=id,entity_type,entity_id,storage_path,role,license,source,rights_state,checked_at&order=created_at.asc&limit=1000';
+  var p=sess()?C()._rest(q):C()._raw('/rest/v1'+q+'&rights_state=eq.VERIFIED',{},null);
+  p.then(function(rows){if(!Array.isArray(rows))return;var ch=0;
+   rows.forEach(function(r){var ex=g.photos.filter(function(x){return x.cpId===r.id||x.cpPath===r.storage_path;})[0];
+    if(ex){if(ex.rightsState!==r.rights_state){ex.rightsState=r.rights_state;ex.checkedAt=r.checked_at;ex.__sy=r.rights_state;ch++;}ex.cpId=r.id;ex.cpPath=r.storage_path;return;}
+    g.photos.push({photoId:'CP-'+r.id,cpId:r.id,cpPath:r.storage_path,entityType:r.entity_type,entityId:r.entity_id,url:pub(r.storage_path),license:r.license,source:r.source,role:r.role,rightsState:r.rights_state,checkedAt:r.checked_at,history:[],__sy:r.rights_state});ch++;});
+   /* 이 기기에만 있던 운영진 사진 올리기 */
+   if(isAdm()&&sess())g.photos.forEach(function(ph){if(ph.editorAdded&&!ph.cpId&&ph.url&&ph.rightsState!=='REJECTED')sync(ph);});
+   if(ch){try{(W.renderKeepScroll||W.render)();}catch(e){}}},function(){});}
+ var n=0;(function boot(){if(hook()||n++>40){setTimeout(pull,1500);setTimeout(pull,7000);return;}setTimeout(boot,500);})();
+ D.addEventListener('visibilitychange',function(){if(!D.hidden&&Date.now()-LAST>60000)pull();});
+ W.guriContentPhotosPull=pull;
 })();
 </script>
 <script>window.GBOOT&&GBOOT("shell")</script>
@@ -19745,7 +19786,7 @@ body.gr-editor-open{overflow:hidden}
  function snapshot(t,o){var s={};fieldsOf(t).forEach(function(f){if(f[0]!=='h')s[f[0]]=getv(o,f);});return s;}
  function remember(t,id){if(t==='CAND')return true;var o=t==='PLACE'?place(id):event(id);if(!o)return false;var s=store();s[t]=s[t]||{};
   var prev=s[t][id]||{};s[t][id]={fields:snapshot(t,o),isNew:!!(prev.isNew||o.__grNew),state:stateOf(t,id),at:new Date().toISOString(),by:me().n||'',verified:(o.contentDetail||{}).verified||o.verified||null,
-   photos:(G().photos||[]).filter(function(p){return p.entityType===t&&p.entityId===id&&p.editorAdded;}).map(function(p){return {photoId:p.photoId,url:p.url,license:p.license,source:p.source,role:p.role,rightsState:p.rightsState,checkedAt:p.checkedAt};})};
+   photos:(G().photos||[]).filter(function(p){return p.entityType===t&&p.entityId===id&&p.editorAdded;}).map(function(p){return {photoId:p.photoId,url:p.url,license:p.license,source:p.source,role:p.role,rightsState:p.rightsState,checkedAt:p.checkedAt,cpId:p.cpId,cpPath:p.cpPath};})};
   if(!save(s)){s[t][id].photos=s[t][id].photos.map(function(p){return Object.assign({},p,{url:''});});save(s);ED&&(ED.msg='사진이 커서 이 기기에 모두 보관하지 못했습니다(글 정보는 보관됨)');}
   return true;}
  function applyOne(t,id,x,g){var o=t==='PLACE'?place(id):event(id);
@@ -19757,7 +19798,7 @@ body.gr-editor-open{overflow:hidden}
    return o;}
  function restore(){var s=store(),g=G();if(!g)return 0;var n=0;
   ['PLACE','EVENT'].forEach(function(t){Object.keys(s[t]||{}).forEach(function(id){var x=s[t][id],o=applyOne(t,id,x,g);if(!o)return;
-   (x.photos||[]).forEach(function(p){if(!p.url||g.photos.some(function(q){return q.photoId===p.photoId;}))return;g.photos.push({photoId:p.photoId,entityType:t,entityId:id,url:p.url,license:p.license,source:p.source,role:p.role,rightsState:p.rightsState,checkedAt:p.checkedAt,history:[],editorAdded:true});});
+   (x.photos||[]).forEach(function(p){if(!p.url||g.photos.some(function(q){return q.photoId===p.photoId;}))return;g.photos.push({photoId:p.photoId,entityType:t,entityId:id,url:p.url,license:p.license,source:p.source,role:p.role,rightsState:p.rightsState,checkedAt:p.checkedAt,history:[],editorAdded:true,cpId:p.cpId,cpPath:p.cpPath});});
    if(x.state&&x.state!==stateOf(t,id))forceState(t,id,x.state);n++;});});
   return n;}
  /* 서버에 저장된 정보 수정 내용 적용 (skip: 이 기기에서 아직 서버로 못 보낸 항목은 건너뜀) */
@@ -19853,9 +19894,9 @@ body.gr-editor-open{overflow:hidden}
  function addPhotos(){var t=ED.t,id=ED.id,g=G(),f=D.getElementById('gre_phfile'),lic=(D.getElementById('gre_phlic')||{}).value||'',src=((D.getElementById('gre_phsrc')||{}).value||'').trim(),rl=(D.getElementById('gre_phrole')||{}).value||'GALLERY';
   if(!f||!f.files||!f.files.length){ED.msg='추가할 사진을 먼저 고르세요';ED.keepScroll=true;draw();return;}
   ED.msg='사진 준비 중…';ED.keepScroll=true;draw();
-  shrinkFiles(f.files).then(function(list){var n=0,v=0;list.forEach(function(u,i){var ph=g.photoAdd({entityType:t,entityId:id,url:u,license:lic==='확인 필요'?'':lic,source:src,role:i===0?rl:(rl==='MAIN'?'GALLERY':rl)});if(!ph)return;ph.editorAdded=true;n++;
-    if(ph.license&&ph.source&&g.photoTo(ph.photoId,'RIGHTS_CHECK')&&isOwner()&&g.photoTo(ph.photoId,'VERIFIED'))v++;});
-   remember(t,id);ED.msg=n+'장 등록'+(v?' · '+v+'장 사용권 확인(회원 상세에 표시)':(lic&&src?' · 사용권 확인 대기(대표 확인 후 표시)':' · 사용권·출처를 적어야 회원 상세에 표시됩니다'));ED.keepScroll=true;draw();});}
+  shrinkFiles(f.files).then(function(list){var n=0,v=0;list.forEach(function(u,i){var ph=g.photoAdd({entityType:t,entityId:id,url:u,license:lic==='확인 필요'?'':lic,source:src||(lic==='운영진 직접 촬영'?'운영진 '+((W.me()||{}).n||''):''),role:i===0?rl:(rl==='MAIN'?'GALLERY':rl)});if(!ph)return;ph.editorAdded=true;n++;
+    if(ph.license&&ph.source&&g.photoTo(ph.photoId,'RIGHTS_CHECK')&&g.photoTo(ph.photoId,'VERIFIED'))v++;});
+   remember(t,id);ED.msg=n+'장 등록'+(v?' · '+v+'장 사용권 확인(회원 상세에 표시)':(lic&&(src||lic==='운영진 직접 촬영')?' · 사용권 확인 대기(대표 확인 후 표시)':' · 사용권·출처를 적어야 회원 상세에 표시됩니다'));ED.keepScroll=true;draw();});}
  function candPromote(){var c=objOf(),g=G();if(!c)return;if(!has(c.title)||!has(c.address)){ED.msg='장소 이름과 주소를 채워 주세요';draw();return;}
   var id=uid('PL-N'),cc=c.content||{};
   var p={id:id,n:c.title,a:c.address,ar:'',r:'',k:[],tr:[],cart:[],why:cc.description||'',contentDetail:{summary:cc.description||'',hours:cc.hours||'',parking:cc.parking||'',sourceUrl:url(cc.source_url),sourceLabel:cc.source_label||''},__grNew:true,src:'회원 추천 · '+(c.submitted_by||'')};
@@ -22148,6 +22189,7 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
  function uuid(){try{return crypto.randomUUID();}catch(e){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);}}
  function human(e){var m=String(e&&(e.msg||e.message||e.error_description||e.error)||e||'');
   if(/network|failed to fetch|abort|timeout/i.test(m))return '서버에 연결되지 않아요. 잠시 뒤에 다시 해 주세요.';
+  if(/FIRST_DAY_LIMIT/.test(m))return '가입 첫날에는 사진을 5장까지만 올릴 수 있어요. 내일 다시 올려 주세요.';
   if(/row-level|policy|violat|403|unauthor/i.test(m))return '올릴 권한이 없어요. 다시 로그인해 보세요.';
   return '잘 되지 않았어요.'+(m?' ('+m.slice(0,100)+')':'');}
  /* ---- 읽기 ---- */
@@ -22165,24 +22207,36 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
   if(!c)return '<div class="gcm-sm">불러오는 중…</div>';
   var ph=c.photos.map(function(p){var mine=u&&p.user_id===u,ok=p.status==='OK';if(!ok&&!mine)return '';
    return '<figure class="gcm-f"><img data-gcm-img="1" loading="lazy" alt="회원이 올린 사진" src="'+esc(pub(p.storage_path))+'"><figcaption>'+esc(p.caption||'')+
-    (ok?'':' <b class="gcm-w">확인 대기 중 (나만 보여요)</b>')+(c.nick[p.user_id]?'<i> · '+esc(c.nick[p.user_id])+'</i>':'')+
-    (mine&&!ok?' <button type="button" class="gcm-x" data-gcm="delp" data-id="'+esc(p.id)+'" data-path="'+esc(p.storage_path)+'">지우기</button>':'')+'</figcaption></figure>';}).join('');
+    (ok?'':(p.status==='HIDDEN'?' <b class="gcm-w">숨겨졌어요 (나만 보여요)</b>':' <b class="gcm-w">확인 대기 중 (나만 보여요)</b>'))+(c.nick[p.user_id]?'<i> · '+esc(c.nick[p.user_id])+'</i>':'')+
+    (u&&!mine&&ok?' <button type="button" class="gcm-x" data-gcm="rphoto" data-id="'+esc(p.id)+'">신고</button>':'')+
+    (STAFF&&STAFF.v&&u&&STAFF.uid===u&&!mine?' <button type="button" class="gcm-x" data-gcm="phide" data-id="'+esc(p.id)+'">'+(ok?'숨기기':'다시 보이기')+'</button> <button type="button" class="gcm-x" data-gcm="pdel2" data-id="'+esc(p.id)+'">삭제</button>':'')+
+    (mine?' <button type="button" class="gcm-x" data-gcm="delp" data-id="'+esc(p.id)+'" data-path="'+esc(p.storage_path)+'">지우기</button>':'')+'</figcaption></figure>';}).join('');
   var st=c.stories.map(function(s){var ok=!s.status||s.status==='OK',own=u&&s.user_id===u;return '<div class="gcm-s">“'+esc(s.body)+'”<i> — '+esc(c.nick[s.user_id]||'궁리회원')+'</i>'+(ok?'':' <b class="gcm-w">신고로 숨겨졌어요 (나만 보여요)</b>')+(u&&!own&&ok?' <button type="button" class="gcm-x" data-gcm="rstory" data-id="'+esc(s.id)+'">신고</button>':'')+'</div>';}).join('');
   var write=u?'<div class="gcm-row"><button type="button" class="gcm-b" data-gcm="photo">📷 사진 올리기</button><button type="button" class="gcm-b gcm-g" data-gcm="story">✍ 이야기 쓰기</button></div>'+
-    '<div class="gcm-sm">내가 찍은 사진만 올려 주세요. 얼굴이 크게 나온 사진은 그분의 동의가 있어야 해요. 운영진이 확인하면 모두에게 보여요.</div>':
+    '<div class="gcm-sm">내가 찍은 사진만 올려 주세요. 얼굴이 크게 나온 사진은 그분의 동의가 있어야 해요. 올리면 바로 모두에게 보여요. 문제가 있으면 신고로 숨겨져요. (가입 첫날은 5장까지)</div>':
     '<div class="gcm-row"><button type="button" class="gcm-b gcm-g" data-gcm="login">로그인하고 사진·이야기 남기기</button></div>';
   return (ph?'<div class="gcm-grid">'+ph+'</div>':'')+(st?'<div class="gcm-ss">'+st+'</div>':'')+(!ph&&!st?'<div class="gcm-sm">아직 회원이 남긴 사진·이야기가 없어요. 첫 번째가 되어 주세요.</div>':'')+write+(m?'<div class="gcm-msg" role="status">'+esc(m)+'</div>':'')+(c.err?'<div class="gcm-sm">서버에 연결되지 않아 새 글은 보이지 않을 수 있어요.</div>':'');}
  function paint(type,id){[].forEach.call(D.querySelectorAll('[data-gcm-box]'),function(b){if(b.getAttribute('data-gcm-box')===type+'|'+id)b.querySelector('.gcm-in').innerHTML=html(type,id,b.getAttribute('data-name'));});}
  function box(type,id,name){var k=type+'|'+id,c=CACHE[k];if(!c||Date.now()-c.at>60000)setTimeout(function(){load(type,id);},0);
   return '<div class="gcm" data-gcm-box="'+esc(k)+'" data-name="'+esc(name||'')+'"><h3 class="gcm-h">회원이 남긴 사진·이야기</h3><div class="gcm-in">'+html(type,id,name)+'</div></div>';}
+ /* ---- 공통: 신고 사유 고르기 · 가입 첫날 사진 한도 확인 ---- */
+ W.guriAskReason=function(cb){var old=D.getElementById('grRs');if(old)old.remove();var el=D.createElement('div');el.id='grRs';
+  el.innerHTML='<div class="grrs-b" role="dialog" aria-modal="true" aria-label="신고 사유"><b>어떤 문제인가요?</b><div class="grrs-s">음란·불법, 개인정보, 저작권 신고는 바로 숨겨지고 운영진이 확인해요.</div>'+
+   [['ILLEGAL','음란·불법·폭력이에요'],['PRIVACY','내 얼굴·개인정보가 나왔어요'],['COPYRIGHT','남의 사진·글을 가져왔어요'],['OTHER','그 밖의 문제예요 (여러 분이 신고하면 숨겨져요)']].map(function(x){return '<button type="button" class="grrs-o" data-rs="'+x[0]+'">'+x[1]+'</button>';}).join('')+'<button type="button" class="grrs-c" data-rs="">닫기</button></div>';
+  D.body.appendChild(el);el.onclick=function(ev){var b=ev.target.closest&&ev.target.closest('[data-rs]');if(!b&&ev.target!==el)return;var v=b?b.getAttribute('data-rs'):'';el.remove();if(v&&cb)cb(v);};};
+ (W.guriOverlayBacks=W.guriOverlayBacks||[]).push(function(){var e=D.getElementById('grRs');if(e){e.remove();return true;}return false;});
+ W.guriPhotoQuota=function(n){return C()._rest('/rpc/photo_quota',{method:'POST',body:{}}).then(function(r){var left=r;if(Array.isArray(left))left=left[0];if(left&&typeof left==='object')left=left.photo_quota;left=+left;if(isNaN(left))return {ok:true,left:99};return {ok:left>=n,left:left};},function(){return {ok:true,left:99};});};
  /* ---- 쓰기 ---- */
  function say(k,m){MSG[k]=m;var p=k.split('|');paint(p[0],p.slice(1).join('|'));}
  function resize(file){return new Promise(function(res,rej){var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var M=1280,w=img.naturalWidth,h=img.naturalHeight,r=Math.min(1,M/Math.max(w,h)),c=D.createElement('canvas');c.width=Math.round(w*r);c.height=Math.round(h*r);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej({msg:'이미지 변환 실패'});},'image/jpeg',0.82);};img.onerror=function(){rej({msg:'사진을 읽을 수 없어요'});};img.src=u;});}
- function upload(type,id,name,file){var k=type+'|'+id,s=sess();if(!s)return;say(k,'사진을 올리는 중…');
+ function upload(type,id,name,file){var k=type+'|'+id,s=sess();if(!s)return;
+  if(W.confirm&&!W.confirm('올리기 전에 확인해 주세요.\n\n· 제가 직접 찍었거나 올릴 권리가 있는 사진이에요.\n· 다른 분의 얼굴이 크게 나오지 않았어요.\n\n이 사진을 올릴까요?'))return;
+  say(k,'확인하는 중…');W.guriPhotoQuota(1).then(function(q){if(!q.ok){say(k,'가입 첫날에는 사진을 5장까지만 올릴 수 있어요. 내일 다시 올려 주세요.');return;}uploadGo(type,id,name,file);});}
+ function uploadGo(type,id,name,file){var k=type+'|'+id,s=sess();if(!s)return;say(k,'사진을 올리는 중…');
   var cap=W.prompt?(W.prompt('사진 설명을 짧게 적어 주세요 (건너뛰려면 빈칸)','')||''):'';
   resize(file).then(function(blob){var path=s.uid+'/'+uuid()+'.jpg';
    return fetchUp(path,blob).then(function(){return C()._rest('/member_photos',{method:'POST',body:{user_id:s.uid,target_type:type,target_id:String(id),target_name:String(name||'').slice(0,60),caption:cap.slice(0,200),storage_path:path},prefer:'return=minimal'});});
-  }).then(function(){CACHE[k]=null;load(type,id);say(k,'올렸어요! 운영진이 확인하면 모두에게 보여요.');PEND=null;},function(e){say(k,human(e));});}
+  }).then(function(){CACHE[k]=null;load(type,id);say(k,'올렸어요! 바로 모두에게 보여요.');PEND=null;},function(e){say(k,human(e));});}
  function fetchUp(path,blob){return C()._fresh().then(function(tok){var s=sess();
   return fetch(C()._url+'/storage/v1/object/member-photos/'+path.split('/').map(encodeURIComponent).join('/'),{method:'POST',headers:{'apikey':'sb_publishable_eJjV4_VNLYZVIzCURXYmng_6KeYewE4','Authorization':'Bearer '+tok,'Content-Type':'image/jpeg','x-upsert':'false'},body:blob}).then(function(r){if(!r.ok)return r.text().then(function(t){var j={};try{j=JSON.parse(t);}catch(e){}throw j.message?{msg:j.message}:{msg:'HTTP '+r.status};});});});}
  function story(type,id){var k=type+'|'+id,s=sess();if(!s)return;var t=W.prompt?W.prompt('이야기를 적어 주세요 (500자까지)\n예) 가을엔 해 질 무렵이 제일 좋아요',''):'';
@@ -22196,17 +22250,22 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
  function checkStaff(){var s=sess();if(!s){STAFF=null;return Promise.resolve(false);}if(STAFF!==null&&STAFF.uid===s.uid)return Promise.resolve(STAFF.v);
   return C()._rest('/staff_roles?select=role').then(function(r){STAFF={uid:s.uid,v:!!(r&&r.length)};return STAFF.v;},function(){return false;});}
  function staffCard(){var s=sess();if(!s||!STAFF||!STAFF.v||STAFF.uid!==s.uid)return '';SHOWN=true;PSHOWN=PEND;
-  return '<div class="cl-card"><b>🛡 운영진 · 회원 사진 확인</b><div class="cl-sm">'+(PEND==null?'대기 중인 사진을 확인해요.':'확인 대기 사진 '+PEND+'장')+'</div><div class="cl-row"><button type="button" class="cl-b" data-gcm="review">확인하러 가기</button></div></div>';}
- function openReview(){var el=D.getElementById('grRv');if(!el){el=D.createElement('div');el.id='grRv';D.body.appendChild(el);}el.style.display='block';el.innerHTML='<div class="gcm-sheet"><div class="gcm-top"><b>회원 사진 확인</b><button type="button" class="gcm-x2" data-gcm="rclose">닫기</button></div><div id="grRvList">불러오는 중…</div></div>';
-  C()._rest('/member_photos?select=id,user_id,target_type,target_id,target_name,caption,storage_path,created_at&status=eq.PENDING&order=created_at.asc&limit=50').then(function(l){PEND=l.length;var b=D.getElementById('grRvList');if(!b)return;
+  return '<div class="cl-card"><b>🛡 운영진 · 새로 올라온 회원 사진</b><div class="cl-sm">'+(PEND==null?'최근 올라온 사진을 훑어보고 문제가 있으면 바로 숨기거나 지워요.':'최근 24시간 새 사진 '+PEND+'장 · 훑어보고 문제가 있으면 바로 숨기거나 지워요.')+'</div><div class="cl-row"><button type="button" class="cl-b" data-gcm="review">확인하러 가기</button></div></div>';}
+ function openReview(){var el=D.getElementById('grRv');if(!el){el=D.createElement('div');el.id='grRv';D.body.appendChild(el);}el.style.display='block';el.innerHTML='<div class="gcm-sheet"><div class="gcm-top"><b>새로 올라온 회원 사진</b><button type="button" class="gcm-x2" data-gcm="rclose">닫기</button></div><div id="grRvList">불러오는 중…</div></div>';
+  C()._rest('/member_photos?select=id,user_id,target_type,target_id,target_name,caption,storage_path,status,created_at&status=in.(OK,PENDING,HIDDEN)&order=created_at.desc&limit=50').then(function(l){PEND=l.length;var b=D.getElementById('grRvList');if(!b)return;
    b.innerHTML=l.length?l.map(function(p){return '<div class="gcm-rv" data-pid="'+esc(p.id)+'"><img data-gcm-img="1" src="'+esc(pub(p.storage_path))+'" alt="올라온 사진"><div><b>'+esc(p.target_name||p.target_id)+'</b> <i>('+esc(p.target_type)+')</i><div>'+esc(p.caption||'(설명 없음)')+'</div>'+
-     '<div class="gcm-row"><button type="button" class="gcm-b" data-gcm="ok" data-id="'+esc(p.id)+'">승인</button><button type="button" class="gcm-b gcm-g" data-gcm="hide" data-id="'+esc(p.id)+'">반려</button></div></div></div>';}).join(''):'<div class="gcm-sm">대기 중인 사진이 없어요.</div>';},function(e){var b=D.getElementById('grRvList');if(b)b.textContent=human(e);});}
- function review(pid,st){var s=sess();C()._rest('/member_photos?id=eq.'+encodeURIComponent(pid),{method:'PATCH',body:{status:st,reviewed_by:s.uid,reviewed_at:new Date().toISOString()},prefer:'return=minimal'}).then(function(){var r=D.querySelector('[data-pid="'+pid+'"]');if(r)r.remove();if(PEND)PEND--;Object.keys(CACHE).forEach(function(k){CACHE[k]=null;});},function(e){var b=D.getElementById('grRvList');if(b)b.insertAdjacentHTML('afterbegin','<div class="gcm-msg">'+esc(human(e))+'</div>');});}
+     '<div class="gcm-sm">'+esc(ago2(p.created_at))+(p.status==='HIDDEN'?' · 숨김 상태':p.status==='PENDING'?' · 대기':'')+'</div><div class="gcm-row"><button type="button" class="gcm-b gcm-g" data-gcm="hide" data-id="'+esc(p.id)+'">'+(p.status==='HIDDEN'?'다시 보이기':'숨기기')+'</button><button type="button" class="gcm-b" style="background:#b3261e" data-gcm="delrv" data-id="'+esc(p.id)+'">삭제</button></div></div></div>';}).join(''):'<div class="gcm-sm">올라온 사진이 아직 없어요.</div>';},function(e){var b=D.getElementById('grRvList');if(b)b.textContent=human(e);});}
+ function ago2(t){var d=Math.max(0,(Date.now()-new Date(t).getTime())/1000);if(d<3600)return Math.max(1,Math.floor(d/60))+'분 전';if(d<86400)return Math.floor(d/3600)+'시간 전';return Math.floor(d/86400)+'일 전';}
+ function rphoto(type,id,pid){var k=type+'|'+id;W.guriAskReason(function(r){var body={photo_id:pid,user_id:me(),reason:r};C()._rest('/member_photo_reports?on_conflict=photo_id,user_id',{method:'POST',body:body,prefer:'resolution=ignore-duplicates,return=minimal'}).then(function(){CACHE[k]=null;load(type,id);say(k,'신고했어요. '+(r==='OTHER'?'여러 분이 신고하면 숨겨지고':'바로 숨겨지고')+' 운영진이 살펴볼게요.');},function(e){say(k,human(e));});});}
+ function pset(type,id,pid,st){var k=type+'|'+id;C()._rest('/member_photos?id=eq.'+encodeURIComponent(pid),{method:'PATCH',body:{status:st},prefer:'return=minimal'}).then(function(){CACHE[k]=null;load(type,id);},function(e){say(k,human(e));});}
+ function pdel2(type,id,pid){var k=type+'|'+id;if(!(W.confirm&&W.confirm('이 사진을 지울까요?')))return;C()._rest('/member_photos?id=eq.'+encodeURIComponent(pid),{method:'DELETE'}).then(function(){CACHE[k]=null;load(type,id);},function(e){say(k,human(e));});}
+ function review(pid,st){var s=sess();C()._rest('/member_photos?id=eq.'+encodeURIComponent(pid),{method:'PATCH',body:{status:st,reviewed_by:s.uid,reviewed_at:new Date().toISOString()},prefer:'return=minimal'}).then(function(){var r=D.querySelector('.gcm-rv[data-pid="'+pid+'"]');if(r){var bb=r.querySelector('[data-gcm=hide]');if(bb)bb.textContent=st==='HIDDEN'?'다시 보이기':'숨기기';}Object.keys(CACHE).forEach(function(k){CACHE[k]=null;});},function(e){var b=D.getElementById('grRvList');if(b)b.insertAdjacentHTML('afterbegin','<div class="gcm-msg">'+esc(human(e))+'</div>');});}
  /* ---- 화면 연결 ---- */
  var st=D.createElement('style');st.textContent=
   '.gcm{margin:18px 0;padding:14px;border:1px solid #d8e2de;border-radius:16px;background:#fff;font-size:17px;line-height:1.5}.gcm-h{font-size:19px;margin:0 0 10px}.gcm-sm{font-size:15px;color:#4b5a60;margin:6px 0}'+
   '.gcm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gcm-f{margin:0}.gcm-f img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:zoom-in}.gcm-f img.big{grid-column:1/-1}.gcm-f figcaption{font-size:14px;color:#4b5a60}.gcm-w{color:#b36b00}.gcm-x{border:1px solid #b3261e;color:#b3261e;background:#fff;border-radius:8px;min-height:36px;padding:0 8px}'+
   '.gcm-ss{margin:10px 0}.gcm-s{padding:8px 10px;margin:6px 0;background:#f6f4ec;border-radius:10px;font-size:16px}.gcm-s i{color:#4b5a60;font-size:14px}.gcm-row{display:flex;gap:8px;margin-top:10px}.gcm-b{flex:1;min-height:50px;border-radius:12px;border:0;background:#0f6b45;color:#fff;font-size:17px;font-weight:800}.gcm-b.gcm-g{background:#fff;color:#0f6b45;border:1px solid #0f6b45}.gcm-msg{margin-top:8px;color:#0f6b45;font-weight:700}'+
+  '#grRs{position:fixed;inset:0;z-index:2147482900;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}.grrs-b{box-sizing:border-box;width:100%;max-width:560px;background:#fff;border-radius:20px 20px 0 0;padding:18px 16px 22px;display:flex;flex-direction:column;gap:10px;font-size:19px}.grrs-s{font-size:15px;color:#4b5a60}.grrs-o{min-height:54px;border:1.5px solid #cfc7ba;background:#fff;border-radius:14px;font-size:17.5px;font-weight:700;text-align:left;padding:0 14px}.grrs-c{min-height:50px;border:0;background:#eee;border-radius:14px;font-size:17px}'+
   '#grRv{display:none;position:fixed;inset:0;z-index:2147482400;background:rgba(0,0,0,.45);overflow:auto}.gcm-sheet{box-sizing:border-box;max-width:560px;margin:0 auto;min-height:100%;background:#fff;padding:14px 16px 30px}.gcm-top{display:flex;justify-content:space-between;align-items:center;font-size:21px;margin-bottom:10px}.gcm-x2{min-height:46px;padding:0 16px;border-radius:12px;border:1px solid #b8c4be;background:#fff;font-size:17px}.gcm-rv{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #e1e6e3}.gcm-rv img{width:46%;max-height:220px;object-fit:cover;border-radius:10px;flex:none}';
  D.head.appendChild(st);
  function wrapDetail(fn,type,idf,namef){var o=W[fn];if(typeof o!=='function')return;W[fn]=function(){var h=o.apply(this,arguments),id,nm;try{id=idf();nm=namef();}catch(e){}if(!id)return h;
@@ -22216,7 +22275,7 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
  wrapDetail('discEventDetail','EVENT',function(){var e=evCur();return e&&e.id;},function(){var e=evCur();return e&&e.n;});
  var op=W.uPassport;if(typeof op==='function')W.uPassport=function(){var h=op.apply(this,arguments),m='<div class="sec gr3">',i=h.indexOf(m);if(i<0)return h;
   SHOWN=false;var card=staffCard();
-  setTimeout(function(){checkStaff().then(function(v){if(!v)return;var f=function(){if(!SHOWN||PSHOWN!==PEND){try{W.render();}catch(e){}}};if(PEND==null)C()._rest('/member_photos?select=id&status=eq.PENDING&limit=100').then(function(l){PEND=l.length;f();},f);else f();});},0);
+  setTimeout(function(){checkStaff().then(function(v){if(!v)return;var f=function(){if(!SHOWN||PSHOWN!==PEND){try{W.render();}catch(e){}}};if(PEND==null)C()._rest('/member_photos?select=id&created_at=gte.'+encodeURIComponent(new Date(Date.now()-864e5).toISOString())+'&limit=100').then(function(l){PEND=l.length;f();},f);else f();});},0);
   return h.slice(0,i+m.length)+card+h.slice(i+m.length);};
  D.addEventListener('click',function(ev){var t=ev.target;if(!t||!t.closest)return;
   var im=t.closest('[data-gcm-img]');if(im){im.classList.toggle('big');var f=im.closest('.gcm-f');if(f)f.style.gridColumn=im.classList.contains('big')?'1/-1':'';return;}
@@ -22229,7 +22288,11 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
   else if(a==='review')openReview();
   else if(a==='rclose'){var e=D.getElementById('grRv');if(e)e.style.display='none';try{W.render();}catch(x){}}
   else if(a==='ok')review(b.getAttribute('data-id'),'OK');
-  else if(a==='hide')review(b.getAttribute('data-id'),'HIDDEN');});
+  else if(a==='hide'){var hb=b.textContent.indexOf('다시')>=0;review(b.getAttribute('data-id'),hb?'OK':'HIDDEN');}
+  else if(a==='delrv'){if(W.confirm&&W.confirm('이 사진을 지울까요?'))C()._rest('/member_photos?id=eq.'+encodeURIComponent(b.getAttribute('data-id')),{method:'DELETE'}).then(function(){var r=b.closest('.gcm-rv');if(r)r.remove();Object.keys(CACHE).forEach(function(k2){CACHE[k2]=null;});},function(e){});}
+  else if(a==='rphoto')rphoto(type,id,b.getAttribute('data-id'));
+  else if(a==='phide'){pset(type,id,b.getAttribute('data-id'),b.textContent.indexOf('다시')>=0?'OK':'HIDDEN');}
+  else if(a==='pdel2')pdel2(type,id,b.getAttribute('data-id'));});
  W.guriCommunity={box:box,load:load,cache:function(){return CACHE;},resize:resize,upload:fetchUp};
 })();
 </script>
@@ -22393,7 +22456,7 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
  var VIS=[['ALL','전체'],['REGION','지역'],['ME','나만']];
  var RK=[['COOL','멋져요'],['CHEER','응원해요'],['ME2','나도 할래요']];
  var F={scope:'all',type:'all',posts:null,nick:{},reacts:{},mine:{},err:0,busy:false,msg:'',staff:null,pending:null,at:0,cm:{},cd:{},open:{},cOff:false,oOff:false,lastCm:0};
- var WR={photos:[],title:'',body:'',act:'',vis:'ALL',msg:'',busy:false,listen:false,origin:null};
+ var WR={photos:[],title:'',body:'',act:'',vis:'ALL',msg:'',busy:false,listen:false,origin:null,agree:false};
  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
  function sess(){return C()&&C()._sess();}
  function uid(){var s=sess();return s&&s.uid;}
@@ -22403,6 +22466,7 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
  function human(e){var m=String(e&&(e.msg||e.message||e.error_description||e.error)||e||'');
   if(/network|failed to fetch|abort|timeout/i.test(m))return '서버에 연결되지 않아요. 잠시 뒤에 다시 해 주세요.';
   if(/row-level|policy|violat|403|unauthor|jwt/i.test(m))return '권한이 없어요. 다시 로그인해 보세요.';
+  if(/FIRST_DAY_LIMIT/.test(m))return '가입 첫날에는 사진을 5장까지만 올릴 수 있어요. 내일 다시 올려 주세요.';
   if(/relation .* does not exist|today_/i.test(m))return '서버 준비가 아직 안 됐어요. (운영자 설정이 필요해요)';
   return '잘 되지 않았어요. 잠시 뒤에 다시 해 주세요.';}
  /* ---------- 읽기 ---------- */
@@ -22436,7 +22500,7 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
  function openWrite(){if(!uid()){F.msg='글을 쓰려면 먼저 로그인해 주세요.';refresh();try{C().open('in');}catch(e){}return;}WR.msg='';draftLoad();go('TDNEW');}
  /* ---------- 모아보기 ---------- */
  function chips(){var g=[['all','전체']];if(myGu())g.push(['gu','우리 지역']);if(uid())g.push(['mine','내가 쓴 글']);if(F.staff)g.push(['wait','확인 대기']);
-  var ty=[['all','전체'],['td','오늘도 난'],['PLACE','장소'],['EVENT','행사']];
+  var ty=[['all','전체'],['td','오늘도 난'],['PLACE','장소'],['EVENT','행사'],['MEETING','모임']];
   return '<div class="td-chips" role="group" aria-label="글 종류">'+ty.map(function(x){return '<button type="button" class="td-chip" data-td="type" data-v="'+x[0]+'" aria-pressed="'+(F.type===x[0])+'">'+x[1]+'</button>';}).join('')+'</div>'+
    '<div class="td-chips" role="group" aria-label="보기 범위">'+g.map(function(x){return '<button type="button" class="td-chip td-chip2" data-td="scope" data-v="'+x[0]+'" aria-pressed="'+(F.scope===x[0])+'">'+x[1]+'</button>';}).join('')+'</div>';}
  function card(p){var ph=(p.photos||[]),mine=uid()&&p.user_id===uid(),o=F.reacts[p.id]||{COOL:0,CHEER:0,ME2:0};
@@ -22449,14 +22513,24 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
    cmHTML(p)+originHTML(p)+
    '<div class="td-sub">'+(mine?'<button type="button" class="td-lk" data-td="del">지우기</button>':'<button type="button" class="td-lk" data-td="report">신고</button>')+
    (F.staff&&p.status==='PENDING'?'<button type="button" class="td-ok" data-td="approve">승인</button><button type="button" class="td-lk" data-td="reject">반려</button>':'')+
-   (F.staff&&p.status==='OK'&&!mine?'<button type="button" class="td-lk" data-td="reject">숨기기</button>':'')+'</div></div></article>';}
+   (F.staff&&p.status==='OK'&&!mine?'<button type="button" class="td-lk" data-td="reject">숨기기</button><button type="button" class="td-lk" data-td="del">삭제</button>':'')+(F.staff&&p.status==='HIDDEN'&&!mine?'<button type="button" class="td-ok" data-td="approve">다시 보이기</button><button type="button" class="td-lk" data-td="del">삭제</button>':'')+'</div></div></article>';}
+ /* 모임 앨범에서 전체 공개(OK)된 사진을 갤러리에 모은다 (모임별 한 장의 카드) */
+ function meetGroups(){var out=[];try{var L=W.PHOTOS||[],by={},ord=[];L.forEach(function(x){if(!x||x.st!=='OK'||!x.src||!x.tgt)return;if(!by[x.tgt]){by[x.tgt]={tgt:x.tgt,name:x.tname||'모임',list:[],at:0};ord.push(x.tgt);}var g=by[x.tgt];g.list.push(x);var t=x.at?new Date(x.at).getTime():0;if(t>g.at)g.at=t;});
+  ord.forEach(function(k){out.push(by[k]);});}catch(e){}return out;}
+ function mcard(g){var n=g.list.length,likes=0;g.list.forEach(function(x){likes+=(x.likes||[]).length;});
+  var pics='<div class="td-pics n'+Math.min(n,3)+'">'+g.list.slice(0,3).map(function(x,i){return '<img data-td="zoom" loading="lazy" alt="모임 사진 '+(i+1)+'" src="'+esc(x.src)+'">';}).join('')+(n>3?'<i class="td-more">+'+(n-3)+'</i>':'')+'</div>';
+  var who={};g.list.forEach(function(x){if(x.by)who[x.by]=1;});var names=Object.keys(who).slice(0,3).join(', ');
+  return '<article class="td-post" data-mgid="'+esc(g.tgt)+'">'+pics+'<div class="td-pb"><h3 class="td-pt">모임 <em>'+esc(g.name)+'</em></h3><div class="td-meta"><span class="td-pill">모임 사진 '+n+'장</span>'+(names?'<span>'+esc(names)+'</span>':'')+(likes?'<span>♥ '+likes+'</span>':'')+'</div>'+
+   '<button type="button" class="td-origin" data-td="origin" data-ot="MEETING" data-oid="'+esc(g.tgt)+'">👥 원글 보기 · '+esc(g.name)+' <span aria-hidden="true">›</span></button></div></article>';}
  W.uTdFeed=function(){
   if(!F.busy&&(F.posts==null||Date.now()-F.at>20000))setTimeout(load,0);
   var l=F.posts;if(l&&F.type!=='all')l=l.filter(function(p){return F.type==='td'?!p.origin_type:p.origin_type===F.type;});
-  var body=l==null?'<div class="td-empty">불러오는 중…</div>':l.length?l.map(card).join(''):'<div class="td-empty">'+(F.scope==='mine'?'아직 쓰신 글이 없어요. 오늘 한 일을 하나 남겨 보세요.':F.scope==='wait'?'확인 대기 중인 글이 없어요.':'아직 올라온 글이 없어요. 첫 번째 글을 써 보세요.')+'</div>';
+  var mg=(F.scope==='all'&&(F.type==='all'||F.type==='MEETING'))?meetGroups():[];
+  var cards=l==null?null:l.map(function(p){return {t:new Date(p.created_at).getTime()||0,h:card(p)};}).concat(mg.map(function(g){return {t:g.at,h:mcard(g)};}));if(cards)cards.sort(function(a,b){return b.t-a.t;});
+  var body=l==null?'<div class="td-empty">불러오는 중…</div>':cards.length?cards.map(function(c){return c.h;}).join(''):'<div class="td-empty">'+(F.scope==='mine'?'아직 쓰신 글이 없어요. 오늘 한 일을 하나 남겨 보세요.':F.scope==='wait'?'확인 대기 중인 글이 없어요.':'아직 올라온 글이 없어요. 첫 번째 글을 써 보세요.')+'</div>';
   return '<div class="top"><div class="inner"><div class="code">포 토 갤 러 리</div><div class="hello serif">사진과 후기가<br>모이는 곳</div><div class="sub">오늘도 난…, 장소·행사 이야기를 사진으로 만나 보세요</div></div></div>'+
    '<div class="sec"><button type="button" class="btn btn-g w100" data-td="write">✎ 오늘도 난 쓰기</button>'+
-   '<div class="sm mute" style="margin:8px 2px 14px">처음 쓰신 글은 운영진이 확인한 뒤 올라가요.</div>'+chips()+
+   '<div class="sm mute" style="margin:8px 2px 14px">올리면 바로 보여요. 문제가 있으면 신고로 숨겨지고 운영진이 살펴봐요.</div>'+chips()+
    (F.msg?'<div class="td-msg" role="status">'+esc(F.msg)+'</div>':'')+body+(F.err?'<div class="td-sm">서버에 연결되지 않아 새 글이 보이지 않을 수 있어요.</div>':'')+'</div><div class="pad"></div>';};
  /* ---------- 반응·신고·삭제·승인 ---------- */
  /* ---------- 댓글 · 원글 보기 (포토 갤러리 1단계) ---------- */
@@ -22486,7 +22560,8 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
  function cmDel(pid,cid){var b=D.querySelector('[data-cid="'+cid+'"] [data-td="cmdel"]');if(b&&b.getAttribute('data-sure')!=='1'){b.setAttribute('data-sure','1');b.textContent='한 번 더 누르면 지워져요';return;}
   C()._rest('/feed_comments?id=eq.'+encodeURIComponent(cid),{method:'DELETE'}).then(function(){F.cm[pid]=(F.cm[pid]||[]).filter(function(c){return c.id!==cid;});refresh();},function(e){F.msg=human(e);refresh();});}
  function cmSet(pid,cid,st){C()._rest('/feed_comments?id=eq.'+encodeURIComponent(cid),{method:'PATCH',body:{status:st},prefer:'return=minimal'}).then(function(){(F.cm[pid]||[]).forEach(function(c){if(c.id===cid)c.status=st;});refresh();},function(e){F.msg=human(e);refresh();});}
- function cmRep(pid,cid){if(needLogin())return;C()._rest('/feed_comment_reports?on_conflict=comment_id,user_id',{method:'POST',body:{comment_id:cid,user_id:uid()},prefer:'resolution=ignore-duplicates,return=minimal'}).then(function(){F.msg='신고했어요. 여러 분이 신고하면 자동으로 숨겨지고 운영진이 살펴볼게요.';try{if(W.toast)W.toast(F.msg);}catch(e){}refresh();},function(e){F.msg=human(e);refresh();});}
+ function cmRep(pid,cid){if(needLogin())return;W.guriAskReason(function(r){var post=function(b){return C()._rest('/feed_comment_reports?on_conflict=comment_id,user_id',{method:'POST',body:b,prefer:'resolution=ignore-duplicates,return=minimal'});};
+  post({comment_id:cid,user_id:uid(),reason:r}).catch(function(e){if(/reason/.test(String(e&&(e.msg||e.message||e)||'')))return post({comment_id:cid,user_id:uid()});throw e;}).then(function(){F.msg=r==='OTHER'?'신고했어요. 여러 분이 신고하면 자동으로 숨겨지고 운영진이 살펴볼게요.':'신고했어요. 바로 숨겨지고 운영진이 살펴볼게요.';try{if(W.toast)W.toast(F.msg);}catch(e){}refresh();},function(e){F.msg=human(e);refresh();});});}
  /* 글쓰기: 어디 다녀오셨나요(장소·행사 연결) */
  function cmpt(t){return String(t||'').replace(/\s+/g,'').toLowerCase();}
  function findOrigin(q){q=cmpt(q);if(q.length<2)return [];var out=[];
@@ -22502,7 +22577,8 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
   if(on){delete F.mine[key];o[k]=Math.max(0,(o[k]||0)-1);}else{F.mine[key]=1;o[k]=(o[k]||0)+1;}refresh();
   var p=on?C()._rest('/today_reacts?post_id=eq.'+encodeURIComponent(pid)+'&user_id=eq.'+encodeURIComponent(uid())+'&kind=eq.'+k,{method:'DELETE'}):C()._rest('/today_reacts?on_conflict=post_id,user_id,kind',{method:'POST',body:{post_id:pid,user_id:uid(),kind:k},prefer:'resolution=ignore-duplicates,return=minimal'});
   p.catch(function(e){if(on){F.mine[key]=1;o[k]++;}else{delete F.mine[key];o[k]=Math.max(0,o[k]-1);}F.msg=human(e);refresh();});}
- function report(pid){if(needLogin())return;C()._rest('/today_reports?on_conflict=post_id,user_id',{method:'POST',body:{post_id:pid,user_id:uid()},prefer:'resolution=ignore-duplicates,return=minimal'}).then(function(){F.msg='신고했어요. 여러 분이 신고하면 자동으로 숨겨지고 운영진이 살펴볼게요.';try{W.__GR_BOOT_QUIET=false;if(typeof W.toast==='function')W.toast(F.msg);}catch(e){}refresh();},function(e){F.msg=human(e);try{if(typeof W.toast==='function')W.toast(F.msg);}catch(x){}refresh();});}
+ function report(pid){if(needLogin())return;W.guriAskReason(function(r){var post=function(b){return C()._rest('/today_reports?on_conflict=post_id,user_id',{method:'POST',body:b,prefer:'resolution=ignore-duplicates,return=minimal'});};
+  post({post_id:pid,user_id:uid(),reason:r}).catch(function(e){if(/reason/.test(String(e&&(e.msg||e.message||e)||'')))return post({post_id:pid,user_id:uid()});throw e;}).then(function(){F.msg=r==='OTHER'?'신고했어요. 여러 분이 신고하면 자동으로 숨겨지고 운영진이 살펴볼게요.':'신고했어요. 바로 숨겨지고 운영진이 살펴볼게요.';try{W.__GR_BOOT_QUIET=false;if(typeof W.toast==='function')W.toast(F.msg);}catch(e){}refresh();},function(e){F.msg=human(e);try{if(typeof W.toast==='function')W.toast(F.msg);}catch(x){}refresh();});});}
  function del(pid){var b=D.querySelector('[data-pid="'+pid+'"] [data-td="del"]');if(b&&b.getAttribute('data-sure')!=='1'){b.setAttribute('data-sure','1');b.textContent='정말 지울까요? 한 번 더 누르세요';return;}
   C()._rest('/today_posts?id=eq.'+encodeURIComponent(pid),{method:'DELETE'}).then(function(){F.posts=(F.posts||[]).filter(function(p){return p.id!==pid;});F.msg='지웠어요.';refresh();},function(e){F.msg=human(e);refresh();});}
  function decide(pid,st){C()._rest('/today_posts?id=eq.'+encodeURIComponent(pid),{method:'PATCH',body:{status:st,reviewed_by:uid(),reviewed_at:new Date().toISOString()},prefer:'return=minimal'}).then(function(){F.posts=(F.posts||[]).filter(function(p){return p.id!==pid;});F.msg=st==='OK'?'승인했어요.':'숨겼어요.';refresh();},function(e){F.msg=human(e);refresh();});}
@@ -22521,17 +22597,19 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
    '<label class="tw-l">어떤 활동인가요 <small>(고르지 않아도 돼요)</small></label><div class="td-chips">'+ACTS.map(function(a){return '<button type="button" class="td-chip" data-tw="act" data-v="'+a+'" aria-pressed="'+(WR.act===a)+'">'+a+'</button>';}).join('')+'</div>'+
    '<label class="tw-l">누구에게 보일까요</label><div class="td-chips">'+VIS.map(function(v){return '<button type="button" class="td-chip" data-tw="vis" data-v="'+v[0]+'" aria-pressed="'+(WR.vis===v[0])+'">'+v[1]+'</button>';}).join('')+'</div>'+
    '<div class="td-sm">'+(WR.vis==='REGION'?'같은 시·군·구 회원에게만 보여요.':WR.vis==='ME'?'나만 볼 수 있는 기록이에요.':'모든 분이 볼 수 있어요.')+' 다른 사람의 얼굴이 크게 나온 사진은 그분께 허락을 받아 주세요. 사진 속 위치 정보는 지워서 올려요.</div>'+
+   (WR.photos.length?'<label class="td-agree"><input type="checkbox" id="twAg"'+(WR.agree?' checked':'')+'><span>제가 직접 찍었거나 올릴 권리가 있는 사진이고, 다른 분의 얼굴이 크게 나오지 않았어요. <small>(가입 첫날은 사진 5장까지 올릴 수 있어요)</small></span></label>':'')+
    (WR.msg?'<div class="td-msg" role="status">'+esc(WR.msg)+'</div>':'')+
    '<div class="row" style="gap:8px;margin-top:14px"><button type="button" class="btn btn-o" style="flex:1" data-guri-back="1">취소</button><button type="button" class="btn btn-g" style="flex:2" data-tw="send"'+(WR.busy?' disabled':'')+'>'+(WR.busy?'올리는 중…':'올리기')+'</button></div></div><div class="pad"></div>';};
  function addFiles(files){var room=6-WR.photos.length,list=[].slice.call(files||[]).slice(0,room);if(!list.length)return;WR.msg='사진을 정리하는 중…';refresh();
   Promise.all(list.map(function(f){return W.guriCommunity.resize(f).then(function(b){return {blob:b,url:URL.createObjectURL(b)};}).catch(function(){return null;});})).then(function(r){r.forEach(function(x){if(x&&WR.photos.length<6)WR.photos.push(x);});WR.msg='';refresh();});}
- function send(){if(WR.busy)return;var t=String(WR.title||'').trim();if(!t){WR.msg='제목을 적어 주세요. 예) 왕숙천을 걸었다';refresh();return;}
+ function send(){if(WR.busy)return;if(WR.photos.length){if(!WR.agree){WR.msg='사진을 올리기 전에 아래 확인 칸을 눌러 주세요.';refresh();return;}WR.busy=true;refresh();W.guriPhotoQuota(WR.photos.length).then(function(q){WR.busy=false;if(!q.ok){WR.msg='가입 첫날에는 사진을 5장까지만 올릴 수 있어요. (오늘 더 올릴 수 있는 사진 '+Math.max(0,q.left)+'장)';refresh();return;}send2();});return;}send2();}
+ function send2(){if(WR.busy)return;var t=String(WR.title||'').trim();if(!t){WR.msg='제목을 적어 주세요. 예) 왕숙천을 걸었다';refresh();return;}
   if(!WR.photos.length&&!String(WR.body||'').trim()){WR.msg='사진이나 이야기 중 하나는 있어야 해요.';refresh();return;}
   WR.busy=true;WR.msg='';refresh();var s=sess(),paths=[];
   var up=WR.photos.reduce(function(pr,p){return pr.then(function(){var path=s.uid+'/today-'+(W.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,8))+'.jpg';return W.guriCommunity.upload(path,p.blob).then(function(){paths.push(path);});});},Promise.resolve());
   up.then(function(){return C()._rest('/today_posts',{method:'POST',body:(function(){var o={user_id:s.uid,title:t.slice(0,30),body:String(WR.body||'').trim().slice(0,1000),activity:WR.act||null,photos:paths,visibility:WR.vis};if(WR.origin&&!F.oOff){o.origin_type=WR.origin.t;o.origin_id=String(WR.origin.id);o.origin_name=String(WR.origin.name).slice(0,60);}return o;})(),prefer:'return=representation'});}).then(function(r){
-   WR.busy=false;var st=r&&r[0]&&r[0].status;WR.photos.forEach(function(p){try{URL.revokeObjectURL(p.url);}catch(e){}});WR.photos=[];WR.title='';WR.body='';WR.act='';WR.origin=null;draftSave();
-   F.msg=st==='PENDING'?'올렸어요. 처음 쓰신 글은 운영진이 확인한 뒤 올라가요. 보통 하루 안에 올라가요.':'올렸어요.';F.posts=null;F.at=0;
+   WR.busy=false;var st=r&&r[0]&&r[0].status;WR.photos.forEach(function(p){try{URL.revokeObjectURL(p.url);}catch(e){}});WR.photos=[];WR.title='';WR.body='';WR.act='';WR.origin=null;WR.agree=false;draftSave();
+   F.msg=st==='PENDING'?'올렸어요. 운영진이 확인한 뒤 올라가요.':'올렸어요. 바로 모두에게 보여요.';F.posts=null;F.at=0;
    if(view()==='tdnew'){if(!go('TDFEED'))refresh();}else refresh();
   },function(e){WR.busy=false;WR.msg=human(e)+' 쓰신 글은 그대로 있어요.';refresh();});}
  var REC=null;function mic(){var SR=W.SpeechRecognition||W.webkitSpeechRecognition;if(!SR)return;if(WR.listen&&REC){try{REC.stop();}catch(e){}return;}
@@ -22564,8 +22642,10 @@ function aiReady(){return !!(W.fetch&&AIU&&!G.aiDead&&(W.location.protocol==='ht
    else if(x==='orp'){WR.origin={t:w.getAttribute('data-t'),id:w.getAttribute('data-id'),name:w.getAttribute('data-n')};refresh();}
    else if(x==='mic')mic();else if(x==='send')send();}
  },true);
+ D.addEventListener('change',function(ev){var t=ev.target;if(t&&t.id==='twAg'){WR.agree=!!t.checked;}},true);
  D.addEventListener('keydown',function(ev){if(ev.key!=='Enter'&&ev.key!==' ')return;var t=ev.target;if(t&&t.hasAttribute&&t.hasAttribute('data-ui-today')){ev.preventDefault();openFeed();}},true);
  var st=D.createElement('style');st.textContent=
+  '.td-agree{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;padding:12px;border:1.5px solid #0F7F44;background:#eef7f1;border-radius:12px;font-size:16.5px;line-height:1.45}.td-agree input{width:26px;height:26px;flex:none;margin-top:2px}.td-agree small{color:#4b5a60}'+
   '.td-chip2{min-height:40px;font-size:15.5px;border-style:dashed}.td-cmbar{margin:6px 0 0}.td-cmb{min-height:44px;padding:0 4px;border:0;background:none;color:#1f2a30;font-size:16.5px;font-weight:700}.td-cmb b{color:#0F7F44}'+
   '.td-cms{background:#f7f4ee;border-radius:12px;padding:10px 12px;margin:6px 0 4px}.td-cm{padding:8px 0;border-bottom:1px solid #e8e2d6}.td-cm:last-of-type{border-bottom:0}.td-cm.hid{opacity:.55}.td-cmh{display:flex;gap:8px;align-items:baseline;font-size:14.5px;color:#5b655f}.td-cmh b{color:#1f2a30;font-size:15.5px}.td-cmh em{font-style:normal;background:#b3261e;color:#fff;border-radius:6px;padding:0 6px;font-size:12.5px}.td-cmt{font-size:17px;line-height:1.5;margin-top:2px;word-break:break-word}.td-cml{display:flex;gap:4px;margin-top:2px}'+
   '.td-cmw{display:flex;gap:8px;margin-top:8px}.td-cmi{flex:1;min-height:48px;border:1.5px solid #cfc7ba;border-radius:12px;padding:0 12px;font-size:17px}.td-cms2{min-width:84px}'+
