@@ -1,6 +1,6 @@
 {
  "schema": "GUNGRI_JOBS_V1",
- "generatedAt": "2026-12-11T19:38:18+09:00",
+ "generatedAt": "2026-12-12T19:57:12+09:00",
  "source": {
   "name": "한국노인인력개발원 100세누리 구인정보",
   "page": "https://www.data.go.kr/data/15015153/openapi.do"
@@ -124,7 +124,7 @@
    "title": "미사역 인근 방문요양 사회복지사 채용",
    "kind": "",
    "job": "농림어업",
-   "place": "경기 하남시",
+   "place": "경기 인근",
    "org": "미사온누리재가복지센터",
    "method": "방문",
    "start": "2026-11-16",
