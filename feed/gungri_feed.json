@@ -1,6 +1,6 @@
 {
  "schema": "GUNGRI_FEED_V1",
- "generatedAt": "2026-12-18T09:01:36+09:00",
+ "generatedAt": "2026-12-19T09:05:41+09:00",
  "source": {
   "name": "한국관광공사 TourAPI 4.0 (KorService2)",
   "page": "https://www.data.go.kr/data/15101578/openapi.do",
@@ -8,10 +8,10 @@
  },
  "stats": {
   "places": 7660,
-  "events": 63,
-  "newPlaces": 47,
-  "newEvents": 7,
-  "apiCalls": 415,
+  "events": 67,
+  "newPlaces": 56,
+  "newEvents": 6,
+  "apiCalls": 436,
   "mock": false
  },
  "options": {
@@ -20,10 +20,10 @@
  "log": [
   "이름 검색 시간 한도 도달 — 남은 이름은 다음 실행에서 이어 찾습니다",
   "이름 검색 시간 한도 도달 — 남은 이름은 다음 실행에서 이어 찾습니다",
-  "목록 확인: 새로 받을 항목 5390건(행사 7 · 키워드 281) · 이번 실행 상한 200건",
+  "목록 확인: 새로 받을 항목 5401건(행사 6 · 키워드 294) · 이번 실행 상한 200건",
   "시간 한도 도달 — 남은 항목은 다음 실행에서 이어 받습니다",
-  "상세 수집 54건 · API 호출 415건",
-  "큐레이션 표시(로컬100 등) 1건"
+  "상세 수집 62건 · API 호출 436건",
+  "큐레이션 표시(로컬100 등) 2건"
  ],
  "places": [
   {
@@ -1861,7 +1861,7 @@
    "feedId": "TA-1018702",
    "contentId": "1018702",
    "contentTypeId": "12",
-   "modifiedtime": "20261217191240",
+   "modifiedtime": "20261218150640",
    "n": "국제시장 먹자골목",
    "a": "부산광역시 중구 중구로 36",
    "ar": "경남",
@@ -1882,7 +1882,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 1018702)",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/30/3476830_image2_1.jpg",
@@ -7942,7 +7942,7 @@
    "feedId": "TA-1115613",
    "contentId": "1115613",
    "contentTypeId": "12",
-   "modifiedtime": "20261217210420",
+   "modifiedtime": "20261218165820",
    "n": "수성못 유원지",
    "a": "대구광역시 수성구 두산동 512",
    "ar": "경북",
@@ -7963,7 +7963,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.suseong.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/73/3422773_image2_1.png",
@@ -9251,7 +9251,7 @@
    "feedId": "TA-1128853",
    "contentId": "1128853",
    "contentTypeId": "38",
-   "modifiedtime": "20261217194900",
+   "modifiedtime": "20261218154340",
    "n": "중리전통시장",
    "a": "대전광역시 대덕구 중리북로37번길 26",
    "ar": "충청",
@@ -9273,7 +9273,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 1128853)",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/41/3565141_image2_1.jpg",
@@ -16547,7 +16547,7 @@
    "feedId": "TA-125605",
    "contentId": "125605",
    "contentTypeId": "12",
-   "modifiedtime": "20261217183600",
+   "modifiedtime": "20261218142940",
    "n": "강촌유원지",
    "a": "강원특별자치도 춘천시 남산면 강촌로 34",
    "ar": "강원",
@@ -16569,7 +16569,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.chuncheon.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/64/3533864_image2_1.jpg",
@@ -49958,7 +49958,7 @@
    "feedId": "TA-127706",
    "contentId": "127706",
    "contentTypeId": "12",
-   "modifiedtime": "20261217202640",
+   "modifiedtime": "20261218162100",
    "n": "홀통유원지·홀통해변",
    "a": "전남광주통합특별시 무안군 현경면 오류리 산2-1",
    "ar": "호남",
@@ -49980,7 +49980,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://tour.muan.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/58/3516558_image2_1.jpg",
@@ -53788,7 +53788,7 @@
    "feedId": "TA-127969",
    "contentId": "127969",
    "contentTypeId": "12",
-   "modifiedtime": "20261217194900",
+   "modifiedtime": "20261218154340",
    "n": "명암유원지",
    "a": "충청북도 청주시 상당구 것대로46번길 33 (산성동)",
    "ar": "충청",
@@ -53810,7 +53810,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.cheongju.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/06/3504206_image2_1.jpg",
@@ -64540,7 +64540,7 @@
    "feedId": "TA-129202",
    "contentId": "129202",
    "contentTypeId": "12",
-   "modifiedtime": "20261217210420",
+   "modifiedtime": "20261218165820",
    "n": "송산유원지",
    "a": "전남광주통합특별시 광산구 박호등임로 43-1",
    "ar": "호남",
@@ -64563,7 +64563,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.gwangsan.go.kr/culture",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/60/4066060_image2_1.jpg",
@@ -101538,7 +101538,7 @@
    "feedId": "TA-1309877",
    "contentId": "1309877",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218142940",
    "n": "태평전통시장",
    "a": "대전광역시 중구 수침로55번길 56",
    "ar": "충청",
@@ -101561,7 +101561,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.djjunggu.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/36/3526636_image2_1.jpg",
@@ -110652,7 +110652,7 @@
    "feedId": "TA-131998",
    "contentId": "131998",
    "contentTypeId": "38",
-   "modifiedtime": "20261217202640",
+   "modifiedtime": "20261218162100",
    "n": "양양전통시장 (4, 9일)",
    "a": "강원특별자치도 양양군 양양읍 남문5길 9",
    "ar": "강원",
@@ -110674,7 +110674,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 131998)",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/04/4068204_image2_1.jpg",
@@ -111032,7 +111032,7 @@
    "feedId": "TA-132013",
    "contentId": "132013",
    "contentTypeId": "38",
-   "modifiedtime": "20261217210420",
+   "modifiedtime": "20261218165820",
    "n": "보은전통시장",
    "a": "충청북도 보은군 보은읍 삼산로 17-16",
    "ar": "충청",
@@ -111054,7 +111054,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 132013)",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/05/4271705_image2_1.jpg",
@@ -111206,7 +111206,7 @@
    "feedId": "TA-132019",
    "contentId": "132019",
    "contentTypeId": "38",
-   "modifiedtime": "20261217210420",
+   "modifiedtime": "20261218165820",
    "n": "삼성전통시장",
    "a": "충청북도 음성군 삼성면 대성로 615",
    "ar": "충청",
@@ -111229,7 +111229,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://tour.chungbuk.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/93/4136393_image2_1.jpg",
@@ -111264,7 +111264,7 @@
    "feedId": "TA-132023",
    "contentId": "132023",
    "contentTypeId": "38",
-   "modifiedtime": "20261217191240",
+   "modifiedtime": "20261218150640",
    "n": "생거진천 전통시장",
    "a": "충청북도 진천군 진천읍 성석리 969",
    "ar": "충청",
@@ -111285,7 +111285,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 132023)",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/73/3498073_image2_1.jpg",
@@ -111602,7 +111602,7 @@
    "feedId": "TA-132042",
    "contentId": "132042",
    "contentTypeId": "38",
-   "modifiedtime": "20261217194900",
+   "modifiedtime": "20261218154340",
    "n": "광천전통시장",
    "a": "충청남도 홍성군 광천읍 광천로285번길 8-16",
    "ar": "충청",
@@ -111625,7 +111625,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://hongseong.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18"
+   "checkedAt": "2026-12-19"
   },
   {
    "feedId": "TA-132043",
@@ -112075,7 +112075,7 @@
    "feedId": "TA-132093",
    "contentId": "132093",
    "contentTypeId": "38",
-   "modifiedtime": "20261210090633",
+   "modifiedtime": "20261218135320",
    "n": "능주전통시장",
    "a": "전남광주통합특별시 화순군 능주면 학포로 1955",
    "ar": "호남",
@@ -112098,7 +112098,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 132093)",
-   "checkedAt": "2026-12-10",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/64/3536164_image2_1.jpg",
@@ -112133,7 +112133,7 @@
    "feedId": "TA-132098",
    "contentId": "132098",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218142940",
    "n": "화순고인돌전통시장",
    "a": "전남광주통합특별시 화순군 화순읍 시장길 44",
    "ar": "호남",
@@ -112157,7 +112157,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://www.hwasun.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/74/3536174_image2_1.jpg",
@@ -112249,7 +112249,7 @@
    "feedId": "TA-132101",
    "contentId": "132101",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218142940",
    "n": "자인전통시장",
    "a": "경상북도 경산시 자인면 자인시장길 5-1",
    "ar": "경북",
@@ -112272,7 +112272,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 132101)",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/98/3529398_image2_1.jpg",
@@ -115115,7 +115115,7 @@
    "feedId": "TA-132253",
    "contentId": "132253",
    "contentTypeId": "38",
-   "modifiedtime": "20261217202640",
+   "modifiedtime": "20261218162100",
    "n": "평창올림픽시장(구 평창전통시장)",
    "a": "강원특별자치도 평창군 평창읍 평창시장1길 8-1",
    "ar": "강원",
@@ -115138,7 +115138,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://tour.pc.go.kr/Home",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/46/4129146_image2_1.jpg",
@@ -115556,7 +115556,7 @@
    "feedId": "TA-132270",
    "contentId": "132270",
    "contentTypeId": "38",
-   "modifiedtime": "20261217202640",
+   "modifiedtime": "20261218162100",
    "n": "동송전통시장",
    "a": "강원특별자치도 철원군 동송읍 이평로47번길 21",
    "ar": "강원",
@@ -115579,7 +115579,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.cwg.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/74/4123774_image2_1.jpg",
@@ -115671,7 +115671,7 @@
    "feedId": "TA-132274",
    "contentId": "132274",
    "contentTypeId": "38",
-   "modifiedtime": "20261217202640",
+   "modifiedtime": "20261218162100",
    "n": "함평천지전통시장",
    "a": "전남광주통합특별시 함평군 함평읍 시장길 49",
    "ar": "호남",
@@ -115693,7 +115693,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 132274)",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/12/3502712_image2_1.jpg",
@@ -115728,7 +115728,7 @@
    "feedId": "TA-132279",
    "contentId": "132279",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218142940",
    "n": "의령전통시장",
    "a": "경상남도 의령군 의령읍 의병로 222-1",
    "ar": "경남",
@@ -115751,7 +115751,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://uiryeongmarket.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/55/3522055_image2_1.jpg",
@@ -115933,7 +115933,7 @@
    "feedId": "TA-132284",
    "contentId": "132284",
    "contentTypeId": "38",
-   "modifiedtime": "20261209091417",
+   "modifiedtime": "20261218142940",
    "n": "영양전통시장",
    "a": "경상북도 영양군 영양읍 시장5길 4",
    "ar": "경북",
@@ -115956,7 +115956,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.yyg.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-09",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/29/1979329_image2_1.jpg",
@@ -116030,7 +116030,7 @@
    "feedId": "TA-132286",
    "contentId": "132286",
    "contentTypeId": "38",
-   "modifiedtime": "20261210090633",
+   "modifiedtime": "20261218142940",
    "n": "의성전통시장",
    "a": "경상북도 의성군 의성읍 전통시장1길 15-3",
    "ar": "경북",
@@ -116052,7 +116052,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 132286)",
-   "checkedAt": "2026-12-10",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/40/3562040_image2_1.jpg",
@@ -116978,7 +116978,7 @@
    "feedId": "TA-132331",
    "contentId": "132331",
    "contentTypeId": "38",
-   "modifiedtime": "20261217191240",
+   "modifiedtime": "20261218150640",
    "n": "김제전통시장",
    "a": "전북특별자치도 김제시 요촌동 417-2",
    "ar": "호남",
@@ -117000,7 +117000,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 132331)",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/35/3559435_image2_1.jpg",
@@ -118320,7 +118320,7 @@
    "feedId": "TA-132406",
    "contentId": "132406",
    "contentTypeId": "38",
-   "modifiedtime": "20261217191240",
+   "modifiedtime": "20261218150640",
    "n": "감곡전통시장",
    "a": "충청북도 음성군 감곡면 장감로132번길 22",
    "ar": "충청",
@@ -118342,13 +118342,13 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 132406)",
-   "checkedAt": "2026-12-18"
+   "checkedAt": "2026-12-19"
   },
   {
    "feedId": "TA-132410",
    "contentId": "132410",
    "contentTypeId": "38",
-   "modifiedtime": "20261217191240",
+   "modifiedtime": "20261218150640",
    "n": "일로전통시장",
    "a": "전남광주통합특별시 무안군 일로읍 시장길 11-22",
    "ar": "호남",
@@ -118371,7 +118371,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://tour.muan.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/71/4098771_image2_1.jpg",
@@ -120267,7 +120267,7 @@
    "feedId": "TA-132636",
    "contentId": "132636",
    "contentTypeId": "38",
-   "modifiedtime": "20261217210420",
+   "modifiedtime": "20261218165820",
    "n": "울산 중앙전통시장",
    "a": "울산광역시 중구 옥교동 98-8",
    "ar": "경남",
@@ -120289,7 +120289,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 132636)",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/33/3527233_image2_1.jpg",
@@ -122151,7 +122151,7 @@
    "feedId": "TA-132783",
    "contentId": "132783",
    "contentTypeId": "38",
-   "modifiedtime": "20261217194900",
+   "modifiedtime": "20261218154340",
    "n": "간성전통시장",
    "a": "강원특별자치도 고성군 간성읍 간성시장2길 9-3",
    "ar": "강원",
@@ -122174,7 +122174,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.gwgs.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/69/3378469_image2_1.JPG",
@@ -122209,7 +122209,7 @@
    "feedId": "TA-132784",
    "contentId": "132784",
    "contentTypeId": "38",
-   "modifiedtime": "20261217210420",
+   "modifiedtime": "20261218165820",
    "n": "거진전통시장",
    "a": "강원특별자치도 고성군 거진읍 거진시장길 15",
    "ar": "강원",
@@ -122232,7 +122232,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.gwgs.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/75/3026775_image2_1.jpg",
@@ -124157,7 +124157,7 @@
    "feedId": "TA-1433722",
    "contentId": "1433722",
    "contentTypeId": "38",
-   "modifiedtime": "20261217191240",
+   "modifiedtime": "20261218150640",
    "n": "세종전통시장(4, 9일)",
    "a": "세종특별자치시 조치원읍 조치원8길 42",
    "ar": "충청",
@@ -124179,7 +124179,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.sejong.go.kr/index.jsp",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/23/4065623_image2_1.jpg",
@@ -124214,7 +124214,7 @@
    "feedId": "TA-1433773",
    "contentId": "1433773",
    "contentTypeId": "38",
-   "modifiedtime": "20261217191240",
+   "modifiedtime": "20261218150640",
    "n": "불로전통시장",
    "a": "대구광역시 동구 팔공로26길 9-1 (불로동)",
    "ar": "경북",
@@ -124238,7 +124238,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://bbsj.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/33/3035333_image2_1.jpg",
@@ -129184,7 +129184,7 @@
    "feedId": "TA-1614171",
    "contentId": "1614171",
    "contentTypeId": "12",
-   "modifiedtime": "20261217191240",
+   "modifiedtime": "20261218135320",
    "n": "들안길먹거리타운",
    "a": "대구광역시 수성구 들안로 109-1 (상동) 일대",
    "ar": "경북",
@@ -129205,7 +129205,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.matgil.com",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/72/3377572_image2_1.jpg",
@@ -133497,7 +133497,7 @@
    "feedId": "TA-1624161",
    "contentId": "1624161",
    "contentTypeId": "38",
-   "modifiedtime": "20261217202640",
+   "modifiedtime": "20261218162100",
    "n": "남목전통시장",
    "a": "울산광역시 동구 남목17길 9 (동부동)",
    "ar": "경남",
@@ -133519,7 +133519,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 1624161)",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/32/3522832_image2_1.jpg",
@@ -135746,7 +135746,7 @@
    "feedId": "TA-1627240",
    "contentId": "1627240",
    "contentTypeId": "12",
-   "modifiedtime": "20261217175900",
+   "modifiedtime": "20261218135320",
    "n": "삼탄유원지",
    "a": "충청북도 충주시 산척면 인등로 177",
    "ar": "충청",
@@ -135767,7 +135767,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.chungju.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/24/4170224_image2_1.jpg",
@@ -136031,7 +136031,7 @@
    "feedId": "TA-1627632",
    "contentId": "1627632",
    "contentTypeId": "12",
-   "modifiedtime": "20261217194900",
+   "modifiedtime": "20261218154340",
    "n": "칠보물테마유원지",
    "a": "전북특별자치도 정읍시 칠보면 칠보산로 1555 (칠보면)",
    "ar": "호남",
@@ -136054,7 +136054,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.jeongeup.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/70/3060470_image2_1.jpg",
@@ -153384,7 +153384,7 @@
    "feedId": "TA-1953198",
    "contentId": "1953198",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218142940",
    "n": "원주중원전통시장",
    "a": "강원특별자치도 원주시 중앙시장길 20-3 (중앙동)",
    "ar": "강원",
@@ -153406,7 +153406,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 1953198)",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/90/4081790_image2_1.jpg",
@@ -163797,7 +163797,7 @@
    "feedId": "TA-2357444",
    "contentId": "2357444",
    "contentTypeId": "12",
-   "modifiedtime": "20261217202640",
+   "modifiedtime": "20261218162100",
    "n": "구송정 유원지",
    "a": "전북특별자치도 순창군 동계면 서호길 48-12",
    "ar": "호남",
@@ -163817,7 +163817,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 2357444)",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/81/3573481_image2_1.jpg",
@@ -171355,7 +171355,7 @@
    "feedId": "TA-2489840",
    "contentId": "2489840",
    "contentTypeId": "38",
-   "modifiedtime": "20261217191240",
+   "modifiedtime": "20261218150640",
    "n": "서산동부전통시장",
    "a": "충청남도 서산시 시장3길 7-2",
    "ar": "충청",
@@ -171378,7 +171378,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://cafe.naver.com/ssmarket",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/24/3560024_image2_1.jpg",
@@ -174363,7 +174363,7 @@
    "feedId": "TA-250510",
    "contentId": "250510",
    "contentTypeId": "38",
-   "modifiedtime": "20261209091417",
+   "modifiedtime": "20261218142940",
    "n": "매포전통시장",
    "a": "충청북도 단양군 매포읍 평동18길 5",
    "ar": "충청",
@@ -174386,7 +174386,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 250510)",
-   "checkedAt": "2026-12-09",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/00/1959800_image2_1.jpg",
@@ -180643,7 +180643,7 @@
    "feedId": "TA-2563697",
    "contentId": "2563697",
    "contentTypeId": "12",
-   "modifiedtime": "20261217194900",
+   "modifiedtime": "20261218154340",
    "n": "지산유원지",
    "a": "전남광주통합특별시 동구 지호로164번길 23 (지산동)",
    "ar": "호남",
@@ -180665,7 +180665,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://jisanpark.co.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/78/4097378_image2_1.jpg",
@@ -208421,7 +208421,7 @@
    "feedId": "TA-2710586",
    "contentId": "2710586",
    "contentTypeId": "12",
-   "modifiedtime": "20261217194900",
+   "modifiedtime": "20261218154340",
    "n": "공지천유원지",
    "a": "강원특별자치도 춘천시 이디오피아길 25",
    "ar": "강원",
@@ -208443,7 +208443,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 2710586)",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/46/4006746_image2_1.jpg",
@@ -251561,7 +251561,7 @@
    "feedId": "TA-2746186",
    "contentId": "2746186",
    "contentTypeId": "38",
-   "modifiedtime": "20261217191240",
+   "modifiedtime": "20261218150640",
    "n": "문창전통시장",
    "a": "대전광역시 중구 보문로20번길 22 (문창동)",
    "ar": "충청",
@@ -251583,7 +251583,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 2746186)",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/86/3564686_image2_1.jpg",
@@ -251618,7 +251618,7 @@
    "feedId": "TA-2746192",
    "contentId": "2746192",
    "contentTypeId": "38",
-   "modifiedtime": "20261217191240",
+   "modifiedtime": "20261218150640",
    "n": "송강전통시장",
    "a": "대전광역시 유성구 봉산로 17 (송강동)",
    "ar": "충청",
@@ -251640,7 +251640,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 2746192)",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/28/3565028_image2_1.jpg",
@@ -266077,7 +266077,7 @@
    "feedId": "TA-2755359",
    "contentId": "2755359",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218142940",
    "n": "남해전통시장",
    "a": "경상남도 남해군 남해읍 화전로 110",
    "ar": "경남",
@@ -266101,7 +266101,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.namhae.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/22/4142922_image2_1.jpg",
@@ -283986,7 +283986,7 @@
    "feedId": "TA-2765257",
    "contentId": "2765257",
    "contentTypeId": "12",
-   "modifiedtime": "20261217175900",
+   "modifiedtime": "20261218135320",
    "n": "드들강솔밭유원지",
    "a": "전남광주통합특별시 나주시 남평읍 하남길 38-30",
    "ar": "호남",
@@ -284007,7 +284007,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 2765257)",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/64/3529464_image2_1.jpg",
@@ -285457,7 +285457,7 @@
    "feedId": "TA-2766467",
    "contentId": "2766467",
    "contentTypeId": "12",
-   "modifiedtime": "20261217175900",
+   "modifiedtime": "20261218135320",
    "n": "세천유원지",
    "a": "대전광역시 동구 세천공원로 62 (세천동)",
    "ar": "충청",
@@ -285479,7 +285479,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 2766467)",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/88/3344288_image2_1.jpg",
@@ -306678,7 +306678,7 @@
    "feedId": "TA-2784049",
    "contentId": "2784049",
    "contentTypeId": "38",
-   "modifiedtime": "20261217194900",
+   "modifiedtime": "20261218154340",
    "n": "명서전통시장",
    "a": "경남 창원시 의창구 명서동 505-22",
    "ar": "경남",
@@ -306700,7 +306700,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 2784049)",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/66/4002466_image2_1.jpg",
@@ -307415,7 +307415,7 @@
    "feedId": "TA-2784221",
    "contentId": "2784221",
    "contentTypeId": "38",
-   "modifiedtime": "20261217202640",
+   "modifiedtime": "20261218162100",
    "n": "장유전통시장",
    "a": "경상남도 김해시 장유로 287-22 (무계동)",
    "ar": "경남",
@@ -307439,7 +307439,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://blog.naver.com/jangyumarket",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/74/3521874_image2_1.jpg",
@@ -307474,7 +307474,7 @@
    "feedId": "TA-2784223",
    "contentId": "2784223",
    "contentTypeId": "38",
-   "modifiedtime": "20261217202640",
+   "modifiedtime": "20261218162100",
    "n": "외동전통시장",
    "a": "경상남도 김해시 내외로 80 (외동)",
    "ar": "경남",
@@ -307497,7 +307497,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.instagram.com/oedongmarket",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/28/3542128_image2_1.jpg",
@@ -329797,7 +329797,7 @@
    "feedId": "TA-2912191",
    "contentId": "2912191",
    "contentTypeId": "38",
-   "modifiedtime": "20261217191240",
+   "modifiedtime": "20261218150640",
    "n": "점촌전통시장",
    "a": "경상북도 문경시 신흥시장길 19 신흥상가",
    "ar": "경북",
@@ -329820,7 +329820,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 2912191)",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/77/2912177_image2_1.jpg",
@@ -331154,7 +331154,7 @@
    "feedId": "TA-2926970",
    "contentId": "2926970",
    "contentTypeId": "38",
-   "modifiedtime": "20261217194900",
+   "modifiedtime": "20261218154340",
    "n": "유구전통시장",
    "a": "충청남도 공주시 유구읍 시장길 30",
    "ar": "충청",
@@ -331178,7 +331178,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.gongju.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/94/4125194_image2_1.jpg",
@@ -331343,7 +331343,7 @@
    "feedId": "TA-2929920",
    "contentId": "2929920",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218154340",
    "n": "북신전통시장",
    "a": "경상남도 통영시 북신동 668",
    "ar": "경남",
@@ -331366,7 +331366,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://북신시장.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/32/4121832_image2_1.jpg",
@@ -382346,7 +382346,7 @@
    "feedId": "TA-3537204",
    "contentId": "3537204",
    "contentTypeId": "12",
-   "modifiedtime": "20261217183600",
+   "modifiedtime": "20261218142940",
    "n": "복분자유원지",
    "a": "전북특별자치도 고창군 부안면 복분자로 531",
    "ar": "호남",
@@ -382368,7 +382368,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 3537204)",
-   "checkedAt": "2026-12-18"
+   "checkedAt": "2026-12-19"
   },
   {
    "feedId": "TA-3537841",
@@ -398011,7 +398011,7 @@
    "feedId": "TA-4160731",
    "contentId": "4160731",
    "contentTypeId": "38",
-   "modifiedtime": "20261217202640",
+   "modifiedtime": "20261218162100",
    "n": "영천금호전통시장 (3, 8일)",
    "a": "경상북도 영천시 금호읍 금호로 101",
    "ar": "경북",
@@ -398031,7 +398031,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 4160731)",
-   "checkedAt": "2026-12-18"
+   "checkedAt": "2026-12-19"
   },
   {
    "feedId": "TA-4160741",
@@ -398516,7 +398516,7 @@
    "feedId": "TA-4166223",
    "contentId": "4166223",
    "contentTypeId": "38",
-   "modifiedtime": "20261217202640",
+   "modifiedtime": "20261218162100",
    "n": "영양전통시장",
    "a": "경상북도 영양군 영양읍 시장5길 4",
    "ar": "경북",
@@ -398536,7 +398536,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 4166223)",
-   "checkedAt": "2026-12-18"
+   "checkedAt": "2026-12-19"
   },
   {
    "feedId": "TA-4166289",
@@ -403828,7 +403828,7 @@
    "feedId": "TA-584712",
    "contentId": "584712",
    "contentTypeId": "38",
-   "modifiedtime": "20261217194900",
+   "modifiedtime": "20261218154340",
    "n": "통영중앙전통시장",
    "a": "경상남도 통영시 중앙시장1길 14-16",
    "ar": "경남",
@@ -403852,7 +403852,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.tongyeong.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/67/3523867_image2_1.jpg",
@@ -403887,7 +403887,7 @@
    "feedId": "TA-584736",
    "contentId": "584736",
    "contentTypeId": "38",
-   "modifiedtime": "20261217194900",
+   "modifiedtime": "20261218154340",
    "n": "서호전통시장",
    "a": "경상남도 통영시 새터길 42-7",
    "ar": "경남",
@@ -403910,7 +403910,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.tongyeong.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-18"
+   "checkedAt": "2026-12-19"
   },
   {
    "feedId": "TA-584824",
@@ -421540,7 +421540,7 @@
    "feedId": "TA-E-4181749",
    "contentId": "4181749",
    "contentTypeId": "15",
-   "modifiedtime": "20261130174646",
+   "modifiedtime": "20261218154612",
    "name": "횡성 트윙클 크리스마스가든 축제",
    "start_date": "2026-12-18",
    "end_date": "2026-12-27",
@@ -421559,7 +421559,7 @@
    "source_label": "한국관광공사 TourAPI (contentId 4181749)",
    "lat": 37.4886360325,
    "lng": 127.9752016946,
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-19",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/50/4181750_image2_1.jpg",
@@ -421657,6 +421657,63 @@
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/52/4271052_image2_1.png",
      "thumb": "https://tong.visitkorea.or.kr/cms/resource/52/4271052_image3_1.png",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    }
+   ]
+  },
+  {
+   "feedId": "TA-E-4127713",
+   "contentId": "4127713",
+   "contentTypeId": "15",
+   "modifiedtime": "20261218155116",
+   "name": "《2026 ARKO LEAP》",
+   "start_date": "2026-12-18",
+   "end_date": "2027-02-14",
+   "place_name": "아르코미술관 제1,2전시실",
+   "address": "서울특별시 종로구 동숭길 3 (동숭동)",
+   "region": "서울",
+   "city": "종로구",
+   "hours": "11:00~19:00",
+   "fee": "무료",
+   "organizer": "한국문화예술위원회",
+   "phone": "02-760-4850",
+   "why": "한국문화예술위원회 지역예술도약지원사업(ARKO LEAP)의 일환으로 김영진, 이하림, 정민정, 진주아 네 작가의 전시를 개최한다.",
+   "summary": "한국문화예술위원회 지역예술도약지원사업(ARKO LEAP)의 일환으로 김영진, 이하림, 정민정, 진주아 네 작가의 전시를 개최한다. ARKO LEAP은 지역에서 독자적인 작업 세계를 쌓아 온 작가들의 제작과 전시, 비평의 경로를 확장하는 사업이다. 대전과 강원, 전남과 제주에서 활동해 온 네 작가는 사물과 장소, 신체에 남은 시간과 기억을 탐구한다. 모으고, 놓고, 꿰매고, 기다리는 각자의 방식으로 시간이 물질 위에 드러나는 형식을 찾는다. 각자의 제목을 지닌 네 개의 전시는 서로 다른 매체와 조형 언어로 동시대의 예술과 삶이 놓인 조건을 살핀다.",
+   "theme": [
+    "전시"
+   ],
+   "sub": "행사",
+   "source_url": "https://www.arko.or.kr",
+   "source_label": "한국관광공사 TourAPI · 행사 홈페이지",
+   "lat": 37.5805022888,
+   "lng": 127.0032561826,
+   "checkedAt": "2026-12-19",
+   "photos": [
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/92/4279092_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/92/4279092_image3_1.jpg",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/95/4279095_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/95/4279095_image2_1.jpg",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/96/4279096_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/96/4279096_image2_1.jpg",
      "licenseCode": "Type3",
      "license": "공공누리 3유형(출처표시·변경금지)",
      "source": "한국관광공사",
@@ -422504,33 +422561,36 @@
    ]
   },
   {
-   "feedId": "TA-E-386053",
-   "contentId": "386053",
+   "feedId": "TA-E-4278637",
+   "contentId": "4278637",
    "contentTypeId": "15",
-   "modifiedtime": "20261210090633",
-   "name": "평창송어축제",
-   "start_date": "2027-01-01",
-   "end_date": "2027-01-31",
-   "place_name": "진부면 오대천 평창송어축제장",
-   "address": "강원특별자치도 평창군 진부면 경강로 3562 진부면 오대천 평창송어축제장",
-   "region": "강원",
-   "city": "평창군",
-   "hours": "09:00~17:00",
-   "fee": "유료",
-   "organizer": "평창송어축제위원회",
-   "phone": "033-336-4000",
-   "why": "*하기 축제 먹거리 내용은 2026년 축제 내용으로, 2027년도 축제 먹거리 내용은 업데이트 중에 있습니다*한강 최상류 지역인 평창군 진부면은 겨울이 가장 먼…",
-   "summary": "*하기 축제 먹거리 내용은 2026년 축제 내용으로, 2027년도 축제 먹거리 내용은 업데이트 중에 있습니다*한강 최상류 지역인 평창군 진부면은 겨울이 가장 먼저 찾아오는 곳이자 한강의 최상류인 오대천이 흐르는 곳이다. 1급수가 흐르는 오대천과 해발 1,000M 이상의 고봉들이 즐비한 자연환경을 갖춘 청정 지역이다. 대한민국 대표 겨울 축제인 평창송어축제는 얼음이 가장 먼저 어는 자연환경과 '대한민국 최초 송어 양식지, 평창'이라는 역사를 결합해 태어나 20여 년 동안 국민의 사랑을 받아왔다. 송어 얼음낚시와 송어 맨손 잡기 등 송어 잡기와 스노우래프팅, 눈썰매, 아르고, 얼음 카트 등의 겨울 레포츠를 즐길 수 있다. 특히 직접 잡은 송어로 즐기는 싱싱한 송어회와 송어구이를 경험할 수 있고 다양한 강원도 산…",
-   "sub": "축제",
-   "source_url": "https://festival700.or.kr",
+   "modifiedtime": "20261218132029",
+   "name": "도민화합 새해맞이 타종식",
+   "start_date": "2026-12-31",
+   "end_date": "2027-01-01",
+   "place_name": "삼사해상공원",
+   "address": "경상북도 영덕군 강구면 삼사리 185-1 삼사해상공원",
+   "region": "경북",
+   "city": "영덕군",
+   "hours": "20:00~01:00",
+   "fee": "무료",
+   "organizer": "경상북도, 영덕군",
+   "phone": "054-730-5852",
+   "why": "동해를 품은 삼사해상공원에서 붉은 양의 해, 정미년(丁未年)의 첫 종소리를 함께 울리는 새해맞이 행사이다.",
+   "summary": "동해를 품은 삼사해상공원에서 붉은 양의 해, 정미년(丁未年)의 첫 종소리를 함께 울리는 새해맞이 행사이다. 한 해의 마지막 밤인 12월 31일 자정, 카운트다운과 함께 경북대종이 울리면 도민과 방문객 모두가 새해 첫 순간을 함께 맞이하게 된다. 본행사는 영덕군 여성합창단의 식전공연으로 문을 열고, 붉은 말을 보내고 붉은 양을 맞이하는 무용 퍼포먼스가 분위기를 달군다. 타종 직후에는 군수와 의장의 새해 덕담이 이어지고, 인기 밴드 데이브레이크가 새해 첫 무대를 장식하며 행운의 복주머니 나눔 이벤트도 함께 열린다. 저녁 8시부터는 삼사해상공원 주차장 부대행사장에서 한지 소원등 만들기, 6개월 뒤 주소지로 엽서가 도착하는 느린 우체통, 얼음조각 포토존 등 체험과 먹거리가 운영되어 본행사를 기다리는 시간까지 즐겁게…",
+   "theme": [
+    "공원"
+   ],
+   "sub": "행사",
+   "source_url": "https://ydstay.kr",
    "source_label": "한국관광공사 TourAPI · 행사 홈페이지",
-   "lat": 37.633179513,
-   "lng": 128.5569912325,
-   "checkedAt": "2026-12-10",
+   "lat": 36.3484088813,
+   "lng": 129.3857788378,
+   "checkedAt": "2026-12-19",
    "photos": [
     {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/08/4234408_image2_1.JPG",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/08/4234408_image3_1.JPG",
+     "url": "https://tong.visitkorea.or.kr/cms/resource/54/4278654_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/54/4278654_image3_1.jpg",
      "licenseCode": "Type3",
      "license": "공공누리 3유형(출처표시·변경금지)",
      "source": "한국관광공사",
@@ -422538,8 +422598,8 @@
      "rights": "AUTO_NOEDIT"
     },
     {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/67/4187867_image2_1.jpg",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/67/4187867_image2_1.jpg",
+     "url": "https://tong.visitkorea.or.kr/cms/resource/48/4278648_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/48/4278648_image2_1.jpg",
      "licenseCode": "Type3",
      "license": "공공누리 3유형(출처표시·변경금지)",
      "source": "한국관광공사",
@@ -422547,8 +422607,8 @@
      "rights": "AUTO_NOEDIT"
     },
     {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/10/4234410_image2_1.JPG",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/10/4234410_image2_1.JPG",
+     "url": "https://tong.visitkorea.or.kr/cms/resource/55/4278655_image2_1.png",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/55/4278655_image2_1.png",
      "licenseCode": "Type3",
      "license": "공공누리 3유형(출처표시·변경금지)",
      "source": "한국관광공사",
@@ -422556,6 +422616,67 @@
      "rights": "AUTO_NOEDIT"
     }
    ]
+  },
+  {
+   "feedId": "TA-E-661446",
+   "contentId": "661446",
+   "contentTypeId": "15",
+   "modifiedtime": "20261218111850",
+   "name": "여수향일암일출제",
+   "start_date": "2026-12-31",
+   "end_date": "2027-01-01",
+   "place_name": "향일암 일출공원 및 대한불교조계종 향일암 일원",
+   "address": "전남광주통합특별시 여수시 돌산읍 향일암로 60 향일암 일출공원 및 대한불교조계종 향일암 일원",
+   "region": "호남",
+   "city": "여수시",
+   "hours": "20:00~10:00",
+   "fee": "무료",
+   "organizer": "여수시",
+   "phone": "061-659-4743",
+   "why": "향일암은 전국 4대 관음처로 국내 최고의 기도처이다.",
+   "summary": "향일암은 전국 4대 관음처로 국내 최고의 기도처이다. 향일암은 매년 12월 31일이 되면 새해에 대한 소망을 기원하는 일출제 행사를 가진다. 주요 행사로는 일몰, 일출감상, 제야의 종 타종, 소원지 달기 등의 체험행사가한국의 4대 관음기도처의 하나인 여수 향일암에서는 매년 12월 31일이 되면 새해에 대한 소망을 기원하는 행사를 갖는다. 향일암은 ‘해를 향해 있다’는 이름처럼 일출 명소로 널리 알려져, 향일암일출제는 매년 사람들의 발길이 잦고 새해 소망을 간절히 바라는 사람들이 찾아든다. 연말 일몰 관람을 시작으로 관광객 즉석 참여마당, 소원 촛불 밝히기, 제야의 종 타종, 신년축하 불꽃쇼 등 새해를 맞이하는 전야제가 열린다. 새해 첫 일출을 보기 위해 새벽부터 추운 밤바다의 바람을 맞으면서 기다리다 보면 …",
+   "theme": [
+    "체험"
+   ],
+   "sub": "체험행사",
+   "source_url": "http://www.yeosu.go.kr/tour",
+   "source_label": "한국관광공사 TourAPI · 행사 홈페이지",
+   "lat": 34.5938008331,
+   "lng": 127.8029798352,
+   "checkedAt": "2026-12-19",
+   "photos": [
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/34/4278334_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/34/4278334_image3_1.jpg",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/33/4278333_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/33/4278333_image2_1.jpg",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/39/4278339_image2_1.png",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/39/4278339_image2_1.png",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    }
+   ],
+   "curation": [
+    "전국 시티투어 경유지"
+   ],
+   "curationId": "CT-550"
   },
   {
    "feedId": "TA-E-3420072",
@@ -422648,6 +422769,60 @@
    ]
   },
   {
+   "feedId": "TA-E-386053",
+   "contentId": "386053",
+   "contentTypeId": "15",
+   "modifiedtime": "20261218142036",
+   "name": "평창송어축제",
+   "start_date": "2027-01-08",
+   "end_date": "2027-02-09",
+   "place_name": "진부면 오대천 평창송어축제장",
+   "address": "강원특별자치도 평창군 진부면 경강로 3562 진부면 오대천 평창송어축제장",
+   "region": "강원",
+   "city": "평창군",
+   "hours": "09:00~17:00",
+   "fee": "유료",
+   "organizer": "평창송어축제위원회",
+   "phone": "033-336-4000",
+   "why": "*하기 축제 먹거리 내용은 2026년 축제 내용으로, 2027년도 축제 먹거리 내용은 업데이트 중에 있습니다*한강 최상류 지역인 평창군 진부면은 겨울이 가장 먼…",
+   "summary": "*하기 축제 먹거리 내용은 2026년 축제 내용으로, 2027년도 축제 먹거리 내용은 업데이트 중에 있습니다*한강 최상류 지역인 평창군 진부면은 겨울이 가장 먼저 찾아오는 곳이자 한강의 최상류인 오대천이 흐르는 곳이다. 1급수가 흐르는 오대천과 해발 1,000M 이상의 고봉들이 즐비한 자연환경을 갖춘 청정 지역이다. 대한민국 대표 겨울 축제인 평창송어축제는 얼음이 가장 먼저 어는 자연환경과 '대한민국 최초 송어 양식지, 평창'이라는 역사를 결합해 태어나 20여 년 동안 국민의 사랑을 받아왔다. 송어 얼음낚시와 송어 맨손 잡기 등 송어 잡기와 스노우래프팅, 눈썰매, 아르고, 얼음 카트 등의 겨울 레포츠를 즐길 수 있다. 특히 직접 잡은 송어로 즐기는 싱싱한 송어회와 송어구이를 경험할 수 있고 다양한 강원도 산…",
+   "sub": "축제",
+   "source_url": "https://festival700.or.kr",
+   "source_label": "한국관광공사 TourAPI · 행사 홈페이지",
+   "lat": 37.633179513,
+   "lng": 128.5569912325,
+   "checkedAt": "2026-12-19",
+   "photos": [
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/08/4234408_image2_1.JPG",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/08/4234408_image3_1.JPG",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/10/4234410_image2_1.JPG",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/10/4234410_image2_1.JPG",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/69/4278869_image2_1.PNG",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/69/4278869_image2_1.PNG",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    }
+   ]
+  },
+  {
    "feedId": "TA-E-507599",
    "contentId": "507599",
    "contentTypeId": "15",
@@ -422693,6 +422868,45 @@
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/36/4185336_image2_1.png",
      "thumb": "https://tong.visitkorea.or.kr/cms/resource/36/4185336_image2_1.png",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    }
+   ]
+  },
+  {
+   "feedId": "TA-E-3352452",
+   "contentId": "3352452",
+   "contentTypeId": "15",
+   "modifiedtime": "20261218153347",
+   "name": "코믹월드 341 일산",
+   "start_date": "2027-01-09",
+   "end_date": "2027-01-10",
+   "place_name": "일산 킨텍스 제1전시장",
+   "address": "경기도 고양시 일산서구 킨텍스로 217-60 (대화동)",
+   "region": "경기",
+   "city": "고양시",
+   "hours": "11:00~17:30",
+   "fee": "- 사전예매가 7,000원- 현장구매가 10,000원",
+   "organizer": "㈜코믹월드",
+   "phone": "02-6010-9536",
+   "why": "대한민국 대표 동인 행사 코믹월드는 아마추어 만화가들이 직접 창작한 만화창작품을 전시 및 판매하는 이벤트이다.",
+   "summary": "대한민국 대표 동인 행사 코믹월드는 아마추어 만화가들이 직접 창작한 만화창작품을 전시 및 판매하는 이벤트이다. 개인 또는 동아리가 직접 만든 창작품(회지·팬시·일러스트 등)을 전시하거나 판매할 수 있다. 관람객들은 코믹월드에서 자유롭게 아마추어 만화가들의 작품과 소통할 수 있다. 자신의 창작품을 소개하고 교류할 수 있는 장을 만들며, 나아가 만화를 사랑하는 사람들 간의 커뮤니케이션을 공유할 수 있는 창작 이벤트들로 구성된 행사이다. 다양한 랜덤 상품을 증정 받을 수 있는 가챠추첨소와 스탬프 이벤트가 있으며 우수회지 콘테스트의 우수회지 선정을 위한 현장 스티커 투표가 진행된다. 댄스, 노래, 퍼포먼스 등 넘치는 끼를 뽐내는 코스프레 무대 행사 시간에 최종 수상작이 발표된다.",
+   "theme": [
+    "전시"
+   ],
+   "sub": "행사",
+   "source_url": "https://comicw.co.kr",
+   "source_label": "한국관광공사 TourAPI · 행사 홈페이지",
+   "lat": 37.6689334781,
+   "lng": 126.7458028497,
+   "checkedAt": "2026-12-19",
+   "photos": [
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/56/4279056_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/56/4279056_image3_1.jpg",
      "licenseCode": "Type3",
      "license": "공공누리 3유형(출처표시·변경금지)",
      "source": "한국관광공사",

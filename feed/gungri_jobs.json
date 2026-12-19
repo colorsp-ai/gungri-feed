@@ -1,6 +1,6 @@
 {
  "schema": "GUNGRI_JOBS_V1",
- "generatedAt": "2026-12-18T09:04:39+09:00",
+ "generatedAt": "2026-12-19T09:07:35+09:00",
  "source": {
   "name": "한국노인인력개발원 100세누리 구인정보",
   "page": "https://www.data.go.kr/data/15015153/openapi.do"
@@ -22,7 +22,7 @@
    "title": "[도농동] 상가미화원 구인합니다",
    "kind": "",
    "job": "",
-   "place": "경기 남양주시",
+   "place": "경기 구리시",
    "org": "대성종합관리(주)",
    "method": "방문",
    "start": "2026-12-15",
