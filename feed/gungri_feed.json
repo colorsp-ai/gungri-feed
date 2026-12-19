@@ -1,17 +1,17 @@
 {
  "schema": "GUNGRI_FEED_V1",
- "generatedAt": "2026-12-19T09:05:41+09:00",
+ "generatedAt": "2026-12-20T08:24:45+09:00",
  "source": {
   "name": "한국관광공사 TourAPI 4.0 (KorService2)",
   "page": "https://www.data.go.kr/data/15101578/openapi.do",
   "notice": "사진은 공공누리 유형(Type1·Type3)이 표시된 것만 사용 가능으로 표시합니다. 공개는 궁리 스텝 검수·대표 승인 후에만 합니다."
  },
  "stats": {
-  "places": 7660,
-  "events": 67,
-  "newPlaces": 56,
-  "newEvents": 6,
-  "apiCalls": 436,
+  "places": 7661,
+  "events": 66,
+  "newPlaces": 60,
+  "newEvents": 0,
+  "apiCalls": 419,
   "mock": false
  },
  "options": {
@@ -20,9 +20,9 @@
  "log": [
   "이름 검색 시간 한도 도달 — 남은 이름은 다음 실행에서 이어 찾습니다",
   "이름 검색 시간 한도 도달 — 남은 이름은 다음 실행에서 이어 찾습니다",
-  "목록 확인: 새로 받을 항목 5401건(행사 6 · 키워드 294) · 이번 실행 상한 200건",
+  "목록 확인: 새로 받을 항목 5338건(행사 0 · 키워드 222) · 이번 실행 상한 200건",
   "시간 한도 도달 — 남은 항목은 다음 실행에서 이어 받습니다",
-  "상세 수집 62건 · API 호출 436건",
+  "상세 수집 60건 · API 호출 419건",
   "큐레이션 표시(로컬100 등) 2건"
  ],
  "places": [
@@ -18898,7 +18898,7 @@
    "feedId": "TA-125720",
    "contentId": "125720",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218173520",
    "n": "죽도해수욕장",
    "a": "강원특별자치도 양양군 현남면 인구중앙길",
    "ar": "강원",
@@ -18921,7 +18921,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://jukdo-beach.co.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/82/4128982_image2_1.jpg",
@@ -21003,7 +21003,7 @@
    "feedId": "TA-125846",
    "contentId": "125846",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218154340",
    "n": "삼봉해수욕장",
    "a": "충청남도 태안군 안면읍 삼봉길 209-3",
    "ar": "충청",
@@ -21026,7 +21026,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://www.taean.go.kr/tour.do",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/65/3340665_image2_1.jpg",
@@ -21061,7 +21061,7 @@
    "feedId": "TA-125847",
    "contentId": "125847",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218154340",
    "n": "천리포해수욕장",
    "a": "충청남도 태안군 소원면 천리포1길 277-6",
    "ar": "충청",
@@ -21085,7 +21085,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.taean.go.kr/tour.do",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/15/4119715_image2_1.jpg",
@@ -21180,7 +21180,7 @@
    "feedId": "TA-125852",
    "contentId": "125852",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218154340",
    "n": "청포대해수욕장",
    "a": "충청남도 태안군 남면 청포대길 57-2",
    "ar": "충청",
@@ -21203,7 +21203,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://taean.go.kr/tour.do",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/41/3055541_image2_1.jpg",
@@ -26811,7 +26811,7 @@
    "feedId": "TA-126122",
    "contentId": "126122",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218165820",
    "n": "부산 송도해수욕장",
    "a": "부산광역시 서구 송도해변로 100",
    "ar": "경남",
@@ -26836,7 +26836,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://tour.busan.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/86/2504686_image2_1.jpg",
@@ -29633,7 +29633,7 @@
    "feedId": "TA-126276",
    "contentId": "126276",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218154340",
    "n": "우전해수욕장",
    "a": "전남광주통합특별시 신안군 증도면 지도증도로 1684",
    "ar": "호남",
@@ -29657,7 +29657,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 126276)",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/20/3558920_image2_1.jpg",
@@ -29692,7 +29692,7 @@
    "feedId": "TA-126278",
    "contentId": "126278",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218154340",
    "n": "상록해수욕장",
    "a": "전북특별자치도 부안군 변산면 변산로 3210-16",
    "ar": "호남",
@@ -29713,7 +29713,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 126278)",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/06/3067106_image2_1.jpg",
@@ -29806,7 +29806,7 @@
    "feedId": "TA-126280",
    "contentId": "126280",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218154340",
    "n": "안도해수욕장",
    "a": "전남광주통합특별시 여수시 남면 안도해수욕장길 105",
    "ar": "호남",
@@ -29830,7 +29830,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.yeosu.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/54/3548954_image2_1.JPG",
@@ -29865,7 +29865,7 @@
    "feedId": "TA-126281",
    "contentId": "126281",
    "contentTypeId": "12",
-   "modifiedtime": "20260630184428",
+   "modifiedtime": "20261218154340",
    "n": "장등해수욕장",
    "a": "전남광주통합특별시 여수시 화양면 장수리",
    "ar": "호남",
@@ -29888,7 +29888,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.yeosu.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-10-27",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/08/3521508_image2_1.jpg",
@@ -29923,7 +29923,7 @@
    "feedId": "TA-126282",
    "contentId": "126282",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218154340",
    "n": "방죽포해수욕장",
    "a": "전남광주통합특별시 여수시 돌산읍 향일암로 804-6",
    "ar": "호남",
@@ -29946,7 +29946,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.yeosu.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/02/3521502_image2_1.jpg",
@@ -29981,7 +29981,7 @@
    "feedId": "TA-126286",
    "contentId": "126286",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218154340",
    "n": "동호해수욕장",
    "a": "전북 고창군 해리면 동호리 712",
    "ar": "호남",
@@ -30001,7 +30001,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 126286)",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/23/4142423_image2_1.jpg",
@@ -30036,7 +30036,7 @@
    "feedId": "TA-126287",
    "contentId": "126287",
    "contentTypeId": "12",
-   "modifiedtime": "20261124171000",
+   "modifiedtime": "20261218154340",
    "n": "변산해수욕장",
    "a": "전북특별자치도 부안군 변산면 대항리 603",
    "ar": "호남",
@@ -30059,7 +30059,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://www.buan.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-28",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource_photo/44/3446644_image2_1.jpg",
@@ -30094,7 +30094,7 @@
    "feedId": "TA-126288",
    "contentId": "126288",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218154340",
    "n": "격포해수욕장",
    "a": "전북특별자치도 부안군 변산면 변산해변로 1",
    "ar": "호남",
@@ -30116,7 +30116,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.buan.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/55/3522155_image2_1.jpg",
@@ -30151,7 +30151,7 @@
    "feedId": "TA-126289",
    "contentId": "126289",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218154340",
    "n": "가마미해수욕장",
    "a": "전남광주통합특별시 영광군 홍농읍 가마미로 355",
    "ar": "호남",
@@ -30174,7 +30174,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://tour.yeonggwang.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/63/3018763_image2_1.jpg",
@@ -30209,7 +30209,7 @@
    "feedId": "TA-126290",
    "contentId": "126290",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218154340",
    "n": "구시포해수욕장",
    "a": "전북특별자치도 고창군 상하면 진암구시포로 545",
    "ar": "호남",
@@ -30232,7 +30232,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.gochang.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/11/3536211_image2_1.jpg",
@@ -30267,7 +30267,7 @@
    "feedId": "TA-126291",
    "contentId": "126291",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218154340",
    "n": "돌머리해수욕장",
    "a": "전남광주통합특별시 함평군 함평읍 석성리 523-1 솔밭수퍼",
    "ar": "호남",
@@ -30290,7 +30290,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.hampyeong.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/55/3381355_image2_1.JPG",
@@ -30325,7 +30325,7 @@
    "feedId": "TA-126295",
    "contentId": "126295",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218154340",
    "n": "수문해수욕장",
    "a": "전남광주통합특별시 장흥군 안양면 수문리",
    "ar": "호남",
@@ -30347,7 +30347,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://www.jangheung.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/55/3535955_image2_1.jpg",
@@ -34090,7 +34090,7 @@
    "feedId": "TA-126564",
    "contentId": "126564",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218162100",
    "n": "남일대해수욕장",
    "a": "경상남도 사천시 모례2길 11-19 (향촌동)",
    "ar": "경남",
@@ -34112,7 +34112,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://www.toursacheon.net",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/62/3374262_image2_1.JPG",
@@ -34550,7 +34550,7 @@
    "feedId": "TA-126577",
    "contentId": "126577",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218154340",
    "n": "명사해수욕장",
    "a": "경상남도 거제시 남부면 명사해수욕장길",
    "ar": "경남",
@@ -34573,7 +34573,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://tour.geoje.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/84/4142284_image2_1.jpg",
@@ -34961,6 +34961,65 @@
    ]
   },
   {
+   "feedId": "TA-126616",
+   "contentId": "126616",
+   "contentTypeId": "12",
+   "modifiedtime": "20261218154340",
+   "n": "조금나루해수욕장",
+   "a": "전남광주통합특별시 무안군 망운면 조금나루길 297",
+   "ar": "호남",
+   "r": "무안군",
+   "k": [
+    "관광지",
+    "해수욕장",
+    "마을",
+    "섬"
+   ],
+   "sub": "해변",
+   "why": "조금나루 해수욕장은 무안읍에서 남서쪽으로 망운면 송현리에 있다.",
+   "summary": "조금나루 해수욕장은 무안읍에서 남서쪽으로 망운면 송현리에 있다. 마을 끝에 툭 불거져 긴 백사장에 울창한 송림까지 겸비한 천혜의 해수욕장이다. 바다 위 섬처럼 연결된 조금나루 해수욕장은 일출과 일몰을 함께 볼 수 있는 곳으로 특히 이곳에서 바라보는 서해의 낙조는 매우 아름답다. 노지에 있고 규모가 작지만 조용하고 분위기 있는 장소라 아는 사람들만 찾았었는데 최근에 점차 입소문이 나면서 차박과 캠퍼들의 성지로 불리고 있다. 소나무 숲 사이로 공간이 넉넉하여 하룻밤 야영하며 바닷가의 정취를 즐기기에 좋다. 인근 횟집에서는 이 지역만의 별미인 기절 낙지와 각종 생선회를 맛볼 수 있다. 무안낙지공원은 조금나루 해수욕장 주변에 무안의 특산물인 낙지를 알리고자 조성된 캠핑공원으로 카라반 트레일러가 예약제로 운영 중이다…",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "parking": "가능",
+   "phone": "무안군청 해양수산과 061-450-5627",
+   "homepage": "http://tour.muan.go.kr",
+   "lat": 34.9948,
+   "lng": 126.3342,
+   "coordState": "SOURCE_PROVIDED",
+   "sourceUrl": "http://tour.muan.go.kr",
+   "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
+   "checkedAt": "2026-12-20",
+   "photos": [
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/07/3060407_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/07/3060407_image3_1.jpg",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/08/3060408_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/08/3060408_image2_1.jpg",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/04/3060404_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/04/3060404_image2_1.jpg",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    }
+   ]
+  },
+  {
    "feedId": "TA-126621",
    "contentId": "126621",
    "contentTypeId": "12",
@@ -35222,7 +35281,7 @@
    "feedId": "TA-126649",
    "contentId": "126649",
    "contentTypeId": "12",
-   "modifiedtime": "20261124134006",
+   "modifiedtime": "20261218165820",
    "n": "궁촌해변(궁촌해수욕장)",
    "a": "강원특별자치도 삼척시 근덕면 궁촌해변길 65",
    "ar": "강원",
@@ -35243,7 +35302,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://www.samcheok.go.kr/tour.web",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-28",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/52/4165552_image2_1.jpg",
@@ -35891,7 +35950,7 @@
    "feedId": "TA-126682",
    "contentId": "126682",
    "contentTypeId": "12",
-   "modifiedtime": "20261124171000",
+   "modifiedtime": "20261218162100",
    "n": "두곡월포해수욕장",
    "a": "경상남도 남해군 남면 당항리 535-16",
    "ar": "경남",
@@ -35913,7 +35972,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.namhae.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-28",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/48/3554848_image2_1.jpg",
@@ -43366,7 +43425,7 @@
    "feedId": "TA-127214",
    "contentId": "127214",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218162100",
    "n": "구룡포해수욕장",
    "a": "경상북도 포항시 남구 구룡포읍 호미로426번길 6",
    "ar": "경북",
@@ -43388,7 +43447,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.pohang.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/11/3042811_image2_1.jpg",
@@ -44109,7 +44168,7 @@
    "feedId": "TA-127292",
    "contentId": "127292",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218154340",
    "n": "구례포해수욕장",
    "a": "충청남도 태안군 원북면 황촌리",
    "ar": "충청",
@@ -44131,7 +44190,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.taean.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/17/3055617_image2_1.jpg",
@@ -48156,7 +48215,7 @@
    "feedId": "TA-127591",
    "contentId": "127591",
    "contentTypeId": "12",
-   "modifiedtime": "20261103095103",
+   "modifiedtime": "20261218162100",
    "n": "연포해수욕장",
    "a": "충청남도 태안군 근흥면 도황리",
    "ar": "충청",
@@ -48179,7 +48238,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://taean.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-05",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/98/3344198_image2_1.jpg",
@@ -49838,7 +49897,7 @@
    "feedId": "TA-127698",
    "contentId": "127698",
    "contentTypeId": "12",
-   "modifiedtime": "20261124171000",
+   "modifiedtime": "20261218173520",
    "n": "영일대해수욕장",
    "a": "경상북도 포항시 북구 두호동 685-1",
    "ar": "경북",
@@ -49860,7 +49919,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.pohang.go.kr/phtour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-28",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/79/4078979_image2_1.jpg",
@@ -50188,7 +50247,7 @@
    "feedId": "TA-127728",
    "contentId": "127728",
    "contentTypeId": "12",
-   "modifiedtime": "20261209091417",
+   "modifiedtime": "20261218162100",
    "n": "원평해수욕장",
    "a": "강원특별자치도 삼척시 근덕면 원평길 38-20",
    "ar": "강원",
@@ -50210,7 +50269,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.samcheok.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-09",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/85/3070685_image2_1.jpg",
@@ -50687,7 +50746,7 @@
    "feedId": "TA-127766",
    "contentId": "127766",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218165820",
    "n": "도초 시목해수욕장",
    "a": "전남광주통합특별시 신안군 도초면 시목길 219-30",
    "ar": "호남",
@@ -50709,7 +50768,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 127766)",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/33/2821533_image2_1.jpg",
@@ -51956,7 +52015,7 @@
    "feedId": "TA-127864",
    "contentId": "127864",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218154340",
    "n": "파도리해수욕장",
    "a": "충청남도 태안군 소원면 모항파도로 490-85",
    "ar": "충청",
@@ -51977,7 +52036,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.taean.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/04/3055504_image2_1.JPG",
@@ -52068,7 +52127,7 @@
    "feedId": "TA-127866",
    "contentId": "127866",
    "contentTypeId": "12",
-   "modifiedtime": "20261112112011",
+   "modifiedtime": "20261218165820",
    "n": "대천해수욕장",
    "a": "충청남도 보령시 머드로 123",
    "ar": "충청",
@@ -52091,7 +52150,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://daecheonbeach.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-14",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/66/3513866_image2_1.jpg",
@@ -52126,7 +52185,7 @@
    "feedId": "TA-127867",
    "contentId": "127867",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218165820",
    "n": "수륙해수욕장",
    "a": "경상남도 통영시 산양읍 영운리",
    "ar": "경남",
@@ -52150,7 +52209,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.utour.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/55/3558155_image2_1.jpg",
@@ -52185,7 +52244,7 @@
    "feedId": "TA-127870",
    "contentId": "127870",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218165820",
    "n": "곽지해수욕장",
    "a": "제주특별자치도 제주시 애월읍 곽지리 1565",
    "ar": "제주",
@@ -52208,7 +52267,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://www.visitjeju.net",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/30/3053130_image2_1.jpg",
@@ -53210,7 +53269,7 @@
    "feedId": "TA-127917",
    "contentId": "127917",
    "contentTypeId": "12",
-   "modifiedtime": "20261106013000",
+   "modifiedtime": "20261218162100",
    "n": "학암포해수욕장",
    "a": "충청남도 태안군 원북면 옥파로 1163-27",
    "ar": "충청",
@@ -53233,7 +53292,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://www.taean.go.kr/tour.do",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-07",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/45/3340745_image2_1.jpg",
@@ -62004,7 +62063,7 @@
    "feedId": "TA-128894",
    "contentId": "128894",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218162100",
    "n": "어은돌해수욕장",
    "a": "충청남도 태안군 소원면 모항리",
    "ar": "충청",
@@ -62027,7 +62086,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://www.taean.go.kr/tour.do",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/73/3340773_image2_1.jpg",
@@ -62062,7 +62121,7 @@
    "feedId": "TA-128895",
    "contentId": "128895",
    "contentTypeId": "12",
-   "modifiedtime": "20261102173021",
+   "modifiedtime": "20261218162100",
    "n": "바람아래해수욕장",
    "a": "충청남도 태안군 고남면 장곡리",
    "ar": "충청",
@@ -62084,7 +62143,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://taean.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-03",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/83/3055583_image2_1.jpg",
@@ -68215,7 +68274,7 @@
    "feedId": "TA-129638",
    "contentId": "129638",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218162100",
    "n": "장안해수욕장",
    "a": "충청남도 보령시 웅천읍",
    "ar": "충청",
@@ -68237,7 +68296,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.brcn.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/11/3048111_image2_1.jpg",
@@ -68272,7 +68331,7 @@
    "feedId": "TA-129641",
    "contentId": "129641",
    "contentTypeId": "12",
-   "modifiedtime": "20261118174849",
+   "modifiedtime": "20261218162100",
    "n": "용두해수욕장",
    "a": "충청남도 보령시 남포면 열린바다로 82-45",
    "ar": "충청",
@@ -68295,7 +68354,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.brcn.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-19",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/94/3513894_image2_1.jpg",
@@ -112307,7 +112366,7 @@
    "feedId": "TA-132102",
    "contentId": "132102",
    "contentTypeId": "38",
-   "modifiedtime": "20261204141720",
+   "modifiedtime": "20261218142940",
    "n": "고령대가야시장 / 고령장 (4, 9일)",
    "a": "경상북도 고령군 대가야읍 시장3길 29",
    "ar": "경북",
@@ -112327,7 +112386,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://www.goryeong.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-05"
+   "checkedAt": "2026-12-20"
   },
   {
    "feedId": "TA-132103",
@@ -119180,7 +119239,7 @@
    "feedId": "TA-132532",
    "contentId": "132532",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218142940",
    "n": "대구 서문시장 & 서문시장 야시장",
    "a": "대구광역시 중구 큰장로26길 45",
    "ar": "경북",
@@ -119203,7 +119262,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://www.nightseomun.com",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/51/3039251_image2_1.jpg",
@@ -122035,7 +122094,7 @@
    "feedId": "TA-132780",
    "contentId": "132780",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218154340",
    "n": "북평민속오일장",
    "a": "강원특별자치도 동해시 오일장길 32 (북평동)",
    "ar": "강원",
@@ -122059,7 +122118,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.dh.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/32/4127932_image2_1.jpg",
@@ -124389,7 +124448,7 @@
    "feedId": "TA-1434518",
    "contentId": "1434518",
    "contentTypeId": "38",
-   "modifiedtime": "20261209091417",
+   "modifiedtime": "20261218135320",
    "n": "곡성기차마을전통시장 (3, 8일)",
    "a": "전남광주통합특별시 곡성군 곡성읍 곡성로 856",
    "ar": "호남",
@@ -124412,7 +124471,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 1434518)",
-   "checkedAt": "2026-12-09",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/67/2032567_image2_1.jpg",
@@ -124655,7 +124714,7 @@
    "feedId": "TA-147317",
    "contentId": "147317",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218162100",
    "n": "신지명사십리해수욕장",
    "a": "전남광주통합특별시 완도군 신지면",
    "ar": "호남",
@@ -124677,7 +124736,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://www.wando.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource_photo/59/4060859_image2_1.jpg",
@@ -130585,7 +130644,7 @@
    "feedId": "TA-1621077",
    "contentId": "1621077",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218162100",
    "n": "세화해수욕장",
    "a": "제주특별자치도 제주시 구좌읍 세화길 (구좌읍)",
    "ar": "제주",
@@ -130610,7 +130669,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.visitjeju.net/kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/79/4107979_image2_1.JPG",
@@ -157310,7 +157369,7 @@
    "feedId": "TA-1960901",
    "contentId": "1960901",
    "contentTypeId": "38",
-   "modifiedtime": "20260319171431",
+   "modifiedtime": "20261218135320",
    "n": "점촌전통시장",
    "a": "경상북도 문경시 신흥시장길 19 (흥덕동, 신흥상가)",
    "ar": "경북",
@@ -157328,12 +157387,12 @@
    "parking": "가능",
    "phone": "문경시청 일자리경제과 054-550-6235",
    "homepage": "https://www.gbmg.go.kr/tour",
-   "lat": 36.60135095226764,
-   "lng": 128.2037829788582,
+   "lat": 36.6013509523,
+   "lng": 128.2037829789,
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.gbmg.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-10-26",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/96/3517096_image2_1.jpg",
@@ -160845,7 +160904,7 @@
    "feedId": "TA-2022531",
    "contentId": "2022531",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218162100",
    "n": "선유도해수욕장",
    "a": "전북특별자치도 군산시 옥도면",
    "ar": "호남",
@@ -160867,7 +160926,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.gunsan.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/39/3350739_image2_1.jpg",
@@ -160902,7 +160961,7 @@
    "feedId": "TA-2022541",
    "contentId": "2022541",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218162100",
    "n": "왜목마을 해수욕장",
    "a": "충청남도 당진시 석문면 왜목길 26",
    "ar": "충청",
@@ -160925,7 +160984,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://www.dangjin.go.kr/tour.do",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/69/3047169_image2_1.JPG",
@@ -190713,7 +190772,7 @@
    "feedId": "TA-2614909",
    "contentId": "2614909",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218154340",
    "n": "서문풍물야시장&서문시장삼겹살거리",
    "a": "충청북도 청주시 상당구 무심동로392번길 18 (서문동)",
    "ar": "충청",
@@ -190735,7 +190794,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.cheongju.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/41/3461441_image2_1.jpg",
@@ -207759,7 +207818,7 @@
    "feedId": "TA-2708326",
    "contentId": "2708326",
    "contentTypeId": "38",
-   "modifiedtime": "20261120135747",
+   "modifiedtime": "20261218165820",
    "n": "울산큰애기 청년야시장",
    "a": "울산광역시 중구 젊음의거리 90 (옥교동)",
    "ar": "경남",
@@ -207782,7 +207841,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.junggu.ulsan.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-28",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/00/4168000_image2_1.jpg",
@@ -214399,7 +214458,7 @@
    "feedId": "TA-2723589",
    "contentId": "2723589",
    "contentTypeId": "12",
-   "modifiedtime": "20261204150504",
+   "modifiedtime": "20261218165820",
    "n": "광암해수욕장",
    "a": "경상남도 창원시 마산합포구 진동면 요장리",
    "ar": "경남",
@@ -214421,7 +214480,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.changwon.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/78/3565278_image2_1.jpg",
@@ -214456,7 +214515,7 @@
    "feedId": "TA-2723610",
    "contentId": "2723610",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218165820",
    "n": "사곡해수욕장",
    "a": "경상남도 거제시 사등면 사곡리 757-1",
    "ar": "경남",
@@ -214478,7 +214537,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://tour.geoje.go.kr/index.geoje",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/41/3372141_image2_1.JPG",
@@ -215002,7 +215061,7 @@
    "feedId": "TA-2723802",
    "contentId": "2723802",
    "contentTypeId": "12",
-   "modifiedtime": "20261124085651",
+   "modifiedtime": "20261218162100",
    "n": "짱뚱어해수욕장",
    "a": "전남광주통합특별시 신안군 증도면 문준경길 459-2",
    "ar": "호남",
@@ -215027,7 +215086,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://jnbeach.jeonnam.go.kr/jnbeach",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-28",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/57/3558857_image2_1.jpg",
@@ -255185,7 +255244,7 @@
    "feedId": "TA-2748736",
    "contentId": "2748736",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218135320",
    "n": "무안전통시장",
    "a": "전남광주통합특별시 무안군 무안읍 성내리 21-13",
    "ar": "호남",
@@ -255208,7 +255267,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 2748736)",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/46/3582446_image2_1.jpg",
@@ -268094,7 +268153,7 @@
    "feedId": "TA-2756122",
    "contentId": "2756122",
    "contentTypeId": "38",
-   "modifiedtime": "20260323154543",
+   "modifiedtime": "20261218135320",
    "n": "창녕전통시장",
    "a": "경상남도 창녕군 창녕읍 창녕시장길 100",
    "ar": "경남",
@@ -268112,12 +268171,12 @@
    "parking": "가능",
    "phone": "창녕군청 일자리경제과 055-530-1683",
    "homepage": "https://www.cng.go.kr",
-   "lat": 35.5415691102638,
-   "lng": 128.497156915502,
+   "lat": 35.5415691103,
+   "lng": 128.4971569155,
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.cng.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-10-26"
+   "checkedAt": "2026-12-20"
   },
   {
    "feedId": "TA-2756125",
@@ -312722,7 +312781,7 @@
    "feedId": "TA-2791430",
    "contentId": "2791430",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218150640",
    "n": "불란지야시장",
    "a": "제주특별자치도 서귀포시 중문상로17번길 4 (중문동)",
    "ar": "제주",
@@ -312744,7 +312803,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 2791430)",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/88/2800688_image2_1.jpg",
@@ -316448,7 +316507,7 @@
    "feedId": "TA-2795203",
    "contentId": "2795203",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218165820",
    "n": "덕산마을오일장",
    "a": "경상남도 산청군 시천면 남명로 188-5",
    "ar": "경남",
@@ -316471,7 +316530,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 2795203)",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/33/2795933_image2_1.jpg",
@@ -329855,7 +329914,7 @@
    "feedId": "TA-2912236",
    "contentId": "2912236",
    "contentTypeId": "38",
-   "modifiedtime": "20261124171000",
+   "modifiedtime": "20261218135320",
    "n": "성주 전통시장",
    "a": "경상북도 성주군 시장길 37",
    "ar": "경북",
@@ -329878,7 +329937,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.sj.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-28",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/26/2912226_image2_1.jpg",
@@ -373207,7 +373266,7 @@
    "feedId": "TA-3379890",
    "contentId": "3379890",
    "contentTypeId": "38",
-   "modifiedtime": "20261211131525",
+   "modifiedtime": "20261218154340",
    "n": "수암한우야시장",
    "a": "울산광역시 남구 수암로128번길 12 (야음동)",
    "ar": "경남",
@@ -373230,7 +373289,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://blog.naver.com/suamsangga",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-12",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/79/3581979_image2_1.jpg",
@@ -378451,7 +378510,7 @@
    "feedId": "TA-3459331",
    "contentId": "3459331",
    "contentTypeId": "12",
-   "modifiedtime": "20261120105021",
+   "modifiedtime": "20261218173520",
    "n": "만리포해수욕장전망대",
    "a": "충청남도 태안군 소원면 가락골길 14-10",
    "ar": "충청",
@@ -378473,7 +378532,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 3459331)",
-   "checkedAt": "2026-11-28",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/14/3459314_image2_1.jpg",
@@ -403769,7 +403828,7 @@
    "feedId": "TA-583071",
    "contentId": "583071",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084803",
+   "modifiedtime": "20261218162100",
    "n": "구조라해수욕장",
    "a": "경상남도 거제시 일운면 구조라리 500-1",
    "ar": "경남",
@@ -403793,7 +403852,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://tour.geoje.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/10/3519210_image2_1.jpg",
@@ -419574,7 +419633,7 @@
    "feedId": "TA-998885",
    "contentId": "998885",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084803",
+   "modifiedtime": "20261218165820",
    "n": "대구 칠성시장&별별상상 칠성야시장",
    "a": "대구광역시 북구 칠성시장로 28",
    "ar": "경북",
@@ -419597,7 +419656,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.buk.daegu.kr칠성야시장",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-11",
+   "checkedAt": "2026-12-20",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/10/3586510_image2_1.JPG",
@@ -421879,45 +421938,6 @@
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/43/4266943_image2_1.png",
      "thumb": "https://tong.visitkorea.or.kr/cms/resource/43/4266943_image3_1.png",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
-     "source": "한국관광공사",
-     "usable": true,
-     "rights": "AUTO_NOEDIT"
-    }
-   ]
-  },
-  {
-   "feedId": "TA-E-4275371",
-   "contentId": "4275371",
-   "contentTypeId": "15",
-   "modifiedtime": "20261216180952",
-   "name": "K-MASK ON : 시크릿 랑데뷰 in 전주",
-   "start_date": "2026-12-19",
-   "end_date": "2026-12-19",
-   "place_name": "금성당 / 금성문고 / 전주한옥마을 / 웨리단길 및 풍남문길 일대",
-   "address": "전북특별자치도 전주시 완산구 전라감영4길 13-7 (중앙동2가)",
-   "region": "호남",
-   "city": "전주시",
-   "hours": "13:00~22:00",
-   "fee": "- 입장료 무료 - 가면·음료1잔 9,900원 - 가면·매장이용권 29,900원 - 가면·매장이용권·의상대여 및 분장 49,900원 ※ 제휴 매장별 무료 음료 및 결제 금액 20% 할인 혜택 제공",
-   "organizer": "전북특별자치도문화관광재단(전북관광기업지원센터), 전북문화관광얼라이언스",
-   "phone": "070-4571-7287",
-   "why": "K-MASK ON : 시크릿 랑데뷰 in 전주는 한국의 전통문화와 현대의 가면무도회를 결합한 야간 문화관광 행사이다.",
-   "summary": "K-MASK ON : 시크릿 랑데뷰 in 전주는 한국의 전통문화와 현대의 가면무도회를 결합한 야간 문화관광 행사이다. 전주 구도심 금성당을 중심으로 전주한옥마을과 웨리단길, 풍남문길 일대에서 개최되는 지역 상권 연계 축제이다. 주요 프로그램은 가면을 착용한 공연팀의 거리 퍼레이드, 국악과 EDM을 결합한 가면무도회, 전통 의상과 가면을 활용한 패션쇼 및 콘테스트, 관객이 함께 가면을 벗는 피날레 행사이다. 금성당에서는 전북 관광기업의 관광상품과 기념품 전시, 전통주 및 지역 먹거리 시음·시식, 전통 문양 가면 만들기 체험, 홀로그램과 미디어아트 전시를 운영한다. 가면을 매개로 새로운 인연을 만나는 미스터리 소개팅과 연인·부부 등 기존 일행을 위한 프라이빗 데이트 프로그램은 금성문고에서 운영한다. 웨리단길과 …",
-   "theme": [
-    "마을"
-   ],
-   "sub": "행사",
-   "source_url": "http://www.k-maskon.kr",
-   "source_label": "한국관광공사 TourAPI · 행사 홈페이지",
-   "lat": 35.8162691903,
-   "lng": 127.1443253776,
-   "checkedAt": "2026-12-18",
-   "photos": [
-    {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/73/4275373_image2_1.jpg",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/73/4275373_image3_1.jpg",
      "licenseCode": "Type3",
      "license": "공공누리 3유형(출처표시·변경금지)",
      "source": "한국관광공사",
