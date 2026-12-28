@@ -1,27 +1,30 @@
 {
  "schema": "GUNGRI_FEED_V1",
- "generatedAt": "2026-12-27T09:03:31+09:00",
+ "generatedAt": "2026-12-28T09:13:16+09:00",
  "source": {
   "name": "한국관광공사 TourAPI 4.0 (KorService2)",
   "page": "https://www.data.go.kr/data/15101578/openapi.do",
   "notice": "사진은 공공누리 유형(Type1·Type3)이 표시된 것만 사용 가능으로 표시합니다. 공개는 궁리 스텝 검수·대표 승인 후에만 합니다."
  },
  "stats": {
-  "places": 7743,
-  "events": 64,
-  "newPlaces": 91,
+  "places": 7755,
+  "events": 56,
+  "newPlaces": 54,
   "newEvents": 0,
-  "apiCalls": 548,
+  "apiCalls": 377,
   "mock": false
  },
  "options": {
   "showExamples": true
  },
  "log": [
-  "목록 확인: 새로 받을 항목 5134건(행사 0 · 키워드 40) · 이번 실행 상한 200건",
+  "목록 시간 한도 도달 — 남은 권역은 다음 실행에서 확인합니다",
+  "이름 검색 시간 한도 도달 — 남은 이름은 다음 실행에서 이어 찾습니다",
+  "이름 검색 시간 한도 도달 — 남은 이름은 다음 실행에서 이어 찾습니다",
+  "목록 확인: 새로 받을 항목 5029건(행사 0 · 키워드 0) · 이번 실행 상한 200건",
   "시간 한도 도달 — 남은 항목은 다음 실행에서 이어 받습니다",
-  "상세 수집 91건 · API 호출 548건",
-  "큐레이션 표시(로컬100 등) 44건"
+  "상세 수집 54건 · API 호출 377건",
+  "큐레이션 표시(로컬100 등) 7건"
  ],
  "places": [
   {
@@ -4434,7 +4437,7 @@
    "feedId": "TA-1037020",
    "contentId": "1037020",
    "contentTypeId": "28",
-   "modifiedtime": "20250318203805",
+   "modifiedtime": "20261224094406",
    "n": "[북악하늘길 2산책로] 하늘교~성북천발원지",
    "a": "서울특별시 성북구 대사관로 1 (성북동)",
    "ar": "서울",
@@ -4446,12 +4449,15 @@
    "sub": "공원",
    "why": "북악산하늘길은 청와대를 에워싼 북악산 능선과 산자락을 잇는 길로 드라이브 명소인 북악스카이웨이를 따라 북악산 안쪽으로 조성된 산책로와도 연결된다.",
    "summary": "북악산하늘길은 청와대를 에워싼 북악산 능선과 산자락을 잇는 길로 드라이브 명소인 북악스카이웨이를 따라 북악산 안쪽으로 조성된 산책로와도 연결된다. 오랫동안 민간인의 출입을 금했던 덕분에 청정 자연의 생태가 고스란히 보존되어 있다. 깊은 숲에서 느껴지는 신비로운 기운으로 평온하고 고요한 산행을 즐길 수 있다. 북악산하늘길은 총 3가지 코스가 있다. 그 중 2산책로는 1·21사태 당시 격전지를 지나가는 길로 하늘교에서 성북천 발원지까지 가는 코스이다. 공비 침투 사건으로 한때 민간인의 출입이 통제되었던 곳이지만 산책로로 다시 태어났다. 2산책로를 걸으며 1·21사태 당시 격전지였던 호경암에서 당시의 총탄 흔적을 볼 수 있으며, 다양한 생물이 서식하는 연못이 있는 성북천 발원지도 볼 수 있다. 또한 하늘전망대에서…",
-   "lat": 37.5965036428,
-   "lng": 126.9841946526,
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "phone": "성북구 공원녹지과 02-2241-3664",
+   "lat": 37.5964505372,
+   "lng": 126.9841798407,
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 1037020)",
-   "checkedAt": "2026-10-07",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/15/1868115_image2_1.jpg",
@@ -10544,7 +10550,7 @@
    "feedId": "TA-1187336",
    "contentId": "1187336",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218165820",
    "n": "전주 모래내시장",
    "a": "전북특별자치도 전주시 덕진구 모래내4길 8-8 (인후동2가)",
    "ar": "호남",
@@ -10567,7 +10573,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://jbsj.kr비짓전주",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-20",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/57/3064157_image2_1.jpg",
@@ -18842,7 +18848,7 @@
    "feedId": "TA-125716",
    "contentId": "125716",
    "contentTypeId": "12",
-   "modifiedtime": "20261124171000",
+   "modifiedtime": "20261218173520",
    "n": "동호해변(양양)",
    "a": "강원특별자치도 양양군 손양면 동호리 141-26",
    "ar": "강원",
@@ -18864,7 +18870,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://www.donghori.com",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-29",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/49/3518249_image2_1.jpg",
@@ -25692,7 +25698,7 @@
    "feedId": "TA-126085",
    "contentId": "126085",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218150640",
    "n": "송정솔바람해변",
    "a": "경상남도 남해군 미조면 송정리",
    "ar": "경남",
@@ -25716,7 +25722,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://tour.namhae.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-16",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/42/3556542_image2_1.jpg",
@@ -46165,7 +46171,7 @@
    "feedId": "TA-127465",
    "contentId": "127465",
    "contentTypeId": "12",
-   "modifiedtime": "20261126133451",
+   "modifiedtime": "20261218154340",
    "n": "속리산국립공원(충북)",
    "a": "충청북도 보은군 법주사로 84 속리산국립공원관리사무소",
    "ar": "충청",
@@ -46188,7 +46194,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://songni.knps.or.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-28",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/46/4010546_image2_1.jpg",
@@ -49934,7 +49940,7 @@
    "feedId": "TA-127673",
    "contentId": "127673",
    "contentTypeId": "12",
-   "modifiedtime": "20260618142157",
+   "modifiedtime": "20261218165820",
    "n": "대둔산도립공원(전북)",
    "a": "전북특별자치도 완주군 운주면 대둔산공원길 23",
    "ar": "호남",
@@ -49957,7 +49963,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.wanju.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-07",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/87/3396487_image2_1.JPG",
@@ -57071,7 +57077,7 @@
    "feedId": "TA-128204",
    "contentId": "128204",
    "contentTypeId": "12",
-   "modifiedtime": "20261204134621",
+   "modifiedtime": "20261218154340",
    "n": "홍류폭포",
    "a": "울산광역시 울주군 상북면 등억알프스리 산186",
    "ar": "경남",
@@ -57094,7 +57100,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.ulsan.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/07/3049207_image2_1.jpg",
@@ -71567,7 +71573,7 @@
    "feedId": "TA-129783",
    "contentId": "129783",
    "contentTypeId": "14",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261221144243",
    "n": "부산박물관",
    "a": "부산광역시 남구 유엔평화로 63",
    "ar": "경남",
@@ -71590,7 +71596,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://museum.busan.go.kr/busan",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/54/3492254_image2_1.jpg",
@@ -79798,6 +79804,63 @@
    ]
   },
   {
+   "feedId": "TA-130086",
+   "contentId": "130086",
+   "contentTypeId": "14",
+   "modifiedtime": "20261222151310",
+   "n": "창원시립마산문신미술관",
+   "a": "경상남도 창원시 마산합포구 문신길 147",
+   "ar": "경남",
+   "r": "창원시",
+   "k": [
+    "문화시설",
+    "미술관"
+   ],
+   "sub": "미술관",
+   "why": "창원시의 전경이 내려다보이는 추산동 언덕에 위치한 문신미술관은 작가 문신의 작품과 예술 혼이 고스란히 남아있는 곳이다.",
+   "summary": "창원시의 전경이 내려다보이는 추산동 언덕에 위치한 문신미술관은 작가 문신의 작품과 예술 혼이 고스란히 남아있는 곳이다. 파리에서 활동하던 문신은 1980년 유년 시절을 보낸 마산으로 귀국하여 15년 세월에 걸쳐서 직접 미술관 건립하여 1994년 문신미술관이 개관하게 되었다. 미술관 개관 1년 후 타계하면서 사랑하는 고향에 미술관을 바치고 싶다는 작가의 유언에 따라 2003년 문신미술관은 시에 기증되어 시립미술관으로 운영해 오고 있다. 창원시에서는 작가 문신의 또 다른 작품세계를 보여주기 위하여 문신원형미술관을 건립하여 2010년 10월 개관하여 116여 점의 석고원형작품을 소장·전시하고 있다. 미술관은 제1전시관, 제2전시관, 야외조각전시장, 문신원형미술관으로 구성되어 있으며 조각, 석고원형, 유화, 채화,…",
+   "hours": "09:00~18:00 (입장 마감 17:00)",
+   "closed": "매주 월요일 / 1월 1일 / 설·추석",
+   "fee": "- 어른 500원- 청소년, 군인, 어린이 200원※ 65세 이상, 6세 이하 무료 ※ 자세한 사항은 전화문의 요망",
+   "phone": "055-225-7181",
+   "homepage": "https://www.changwon.go.kr/moonshin",
+   "lat": 35.2067202189,
+   "lng": 128.5692685586,
+   "coordState": "SOURCE_PROVIDED",
+   "sourceUrl": "https://www.changwon.go.kr/moonshin",
+   "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
+   "checkedAt": "2026-12-28",
+   "photos": [
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/61/3569161_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/61/3569161_image3_1.jpg",
+     "licenseCode": "Type1",
+     "license": "공공누리 1유형(출처표시)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/67/3569167_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/67/3569167_image2_1.jpg",
+     "licenseCode": "Type1",
+     "license": "공공누리 1유형(출처표시)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/63/3569163_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/63/3569163_image2_1.jpg",
+     "licenseCode": "Type1",
+     "license": "공공누리 1유형(출처표시)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO"
+    }
+   ]
+  },
+  {
    "feedId": "TA-130087",
    "contentId": "130087",
    "contentTypeId": "14",
@@ -81343,7 +81406,7 @@
    "feedId": "TA-130143",
    "contentId": "130143",
    "contentTypeId": "14",
-   "modifiedtime": "20261202111248",
+   "modifiedtime": "20261218173520",
    "n": "국립청주박물관 어린이박물관",
    "a": "충청북도 청주시 상당구 명암로 143 (명암동)",
    "ar": "충청",
@@ -81367,7 +81430,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://cheongju.museum.go.kr/child",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-07",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/11/3504411_image2_1.jpg",
@@ -91643,7 +91706,7 @@
    "feedId": "TA-130517",
    "contentId": "130517",
    "contentTypeId": "14",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261222175621",
    "n": "울산북구문화원",
    "a": "울산광역시 북구 산업로 1104 (송정동)",
    "ar": "경남",
@@ -91653,9 +91716,9 @@
    ],
    "sub": "문화공간",
    "why": "울산 송정동에 위치한 울산북구문화원은 지역사회의 개발 및 문화 진흥을 목적으로 설립되었다.",
-   "summary": "울산 송정동에 위치한 울산북구문화원은 지역사회의 개발 및 문화 진흥을 목적으로 설립되었다. 주요 사업으로는 문화교실 운영, 지역 문화 탐방 및 교류, 박상진 의사 현양 및 추모사업, 울산쇠부리 기술 복원사업, 청소년 전통예술 전승 캠프 등 북구의 정체성 정립과 전승 보존 육성에 힘쓰고 있다. 울산 북구는 철의 고장으로 쇠부리공원을 비롯 쇠부리축제, 쇠부리소리가 있으며, 박상진의사 역사유적공원 등이 자리 잡고 있다. 북구 중산동에서 삼국시대 고분군이 발굴되어 고대 문화가 융성했고, 대안동에는 신흥사가 있어 호국 문화의 발상지로 알려져 있다. 양정동에는 세계적인 자동차 시설을 갖춘 현대자동차가 있어 해양 문화와 노동 문화도 발달하였다. 이러한 지역적 특성을 살려 울산북구문화원은 기박산성 의병제, 강동해변축제, …",
-   "hours": "※ 프로그램마다 상이하므로 홈페이지 참조",
-   "closed": "매주 토요일, 일요일※ 자세한 사항은 전화문의 요망",
+   "summary": "울산 송정동에 위치한 울산북구문화원은 지역사회의 개발 및 문화 진흥을 목적으로 설립되었다. 주요 사업으로는 문화 교실 운영, 지역 문화 탐방 및 교류, 박상진 의사 현양 및 추모 사업, 울산쇠부리 기술 복원 사업, 청소년 전통예술 전승 캠프 등 북구의 정체성 정립과 전승 보존 육성에 힘쓰고 있다. 울산 북구는 철의 고장으로 쇠부리공원을 비롯해 쇠부리축제, 쇠부리소리가 있으며, 박상진 의사 역사유적공원 등이 자리 잡고 있다. 북구 중산동에서 삼국시대 고분군이 발굴되어 고대 문화가 융성했고, 대안동에는 신흥사가 있어 호국 문화의 발상지로 알려져 있다. 양정동에는 세계적인 자동차 시설을 갖춘 현대자동차가 있어 해양 문화와 노동 문화도 발달하였다. 이러한 지역적 특성을 살려 울산북구문화원은 기박산성 의병제, 강동해…",
+   "hours": "09:00 - 18:00",
+   "closed": "주말 / 공휴일",
    "fee": "※ 프로그램마다 상이하므로 홈페이지 참조",
    "phone": "052-294-2222",
    "homepage": "http://www.ubcc.or.kr",
@@ -91664,7 +91727,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://www.ubcc.or.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-16",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/30/1899630_image2_1.jpg",
@@ -108684,7 +108747,7 @@
    "feedId": "TA-131717",
    "contentId": "131717",
    "contentTypeId": "28",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261223154806",
    "n": "제주월드컵경기장",
    "a": "제주특별자치도 서귀포시 월드컵로 33 (법환동)",
    "ar": "제주",
@@ -108703,7 +108766,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 131717)",
-   "checkedAt": "2026-11-16",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/24/1010424_image2_1.jpg",
@@ -111868,7 +111931,7 @@
    "feedId": "TA-132018",
    "contentId": "132018",
    "contentTypeId": "38",
-   "modifiedtime": "20261211084051",
+   "modifiedtime": "20261218165820",
    "n": "무극시장",
    "a": "충청북도 음성군 금왕읍 금석로75번길 5",
    "ar": "충청",
@@ -111890,7 +111953,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://blog.naver.com/mtm7003",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-12",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/22/4094222_image2_1.jpg",
@@ -113906,7 +113969,7 @@
    "feedId": "TA-132155",
    "contentId": "132155",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218173520",
    "n": "지리산함양시장",
    "a": "경상남도 함양군 함양읍 중앙시장길 8-9",
    "ar": "경남",
@@ -113928,7 +113991,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 132155)",
-   "checkedAt": "2026-11-15",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/28/3590228_image2_1.jpg",
@@ -114776,7 +114839,7 @@
    "feedId": "TA-132200",
    "contentId": "132200",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218165820",
    "n": "동대문종합시장",
    "a": "서울특별시 종로구 종로 266 (종로6가)",
    "ar": "서울",
@@ -114798,7 +114861,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://www.ddm-mall.com",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-18",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/55/3571855_image2_1.jpg",
@@ -118124,7 +118187,7 @@
    "feedId": "TA-132358",
    "contentId": "132358",
    "contentTypeId": "38",
-   "modifiedtime": "20261204131344",
+   "modifiedtime": "20261218165820",
    "n": "청도시장",
    "a": "경상북도 청도군 청도읍 청도시장1길 21",
    "ar": "경북",
@@ -118145,7 +118208,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://www.cheongdo.go.kr/economy",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/03/3572703_image2_1.jpg",
@@ -123328,7 +123391,7 @@
    "feedId": "TA-132797",
    "contentId": "132797",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218165820",
    "n": "신정 평화시장",
    "a": "울산광역시 남구 봉월로67번길 17",
    "ar": "경남",
@@ -123349,7 +123412,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 132797)",
-   "checkedAt": "2026-11-15",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/72/3073172_image2_1.jpg",
@@ -124821,7 +124884,7 @@
    "feedId": "TA-1433294",
    "contentId": "1433294",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261222110112",
    "n": "오산오색시장",
    "a": "경기도 오산시 오산로272번길 22 (오산동)",
    "ar": "경기",
@@ -124832,10 +124895,10 @@
     "전통시장"
    ],
    "sub": "시장",
-   "why": "오산오색시장은 100년 이상의 전통시장으로 지역 내 관광자원을 연계한 독특한 문화관광형 거점시장이자 시민들의 공유공간이다.",
-   "summary": "오산오색시장은 100년 이상의 전통시장으로 지역 내 관광자원을 연계한 독특한 문화관광형 거점시장이자 시민들의 공유공간이다. 야채, 과일, 건어물, 방앗간 등 식품 관련 업종이 절반을 차지하고 있으며 그 외에 의류, 생활잡화도 다양하게 준비되어 있다. 시장의 대문인 미소 거리(방앗간 골목)를 중심으로 싱싱함이 가득한 녹색길(식재료 골목), 아름 거리(맛집 골목), 구경하는 재미가 있는 맘스거리(보양식 골목), 열정과 젊음의 빨강 길(야시장,의류 패션 골목) 등 특색에 맞게 각 골목의 이름이 붙여져 있으며 유명 맛집들이 곳곳에 포진해 있어 미식가들의 발길을 사로잡는다. 1호선 오산역에서 차량으로 약 5분, 도보 7분 소요되며 역에서 한 번에 가는 버스가 있다. 인근에 관악산, 안양예술공원, 서울랜드, 렛츠런파크…",
-   "hours": "점포별 상이",
-   "closed": "점포별 상이",
+   "why": "오산오색시장은 100년 이상의 전통시장으로 지역 내 관광자원을 연계한 독특한 문화 관광형 거점시장이자 시민들의 공유 공간이다.",
+   "summary": "오산오색시장은 100년 이상의 전통시장으로 지역 내 관광자원을 연계한 독특한 문화 관광형 거점시장이자 시민들의 공유 공간이다. 야채, 과일, 건어물, 방앗간 등 식품 관련 업종이 절반을 차지하고 있으며 그 외에 의류, 생활잡화도 다양하게 준비되어 있다. 시장의 대문인 미소 거리(방앗간 골목)를 중심으로 싱싱함이 가득한 녹색길(식재료 골목), 아름 거리(맛집골목), 구경하는 재미가 있는 맘스 거리(보양식 골목), 열정과 젊음의 빨강 길(야시장, 의류 패션 골목) 등 특색에 맞게 각 골목의 이름이 붙여져 있으며 유명 맛 집들이 곳곳에 포진해 있어 미식가들의 발길을 사로잡는다. 1호선 오산역에서 차량으로 약 5분, 도보 7분 소요되며 역에서 한 번에 가는 버스가 있다. 인근에 관악산, 안양예술공원, 서울랜드, 렛…",
+   "hours": "점포별 상이함 · 장날 3일 / 8일 / 13일 / 18일 / 23일 / 28일",
+   "closed": "점포별 상이함",
    "parking": "가능",
    "phone": "031-376-4141",
    "homepage": "https://blog.naver.com/osanspt",
@@ -124844,7 +124907,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://blog.naver.com/osanspt",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/38/3046838_image2_1.JPG",
@@ -133439,7 +133502,7 @@
    "feedId": "TA-1623651",
    "contentId": "1623651",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218142940",
    "n": "역전시장",
    "a": "대전광역시 동구 역전시장길 26 (정동)",
    "ar": "충청",
@@ -133461,7 +133524,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 1623651)",
-   "checkedAt": "2026-11-15",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/25/3034925_image2_1.JPG",
@@ -148304,7 +148367,7 @@
    "feedId": "TA-1878218",
    "contentId": "1878218",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218165820",
    "n": "부평깡통시장",
    "a": "부산광역시 중구 부평1길 48 (부평동2가)",
    "ar": "경남",
@@ -148326,7 +148389,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.visitbusan.net",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-18",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/70/3561970_image2_1.jpg",
@@ -151336,7 +151399,7 @@
    "feedId": "TA-1932853",
    "contentId": "1932853",
    "contentTypeId": "12",
-   "modifiedtime": "20261030091934",
+   "modifiedtime": "20261221143638",
    "n": "사곶해변",
    "a": "인천광역시 옹진군 백령면 사곶로 139",
    "ar": "인천",
@@ -151347,7 +151410,7 @@
    ],
    "sub": "해변",
    "why": "백령도 사곶사빈은 백령도 용기포 부두의 남서쪽과 남동쪽 해안을 따라 형성된 독특한 해안지형이다.",
-   "summary": "백령도 사곶사빈은 백령도 용기포 부두의 남서쪽과 남동쪽 해안을 따라 형성된 독특한 해안지형이다. 언뜻 보면 모래사장처럼 보이지만, 실제로는 **규암 가루가 두껍게 쌓여 만들어진 사빈(砂濱)**이다. 썰물 때면 길이 약 2km, 폭 200m에 달하는 광활한 사빈이 드러나며, 이때는 지면이 단단해져 차도로 활용되기도 하고 군 수송기의 이착륙도 가능할 정도다. 사곶사빈은 백령도 동남쪽 해변, 즉 서해 최북단에 위치한 천연 해수욕장으로, 주변에는 해발 136m의 용기원산이 있으며, 해변 뒤편에는 약 20여 미터에 이르는 해송지대와 해당화 군락이 어우러져 시원하고 이국적인 풍광을 자아낸다. 이곳은 이탈리아 나폴리와 함께 전 세계에서 단 두 곳뿐인 희귀한 지형·지질 구조를 갖추고 있어, 그 가치를 인정받아 1997년 …",
+   "summary": "백령도 사곶사빈은 백령도 용기포 부두의 남서쪽과 남동쪽 해안을 따라 형성된 독특한 해안지형이다. 언뜻 보면 모래사장처럼 보이지만, 실제로는 규암 가루가 두껍게 쌓여 만들어진 사빈(砂濱)이다. 썰물 때면 길이 약 2km, 폭 200m에 달하는 광활한 사빈이 드러나며, 이때는 지면이 단단해져 차도로 활용되기도 하고 군 수송기의 이착륙도 가능할 정도다. 사곶사빈은 백령도 동남쪽 해변, 즉 서해 최북단에 위치한 천연 해수욕장으로, 주변에는 해발 136m의 용기원산이 있으며, 해변 뒤편에는 약 20여 미터에 이르는 해송지대와 해당화 군락이 어우러져 시원하고 이국적인 풍광을 자아낸다. 이곳은 이탈리아 나폴리와 함께 전 세계에서 단 두 곳뿐인 희귀한 지형·지질 구조를 갖추고 있어, 그 가치를 인정받아 1997년 천연기념…",
    "hours": "상시 개방",
    "closed": "연중무휴",
    "parking": "가능",
@@ -151358,7 +151421,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://itour.incheon.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-20",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/05/4132605_image2_1.jpg",
@@ -168841,7 +168904,7 @@
    "feedId": "TA-2407314",
    "contentId": "2407314",
    "contentTypeId": "28",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218162100",
    "n": "계룡산 수통골",
    "a": "대전광역시 유성구 수통골로 47-3",
    "ar": "충청",
@@ -168864,7 +168927,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://daejeontour.co.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-16",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/22/4126722_image2_1.jpg",
@@ -171727,7 +171790,7 @@
    "feedId": "TA-2470055",
    "contentId": "2470055",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218142940",
    "n": "대구섬유박물관",
    "a": "대구광역시 동구 팔공로 227 (봉무동)",
    "ar": "경북",
@@ -171750,7 +171813,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.dtmuseum.org",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-15",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/74/3407274_image2_1.jpg",
@@ -188218,7 +188281,7 @@
    "feedId": "TA-2610087",
    "contentId": "2610087",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218165820",
    "n": "쇠바우골탄광문화장터",
    "a": "강원특별자치도 태백시 동태백로 434 (철암동)",
    "ar": "강원",
@@ -188237,7 +188300,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 2610087)",
-   "checkedAt": "2026-11-30",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/95/4128195_image2_1.jpg",
@@ -192201,7 +192264,7 @@
    "feedId": "TA-2615323",
    "contentId": "2615323",
    "contentTypeId": "12",
-   "modifiedtime": "20261112095342",
+   "modifiedtime": "20261218162100",
    "n": "중앙호수공원 카페거리",
    "a": "충청남도 서산시 읍내동 40",
    "ar": "충청",
@@ -192223,7 +192286,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 2615323)",
-   "checkedAt": "2026-11-15",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/48/3531448_image2_1.jpg",
@@ -218516,6 +218579,61 @@
    ]
   },
   {
+   "feedId": "TA-2726718",
+   "contentId": "2726718",
+   "contentTypeId": "28",
+   "modifiedtime": "20261223113614",
+   "n": "강변사리마을캠핑장",
+   "a": "전북특별자치도 임실군 덕치면 강동로 865-20",
+   "ar": "호남",
+   "r": "임실군",
+   "k": [
+    "레포츠",
+    "마을"
+   ],
+   "sub": "캠핑장",
+   "why": "강변사리마을캠핑장은 전북 임실군 덕치면 강변사리마을 내에 위치한 캠핑장이다.",
+   "summary": "강변사리마을캠핑장은 전북 임실군 덕치면 강변사리마을 내에 위치한 캠핑장이다. 강변사리마을은 물우리, 일중리, 장암리, 천담리 4개 마을이 하나의 브랜드로 이루어진 마을로, 캠핑장은 마을 주민들이 함께 공동 운영하고 있다. 마을 내엔 섬진강 시인으로 유명한 김용택 시인의 문학관이 있으며 농어촌체험휴양마을로 교류센터에 교육장, 회의실, 조리 공간 등이 있어 다양한 체험 활동을 즐길 수 있다. 캠핑장은 전체적으로 깔끔한 시설을 자랑하며 샤워장, 화장실, 개수대의 전력은 전부 태양열로 가동되는 친환경 시설을 갖추었다. 덕분에 햇볕의 유무와 상관없이 햇볕이 데워준 따뜻한 온수를 사용할 수 있다. 이곳은 청정지역으로 유명한 섬진강변에 위치하고 있어 물놀이를 할 수 있으며 물가에서 오지캠핑도 즐길 수도 있다.",
+   "hours": "14:00~익일 11:00",
+   "phone": "063-642-5351",
+   "homepage": "http://www.gang42.com",
+   "lat": 35.4952002694,
+   "lng": 127.1900103103,
+   "coordState": "SOURCE_PROVIDED",
+   "sourceUrl": "http://www.gang42.com",
+   "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
+   "checkedAt": "2026-12-28",
+   "photos": [
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/60/2727160_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/60/2727160_image3_1.jpg",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/67/2727167_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/67/2727167_image2_1.jpg",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/58/2727158_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/58/2727158_image2_1.jpg",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    }
+   ]
+  },
+  {
    "feedId": "TA-2726720",
    "contentId": "2726720",
    "contentTypeId": "28",
@@ -224188,7 +224306,7 @@
    "feedId": "TA-2729611",
    "contentId": "2729611",
    "contentTypeId": "28",
-   "modifiedtime": "20261203103001",
+   "modifiedtime": "20261223091619",
    "n": "천리안캠프힐",
    "a": "울산광역시 울주군 상북면 삽재4길 5",
    "ar": "경남",
@@ -224206,7 +224324,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://cafe.naver.com/chunrian",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-04",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/63/2729463_image2_1.jpg",
@@ -224675,6 +224793,60 @@
      "source": "한국관광공사",
      "usable": true,
      "rights": "AUTO"
+    }
+   ]
+  },
+  {
+   "feedId": "TA-2729876",
+   "contentId": "2729876",
+   "contentTypeId": "28",
+   "modifiedtime": "20261224154325",
+   "n": "아이비캠프오토캠핑장",
+   "a": "경상남도 밀양시 산내면 원서3길 47",
+   "ar": "경남",
+   "r": "밀양시",
+   "k": [
+    "레포츠"
+   ],
+   "sub": "캠핑장",
+   "why": "밀양 아이비캠핑장은 아담한 규모의 공기 좋고 물 좋은 아름다운 캠핑장이다.",
+   "summary": "밀양 아이비캠핑장은 아담한 규모의 공기 좋고 물 좋은 아름다운 캠핑장이다. 캠핑장은 나무들이 우거져 그늘이 많아 시원하고 청량함을 더해줘서 캠퍼들에게 인기가 좋은 곳이다. 사이트가 넓어 여유롭게 텐트를 칠 수 있어 편안하게 지낼 수 있으며 전기 사용이 가능하고 사이트 앞까지 주차가 가능해 캠핑을 즐기기에 안성맞춤이다. 어린이들이 좋아하는 트램펄린이 있어 시간 가는 줄 모르고 뛰어놀 수 있고 여름에는 매점 앞으로 이동식 작은 수영장도 있는데 튼튼한 나무에 걸린 나무그네와 모래놀이터도 따로 있어서 안전하게 놀 수 있다. 또 족구장과 미니 축구장이 있어 뛰어놀기에 좋다. 캠핑장 앞으로 수심이 깊지 않은 강가가 있어 어린이들과 함께 다슬기와 물고기를 잡으며 자연학습체험도 하고 물놀이도 즐겨볼 수 있다.",
+   "hours": "- 입실 14:00- 퇴실 13:00",
+   "closed": "연중무휴",
+   "homepage": "https://ivcamp.qshop.ai",
+   "lat": 35.6068683831,
+   "lng": 128.9239603416,
+   "coordState": "SOURCE_PROVIDED",
+   "sourceUrl": "https://ivcamp.qshop.ai",
+   "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
+   "checkedAt": "2026-12-28",
+   "photos": [
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/73/2730373_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/73/2730373_image3_1.jpg",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/70/2730370_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/70/2730370_image2_1.jpg",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/60/2730360_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/60/2730360_image2_1.jpg",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
     }
    ]
   },
@@ -225922,7 +226094,7 @@
    "feedId": "TA-2730127",
    "contentId": "2730127",
    "contentTypeId": "28",
-   "modifiedtime": "20261209091417",
+   "modifiedtime": "20261223172707",
    "n": "피플앤독힐링캠프",
    "a": "충청남도 예산군 신양면 귀곡동절길 28",
    "ar": "충청",
@@ -225936,14 +226108,13 @@
    "summary": "피플앤독힐링캠프는 충남 예산군 신양면에 있다. 이곳은 반려견과 함께 캠핑을 즐기는 반려견 캠핑장이다. 시골마을에 위치해 조용하고 여유로운 시간을 보낼 수 있다. 캠핑장은 자갈로 이뤄진 일반 야영장 15면을 갖췄다. 사이트 크기는 가로 6m 세로 6m이다. 사이트 간 간격은 넓고 여유롭다. 개인 트레일러와 카라반 입장은 가능하고, 화로대, 전기, 무선인터넷을 이용할 수 있다. 관리소에서는 매점을 운영 중이고 텐트, 릴선, 화로대를 빌려준다. 캠핑장은 사계절 내내 운영하며, 예약은 전화와 온라인 실시간으로만 받는다. 캠핑장 인근에는 예당관광지, 예당호 조각공원 등 여행지가 많아 연계관광이 손쉽다. 가까운 거리에 갈비전문 음식점 소복갈비도 있다.",
    "hours": "14:00~익일 13:00",
    "closed": "연중무휴",
-   "phone": "010-8253-2790",
    "homepage": "https://cafe.naver.com/doghealingcamp",
    "lat": 36.6451301315,
    "lng": 126.8725943406,
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://cafe.naver.com/doghealingcamp",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-09",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/29/3501429_image2_1.jpg",
@@ -226403,6 +226574,61 @@
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/27/2730727_image2_1.JPG",
      "thumb": "https://tong.visitkorea.or.kr/cms/resource/27/2730727_image2_1.JPG",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    }
+   ]
+  },
+  {
+   "feedId": "TA-2730764",
+   "contentId": "2730764",
+   "contentTypeId": "28",
+   "modifiedtime": "20261224142147",
+   "n": "청도그린나래캠핑장",
+   "a": "경상북도 청도군 매전면 송원길 122-3",
+   "ar": "경북",
+   "r": "청도군",
+   "k": [
+    "레포츠"
+   ],
+   "sub": "캠핑장",
+   "why": "그린나래 오토캠핑장은 경상북도 청도군 청도읍에 위치해 있는 곳으로 애니메이션을 감상하며 놀 수 있는 놀이방, 여름철에 운영하는 수영장, 동물농장, 트램펄린과 신…",
+   "summary": "그린나래 오토캠핑장은 경상북도 청도군 청도읍에 위치해 있는 곳으로 애니메이션을 감상하며 놀 수 있는 놀이방, 여름철에 운영하는 수영장, 동물농장, 트램펄린과 신나는 레일썰매 등 아이들을 위한 시설이 잘 갖춰져 있어 어린이를 동반하는 젊은 부부들에게 인기 있는 캠핑장이다. 캠핑장은 윗마을에 7개, 아랫마을에 19개, 옆 마을에 14개의 사이트가 설치되어 있으며 민박동에는 4개의 방을 별도로 운영하고 있다. 관리동에는 매점, 놀이방, 개수대, 화장실, 샤워장이 있고, 민박동에도 별도의 샤워장과 개수대가 설치되어 있다. 5월~10월에는 옆 마을에 수영장을 운영한다. 가까운 곳에 청도 소싸움경기장, 청도 프로방스, 용암온천, 와인터널, 운문사 등이 있어 연계 관광이 용이하고 청도읍이나 운문사 주변으로 별미를 맛볼 …",
+   "hours": "- 입실14:00- 퇴실 13:00",
+   "closed": "연중무휴",
+   "phone": "070-8841-7777",
+   "homepage": "https://www.instagram.com",
+   "lat": 35.6160761573,
+   "lng": 128.8041768842,
+   "coordState": "SOURCE_PROVIDED",
+   "sourceUrl": "https://www.instagram.com",
+   "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
+   "checkedAt": "2026-12-28",
+   "photos": [
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/01/2730801_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/01/2730801_image3_1.jpg",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/95/2730795_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/95/2730795_image2_1.jpg",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/98/2730798_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/98/2730798_image2_1.jpg",
      "licenseCode": "Type3",
      "license": "공공누리 3유형(출처표시·변경금지)",
      "source": "한국관광공사",
@@ -239590,7 +239816,7 @@
    "feedId": "TA-2737330",
    "contentId": "2737330",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218162100",
    "n": "동문수산시장",
    "a": "제주특별자치도 제주시 이도일동 1349-60",
    "ar": "제주",
@@ -239612,7 +239838,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.visitjeju.net/kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-18",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/23/4067923_image2_1.jpg",
@@ -239757,7 +239983,7 @@
    "feedId": "TA-273736",
    "contentId": "273736",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218162100",
    "n": "금산인삼약령시장",
    "a": "충청남도 금산군 금산읍 인삼약초로 24",
    "ar": "충청",
@@ -239779,7 +240005,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.geumsan.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-16",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/69/4086869_image2_1.jpg",
@@ -251658,6 +251884,61 @@
    ]
   },
   {
+   "feedId": "TA-2744502",
+   "contentId": "2744502",
+   "contentTypeId": "28",
+   "modifiedtime": "20261222170124",
+   "n": "보물섬낚시터",
+   "a": "경기도 고양시 덕양구 대곡길 31-8 (내곡동)",
+   "ar": "경기",
+   "r": "고양시",
+   "k": [
+    "레포츠",
+    "섬"
+   ],
+   "sub": "수변활동",
+   "why": "보물섬낚시터는 경기 고양시 도심 속에 있는 낚시터이다.",
+   "summary": "보물섬낚시터는 경기 고양시 도심 속에 있는 낚시터이다. 가족, 연인들은 물론 초보자도 낚싯대를 렌트하여 즐길 수 있는 낚시터로, 주로 붕어와 잉어를 잡을 수 있다. 전통대낚시를 할 수 있으며 낚싯대 길이 1.5칸 이하와 이상으로 장소가 나누어져 있어 찌낚시의 손맛을 느끼며 낚시를 즐길 수 있는 곳이다.",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "phone": "0507-1390-1161",
+   "lat": 37.6432890368,
+   "lng": 126.8027162697,
+   "coordState": "SOURCE_PROVIDED",
+   "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+   "sourceLabel": "한국관광공사 TourAPI (contentId 2744502)",
+   "checkedAt": "2026-12-28",
+   "photos": [
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/37/2744937_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/37/2744937_image3_1.jpg",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/39/2744939_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/39/2744939_image2_1.jpg",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/35/2744935_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/35/2744935_image2_1.jpg",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    }
+   ]
+  },
+  {
    "feedId": "TA-2744505",
    "contentId": "2744505",
    "contentTypeId": "28",
@@ -252812,7 +253093,7 @@
    "feedId": "TA-2745614",
    "contentId": "2745614",
    "contentTypeId": "38",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218165820",
    "n": "방촌시장",
    "a": "대구광역시 동구 동촌로46길 2 (방촌동)",
    "ar": "경북",
@@ -252833,7 +253114,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 2745614)",
-   "checkedAt": "2026-11-18",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/92/4088692_image2_1.jpg",
@@ -262003,6 +262284,51 @@
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/74/2752074_image2_1.JPG",
      "thumb": "https://tong.visitkorea.or.kr/cms/resource/74/2752074_image2_1.JPG",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    }
+   ]
+  },
+  {
+   "feedId": "TA-2752066",
+   "contentId": "2752066",
+   "contentTypeId": "28",
+   "modifiedtime": "20261223163531",
+   "n": "산내들민박&오토캠핑장",
+   "a": "충청북도 제천시 봉양읍 국사봉로 260",
+   "ar": "충청",
+   "r": "제천시",
+   "k": [
+    "레포츠"
+   ],
+   "sub": "캠핑장",
+   "why": "산내들 민박&오토캠핑장은 충북 제천시 봉양읍에 위치했다.",
+   "summary": "산내들 민박&오토캠핑장은 충북 제천시 봉양읍에 위치했다. 제천시청을 기점으로 약 9㎞ 거리에 있으며 차량을 이용해 내토로, 북부로, 앞산로를 차례로 달리면 도착한다. 이동시간은 15분 남짓이다. 이곳은 제천천에 인접해 있어 여름에는 물놀이, 다슬기 잡기, 낚시와 겨울에는 얼음 썰매 타기 등을 캠핑과 함께 즐길 수 있다. 캠핑장은 전체 파쇄석으로 깨끗하며 모든 사이트가 타프와 데크로 이루어진 19면과 차박이나 캠핑트레일러가 가능한 2면으로 이루어져 있다. 개인 트레일러와 카라반 입장이 가능하고 화로대, 전기, 무선인터넷을 이용할 수 있다. 캠핑장은 사계절 내내 운영하며 예약은 온라인 접수로만 받는다. 차로 10분 거리에 롯데마트등 슈퍼와 편의점이 있어 캠핑에 필요한 물품을 구입하기에 불편함이 없다. 캠핑장 주…",
+   "hours": "[캠핑]- 입실 14:00 - 퇴실 12:00[펜션]- 입실 14:00- 퇴실 11:00",
+   "phone": "0507-1470-7810",
+   "homepage": "http://cafe.naver.com/sancam",
+   "lat": 37.1140255495,
+   "lng": 128.1119691563,
+   "coordState": "SOURCE_PROVIDED",
+   "sourceUrl": "http://cafe.naver.com/sancam",
+   "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
+   "checkedAt": "2026-12-28",
+   "photos": [
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/70/2752270_image2_1.JPG",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/70/2752270_image2_1.JPG",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/71/2752271_image2_1.JPG",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/71/2752271_image2_1.JPG",
      "licenseCode": "Type3",
      "license": "공공누리 3유형(출처표시·변경금지)",
      "source": "한국관광공사",
@@ -271679,6 +272005,61 @@
    "sourceUrl": "https://thehyu.campingt.me/3981",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
    "checkedAt": "2026-10-23"
+  },
+  {
+   "feedId": "TA-2757177",
+   "contentId": "2757177",
+   "contentTypeId": "28",
+   "modifiedtime": "20261222130950",
+   "n": "하늘빛계곡 캠핑장",
+   "a": "강원특별자치도 양양군 서면 설악로 1760",
+   "ar": "강원",
+   "r": "양양군",
+   "k": [
+    "레포츠",
+    "계곡"
+   ],
+   "sub": "캠핑장",
+   "why": "하늘빛계곡 캠핑장은 한계령 아래 오색과 양양 사이에 위치한 캠핑장이다.",
+   "summary": "하늘빛계곡 캠핑장은 한계령 아래 오색과 양양 사이에 위치한 캠핑장이다. 주차장과 캠핑 사이트가 분리되어 있는 일반 캠핑장으로, 바닥은 파쇄석이고, 사이트 크기는 총 4가지로 다양하게 선택 가능하다. 기본적인 부대시설이 갖추어져 있고, 바로 옆에 가라피 계곡이 있다. 폭이 꽤 넓으면서도 물이 맑고 어린아이들이 놀 수 있는 얕은 물가와 스노클링이 가능할 정도의 수심이 있어 온 가족이 물놀이하기에 최적으로, 여름철 피서객들이 많이 찾는다.",
+   "hours": "- 캠핑장 12:00~익일 12:00- 펜션 14:00~익일 12:00",
+   "closed": "캠핑장 11월~3월 동계휴무※ 펜션은 연중무휴",
+   "homepage": "https://m.thankqcamping.com",
+   "lat": 38.0729478185,
+   "lng": 128.5356157808,
+   "coordState": "SOURCE_PROVIDED",
+   "sourceUrl": "https://m.thankqcamping.com",
+   "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
+   "checkedAt": "2026-12-28",
+   "photos": [
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/00/2757400_image2_1.JPG",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/00/2757400_image3_1.JPG",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/99/2757399_image2_1.JPG",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/99/2757399_image2_1.JPG",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/98/2757398_image2_1.JPG",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/98/2757398_image2_1.JPG",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    }
+   ]
   },
   {
    "feedId": "TA-2757178",
@@ -282001,7 +282382,7 @@
    "feedId": "TA-2762852",
    "contentId": "2762852",
    "contentTypeId": "14",
-   "modifiedtime": "20260806094349",
+   "modifiedtime": "20261224103824",
    "n": "농업박물관",
    "a": "서울특별시 중구 새문안로 16 (충정로1가)",
    "ar": "서울",
@@ -282010,6 +282391,7 @@
     "문화시설",
     "박물관"
    ],
+   "sub": "박물관",
    "why": "농업박물관은 농업인들이 기증한 전통 농경유물을 잘 보존해 후대 교육용으로 활용하기 위해 1987년 설립된 국내 최초의 농업전문 박물관으로, 선사시대부터 현대에 …",
    "summary": "농업박물관은 농업인들이 기증한 전통 농경유물을 잘 보존해 후대 교육용으로 활용하기 위해 1987년 설립된 국내 최초의 농업전문 박물관으로, 선사시대부터 현대에 이르기까지 한국 농업의 발달과정을 한눈에 볼 수 있도록 유물, 자료, 농기구, 운반도구 등을 전시하고 있다. 2005년 기존 박물관을 헐어 새 박물관을 건립해 다양한 전시와 교육 체험 프로그램을 마련해 획기적 변혁을 도모했고 2017년 개관 30주년을 계기로 더 알차고 다양한 체험 행사로 농업의 소중함과 정직함을 배우는 기회를 제공해오고 있다.",
    "hours": "[하절기(3월~10월)]- 09:30~18:00- 입장 마감 17:00[동절기(11월~2월)]- 09:30~17:30- 입장 마감 17:00",
@@ -282022,34 +282404,34 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://www.agrimuseum.or.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-09-30",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/49/3439149_image2_1.jpg",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/49/3439149_image3_1.jpg",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
+     "url": "https://tong.visitkorea.or.kr/cms/resource/39/4140439_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/39/4140439_image3_1.jpg",
+     "licenseCode": "Type1",
+     "license": "공공누리 1유형(출처표시)",
      "source": "한국관광공사",
      "usable": true,
-     "rights": "AUTO_NOEDIT"
+     "rights": "AUTO"
     },
     {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/50/3439150_image2_1.png",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/50/3439150_image2_1.png",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
+     "url": "https://tong.visitkorea.or.kr/cms/resource/40/4140440_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/40/4140440_image2_1.jpg",
+     "licenseCode": "Type1",
+     "license": "공공누리 1유형(출처표시)",
      "source": "한국관광공사",
      "usable": true,
-     "rights": "AUTO_NOEDIT"
+     "rights": "AUTO"
     },
     {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/51/3439151_image2_1.jpg",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/51/3439151_image2_1.jpg",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
+     "url": "https://tong.visitkorea.or.kr/cms/resource/41/4140441_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/41/4140441_image2_1.jpg",
+     "licenseCode": "Type1",
+     "license": "공공누리 1유형(출처표시)",
      "source": "한국관광공사",
      "usable": true,
-     "rights": "AUTO_NOEDIT"
+     "rights": "AUTO"
     }
    ]
   },
@@ -296632,7 +297014,7 @@
    "feedId": "TA-2772315",
    "contentId": "2772315",
    "contentTypeId": "14",
-   "modifiedtime": "20260922175103",
+   "modifiedtime": "20261224143617",
    "n": "음악역 1939",
    "a": "경기도 가평군 가평읍 석봉로 100",
    "ar": "경기",
@@ -296640,6 +297022,7 @@
    "k": [
     "문화시설"
    ],
+   "sub": "문화공간",
    "why": "음악역 1939는 가평역사 일대에 자리한 음악 복합 문화 공간이다.",
    "summary": "음악역 1939는 가평역사 일대에 자리한 음악 복합 문화 공간이다. 1939년 개장했던 옛 가평역 폐선부지가 역사적, 공간적 상징성을 결합해 과거와 현재가 공존하며 미래를 향한 음악중심 문화공간으로 재탄생했다. 공연장, 스튜디오, 연습동, 레지던스, 영화관, 레스토랑 등의 시설을 구비하고, 연간 25개의 다양한 음악 관련 프로그램을 진행한다. 개인에게는 음악과 함께하는 양질의 휴식을, 음악인에게는 창작을 위한 최적의 환경을, 지역에는 언제나 사람들이 넘치는 새로운 활력을 제공한다. (출처 : 음악역 1939 홈페이지)",
    "hours": "시설 별로 상이함 (홈페이지 또는 대관실로 문의)",
@@ -296652,7 +297035,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://music1939.gp.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-10-01",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/53/3332053_image2_1.png",
@@ -301772,7 +302155,7 @@
    "feedId": "TA-2779442",
    "contentId": "2779442",
    "contentTypeId": "14",
-   "modifiedtime": "20261124130900",
+   "modifiedtime": "20261224133657",
    "n": "인천개항장 근대건축전시관",
    "a": "인천광역시 제물포구 신포로23번길 77 (중앙동2가)",
    "ar": "인천",
@@ -301795,11 +302178,20 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://ijcf.or.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-30",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/85/4162885_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/85/4162885_image3_1.jpg",
+     "licenseCode": "Type1",
+     "license": "공공누리 1유형(출처표시)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO"
+    },
+    {
      "url": "https://tong.visitkorea.or.kr/cms/resource/66/4056166_image2_1.jpg",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/66/4056166_image3_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/66/4056166_image2_1.jpg",
      "licenseCode": "Type1",
      "license": "공공누리 1유형(출처표시)",
      "source": "한국관광공사",
@@ -301809,15 +302201,6 @@
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/59/4056159_image2_1.jpg",
      "thumb": "https://tong.visitkorea.or.kr/cms/resource/59/4056159_image2_1.jpg",
-     "licenseCode": "Type1",
-     "license": "공공누리 1유형(출처표시)",
-     "source": "한국관광공사",
-     "usable": true,
-     "rights": "AUTO"
-    },
-    {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/74/4056174_image2_1.jpg",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/74/4056174_image2_1.jpg",
      "licenseCode": "Type1",
      "license": "공공누리 1유형(출처표시)",
      "source": "한국관광공사",
@@ -304782,7 +305165,7 @@
    "feedId": "TA-2782404",
    "contentId": "2782404",
    "contentTypeId": "14",
-   "modifiedtime": "20261124171000",
+   "modifiedtime": "20261218173520",
    "n": "금산역사문화박물관",
    "a": "충청남도 금산군 금산읍 금산로 1575",
    "ar": "충청",
@@ -304804,7 +305187,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.geumsan.go.kr/site/museum/index.html",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-28",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/86/3559586_image2_1.jpg",
@@ -306271,7 +306654,7 @@
    "feedId": "TA-2782788",
    "contentId": "2782788",
    "contentTypeId": "14",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261221013003",
    "n": "대전 엑스포 아쿠아리움",
    "a": "대전광역시 유성구 엑스포로 1 (도룡동)",
    "ar": "충청",
@@ -306285,7 +306668,7 @@
    "summary": "대전엑스포 아쿠아리움은 2021년, 대전신세계 Art&Science점에 오픈한 아쿠아리움으로, 국내 최초로 살아있는 생물과 디지털 미디어의 컬래버레이션을 활용한 전시 공간이다. 총 200여 종, 2만여 마리의 생물과 미디어 기술의 조화를 통해 구성된 이 전시는 ‘신화 속 바다’를 모티브로 하며, 바다의 신 포세이돈의 이야기를 테마로 접목시켰다. 전시는 신들의 정원, 신의 권능, 포세이돈 신전, 신들의 사랑, 신의 선물 이렇게 총 5개의 섹션으로 구성되어 있으며, 각 테마에 맞는 생물들과 미디어 아트를 통해 관람객들이 보다 생동감 넘치는 전시를 경험할 수 있도록 연출되어 있다.",
    "hours": "10:30~19:00 (입장 마감 18:00)",
    "closed": "연중무휴",
-   "fee": "[대인(만 13세 이상)]- 32,000원[소인(만12세 이하 / 만65세 이상)]- 27,000원[영유아(36개월 미만)]- 증빙 자료 및 부모와 동반 입장 시 무료",
+   "fee": "[대인(19세 이상 65세 미만)]- 32,000원[소인(36개월 이상 19세 미만 / 65세 이상)]- 27,000원[영유아(36개월 미만)]- 증빙 자료 및 부모와 동반 입장 시 무료",
    "phone": "042-607-8852",
    "homepage": "http://www.djexpoaqua.com",
    "lat": 36.3751095285,
@@ -306293,7 +306676,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://www.djexpoaqua.com",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-28",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/83/4120583_image2_1.jpg",
@@ -313799,7 +314182,7 @@
    "feedId": "TA-2789280",
    "contentId": "2789280",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084802",
+   "modifiedtime": "20261218142940",
    "n": "온천천시민공원",
    "a": "부산광역시 연제구 온천천남로 39 (연산동)",
    "ar": "경남",
@@ -313822,7 +314205,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.yeonje.go.kr/tour",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-16",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/18/3498718_image2_1.jpg",
@@ -362169,6 +362552,64 @@
    ]
   },
   {
+   "feedId": "TA-3074307",
+   "contentId": "3074307",
+   "contentTypeId": "12",
+   "modifiedtime": "20261221133643",
+   "n": "둔산대공원",
+   "a": "대전광역시 서구 둔산대로 181 (만년동)",
+   "ar": "충청",
+   "r": "서구",
+   "k": [
+    "관광지",
+    "공원",
+    "수목원"
+   ],
+   "sub": "수목원",
+   "why": "둔산대공원은 서구 둔산신도시 북동부 갑천, 유등천변에 넓게 자리한 대규모의 도시공원이다.",
+   "summary": "둔산대공원은 서구 둔산신도시 북동부 갑천, 유등천변에 넓게 자리한 대규모의 도시공원이다. 이 공원은 여러 가지 시설로 구성되어 있다. 가장 넓은 부분을 차지하는 시설은 한밭수목원이다. 한밭수목원은 둔산대공원 북부 양쪽에 위치하여 도심 속 숲 역할을 하고 있다. 그리고 가운데에는 엑스포시민광장이 있으며 이는 북쪽의 엑스포과학공원과 엑스포다리로 연결된다. 또한, 둔산대공원 외곽을 걸을 수 있는 순환 산책길이 조성되어 있어 낮의 풍경과 불빛으로 반짝이는 밤의 야경을 감상하며 산책할 수 있고, 공원 일대를 자전거를 타며 둘러볼 수도 있다. 남부에는 대전예술의 전당, 대전시립미술관, 이응노미술관, 대전시립연정국악원, 평송청소년문화센터 등 대전의 대표적인 문화예술 시설들이 자리 잡고 있어 문화생활도 즐길 수 있는 공간…",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "parking": "가능",
+   "phone": "042-270-8452~3",
+   "homepage": "https://www.daejeon.go.kr",
+   "lat": 36.3663412716,
+   "lng": 127.3893828886,
+   "coordState": "SOURCE_PROVIDED",
+   "sourceUrl": "https://www.daejeon.go.kr",
+   "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
+   "checkedAt": "2026-12-28",
+   "photos": [
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/52/3051652_image2_1.JPG",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/52/3051652_image3_1.JPG",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/49/3051649_image2_1.JPG",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/49/3051649_image2_1.JPG",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/51/3051651_image2_1.JPG",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/51/3051651_image2_1.JPG",
+     "licenseCode": "Type3",
+     "license": "공공누리 3유형(출처표시·변경금지)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO_NOEDIT"
+    }
+   ]
+  },
+  {
    "feedId": "TA-3074661",
    "contentId": "3074661",
    "contentTypeId": "28",
@@ -369242,7 +369683,7 @@
    "feedId": "TA-3090678",
    "contentId": "3090678",
    "contentTypeId": "14",
-   "modifiedtime": "20260406094239",
+   "modifiedtime": "20261221111516",
    "n": "코로나19 기억의공간",
    "a": "대구광역시 중구 달구벌대로 2029 (동산동)",
    "ar": "경북",
@@ -369254,43 +369695,43 @@
    "why": "대구 청라언덕에 위치한 코로나19 기억의 공간은 1973년도에 건축된 계명대학교 동산의료원 의료진 사택을 리뉴얼 과정을 거쳐 2023년에 개관하였다.",
    "summary": "대구 청라언덕에 위치한 코로나19 기억의 공간은 1973년도에 건축된 계명대학교 동산의료원 의료진 사택을 리뉴얼 과정을 거쳐 2023년에 개관하였다. 대구시와 계명대학교 동산의료원이 운영하고 있으며 대구지역 코로나19 팬데믹 상황과 극복 과정을 소개하는 전국에서 유일한 전시관이다. 코로나는 2020년 2월 중국 우한시를 방문한 시민에 의해 대구에서 최초로 발병하였다. 이곳은 민·관·군의 대응 과정을 살펴볼 수 있으며 대구시, 각급 전담병원, 시민 및 타 지자체와 각급 단체에서 도움의 손길을 보태어 극복 과정에 동참한 사실과 코로나19 팬데믹 상황의 경과를 소개하고 있다. 또한 전시해설과 체험프로그램을 운영하고 있다. 아픈 역사를 기억하며 다시 희망을 찾는 소중한 공간이다.",
    "hours": "09:00~17:00",
-   "closed": "공휴일",
+   "closed": "연중무휴 ※ 운영 상황에 따라 변동, 방문 전 전화문의 요망",
    "fee": "무료",
    "phone": "053-250-8882",
    "homepage": "http://covid19.dsmc.or.kr",
-   "lat": 35.86616641793866,
-   "lng": 128.5856431815708,
+   "lat": 35.8661664179,
+   "lng": 128.5856431816,
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://covid19.dsmc.or.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-07",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/66/3090666_image2_1.JPG",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/66/3090666_image3_1.JPG",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
+     "url": "https://tong.visitkorea.or.kr/cms/resource/76/4176476_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/76/4176476_image3_1.jpg",
+     "licenseCode": "Type1",
+     "license": "공공누리 1유형(출처표시)",
      "source": "한국관광공사",
      "usable": true,
-     "rights": "AUTO_NOEDIT"
+     "rights": "AUTO"
     },
     {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/67/3090667_image2_1.JPG",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/67/3090667_image2_1.JPG",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
+     "url": "https://tong.visitkorea.or.kr/cms/resource/77/4176477_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/77/4176477_image2_1.jpg",
+     "licenseCode": "Type1",
+     "license": "공공누리 1유형(출처표시)",
      "source": "한국관광공사",
      "usable": true,
-     "rights": "AUTO_NOEDIT"
+     "rights": "AUTO"
     },
     {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/69/3090669_image2_1.JPG",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/69/3090669_image2_1.JPG",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
+     "url": "https://tong.visitkorea.or.kr/cms/resource/75/4176475_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/75/4176475_image2_1.jpg",
+     "licenseCode": "Type1",
+     "license": "공공누리 1유형(출처표시)",
      "source": "한국관광공사",
      "usable": true,
-     "rights": "AUTO_NOEDIT"
+     "rights": "AUTO"
     }
    ]
   },
@@ -370059,6 +370500,63 @@
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/73/3535973_image2_1.jpg",
      "thumb": "https://tong.visitkorea.or.kr/cms/resource/73/3535973_image2_1.jpg",
+     "licenseCode": "Type1",
+     "license": "공공누리 1유형(출처표시)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO"
+    }
+   ]
+  },
+  {
+   "feedId": "TA-3100746",
+   "contentId": "3100746",
+   "contentTypeId": "14",
+   "modifiedtime": "20261222175120",
+   "n": "강릉시립미술관 솔올",
+   "a": "강원특별자치도 강릉시 원대로 45 (교동)",
+   "ar": "강원",
+   "r": "강릉시",
+   "k": [
+    "문화시설",
+    "미술관"
+   ],
+   "sub": "미술관",
+   "why": "강릉시립미술관 솔올은 한국미술과 세계미술을 연결하여 우리 미술의 미술사적 맥락을 조명하는 미술관이다.",
+   "summary": "강릉시립미술관 솔올은 한국미술과 세계미술을 연결하여 우리 미술의 미술사적 맥락을 조명하는 미술관이다. ‘솔올’이라는 이름은 미술관이 자리한 지역의 옛 이름으로, ‘소나무 많은 고을’이라는 뜻을 담고 있다. 세계적인 건축가 리처드 마이어와 마이어 파트너사에서 디자인한 아름다운 건축물로 자연광과 백색 공간이 어우러져 예술 작품을 더욱 돋보이게 한다. 전문성과 대중성을 갖춘 현대 미술의 다양한 흐름을 보여주는 전시와 함께 자연과 예술의 아름다움을 동시에 느낄 수 있는 계절별 프로그램을 통하여 특별한 경험을 선사한다.",
+   "hours": "10:00~18:00 (입장 마감 17:30)",
+   "closed": "매주 월요일 (단, 월요일이 공휴일인 경우에는 정상 개관하며 다음날 휴관) / 1월 1일 / 설·추석 당일",
+   "fee": "전시 별로 상이함",
+   "phone": "033-660-2446",
+   "homepage": "https://www.gn.go.kr/mu",
+   "lat": 37.758871188,
+   "lng": 128.8795989527,
+   "coordState": "SOURCE_PROVIDED",
+   "sourceUrl": "https://www.gn.go.kr/mu",
+   "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
+   "checkedAt": "2026-12-28",
+   "photos": [
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/19/4139319_image2_1.jpeg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/19/4139319_image3_1.jpeg",
+     "licenseCode": "Type1",
+     "license": "공공누리 1유형(출처표시)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/21/4139321_image2_1.jpeg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/21/4139321_image2_1.jpeg",
+     "licenseCode": "Type1",
+     "license": "공공누리 1유형(출처표시)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/20/4139320_image2_1.jpeg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/20/4139320_image2_1.jpeg",
      "licenseCode": "Type1",
      "license": "공공누리 1유형(출처표시)",
      "source": "한국관광공사",
@@ -372378,7 +372876,7 @@
    "feedId": "TA-3335951",
    "contentId": "3335951",
    "contentTypeId": "28",
-   "modifiedtime": "20250306174327",
+   "modifiedtime": "20261222155742",
    "n": "레이저태그스포츠 광안점",
    "a": "부산광역시 수영구 광안해변로 269 (민락동) 지하층 101호",
    "ar": "경남",
@@ -372389,13 +372887,16 @@
    "sub": "운동장",
    "why": "레이저 서바이벌은 남녀노소 모두가 즐길 수 있는 신개념 레포츠이다.",
    "summary": "레이저 서바이벌은 남녀노소 모두가 즐길 수 있는 신개념 레포츠이다. 특히, 레이저태그스포츠의 레이저 서바이벌은 강력한 사운드와 리얼한 진동을 느낄 수 있으며 정확한 조준이 가능한 홀로그램 조준경을 장착하여 레이저 서바이벌의 재미를 극대화하였다. 광안리 해변 바로 앞에 위치하여 광안리의 시원한 바다를 느끼고 짜릿한 레이저 서바이벌을 경험할 수 있다. 일상 속 새로움을 찾는 연인, 짜릿한 추억을 만들고 싶은 친구, 더욱 특별한 기억을 남기고 싶은 가족 등 다양한 그룹의 즐거운 실내 놀이터이다.",
-   "homepage": "https://www.instagram.com/lasertagsports.gwangalli/",
-   "lat": 35.1558823541,
-   "lng": 129.12306956,
+   "hours": "[평일]- 13:00~22:00[토요일]- 11:00~22:00[일요일]- 11:00~21:00",
+   "closed": "연중무휴",
+   "phone": "051-758-1123",
+   "homepage": "https://www.instagram.com/lasertagsports.gwangalli",
+   "lat": 35.1558430811,
+   "lng": 129.1230409765,
    "coordState": "SOURCE_PROVIDED",
-   "sourceUrl": "https://www.instagram.com/lasertagsports.gwangalli/",
+   "sourceUrl": "https://www.instagram.com/lasertagsports.gwangalli",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-18",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/39/3335939_image2_1.png",
@@ -372408,7 +372909,7 @@
     },
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/41/3335941_image2_1.png",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/41/3335941_image3_1.png",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/41/3335941_image2_1.png",
      "licenseCode": "Type3",
      "license": "공공누리 3유형(출처표시·변경금지)",
      "source": "한국관광공사",
@@ -372417,7 +372918,7 @@
     },
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/42/3335942_image2_1.png",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/42/3335942_image3_1.png",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/42/3335942_image2_1.png",
      "licenseCode": "Type3",
      "license": "공공누리 3유형(출처표시·변경금지)",
      "source": "한국관광공사",
@@ -382382,6 +382883,64 @@
      "source": "한국관광공사",
      "usable": true,
      "rights": "AUTO_NOEDIT"
+    }
+   ]
+  },
+  {
+   "feedId": "TA-3486762",
+   "contentId": "3486762",
+   "contentTypeId": "14",
+   "modifiedtime": "20261223133749",
+   "n": "오아르미술관",
+   "a": "경상북도 경주시 금성로 260-6 (노서동)",
+   "ar": "경북",
+   "r": "경주시",
+   "k": [
+    "문화시설",
+    "미술관",
+    "공원"
+   ],
+   "sub": "미술관",
+   "why": "오아르(OAR)미술관은 ‘오늘 만나는 아름다움’이라는 뜻으로 경주 출신의 개인 컬렉터 김문호 관장이 2005년도부터 수집한 개인 소장품 약 600점을 가지고 설…",
+   "summary": "오아르(OAR)미술관은 ‘오늘 만나는 아름다움’이라는 뜻으로 경주 출신의 개인 컬렉터 김문호 관장이 2005년도부터 수집한 개인 소장품 약 600점을 가지고 설립한 사립 미술관이다. 경주시 노서동 고분군 공원 부지에 자리한 오아르미술관은 지상 2층, 지하 1층, 연면적 1,594.06㎡ 규모의 신규 건축물로,신라 시대 왕과 왕비의 고분이 함께 있는 경주 대릉원 옆에 위치하고 있다. 한국의 전통 예술과 세계적인 현대 미술이 조화롭게 공존하는 예술적 아지트를 지향하고 있으며, 천년 고도 경주의 전통과 현대의 예술이 만나 아름다운 조화를 이루고 있다. 또한 다채로운 전시, 교육, 행사, 아카이브를 통해 누구나 쉽게 현대미술을 접하고 향유할 수 있는 경주의 새로운 예술적 랜드마크이다.",
+   "hours": "10:00~19:00 (입장 마감 18:30)",
+   "closed": "매주 화요일 / 1월 1일 / 설·추석 당일",
+   "fee": "- 성인(19~64세) 8,000원- 소인(4세~18세) 5,000원- 65세 이상 5,000원※ 자세한 사항은 홈페이지 참조",
+   "phone": "054-705-5501",
+   "homepage": "https://oar-museum.com",
+   "lat": 35.840548252,
+   "lng": 129.2076357964,
+   "coordState": "SOURCE_PROVIDED",
+   "sourceUrl": "https://oar-museum.com",
+   "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
+   "checkedAt": "2026-12-28",
+   "photos": [
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/66/3488066_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/66/3488066_image3_1.jpg",
+     "licenseCode": "Type1",
+     "license": "공공누리 1유형(출처표시)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/67/3488067_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/67/3488067_image2_1.jpg",
+     "licenseCode": "Type1",
+     "license": "공공누리 1유형(출처표시)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO"
+    },
+    {
+     "url": "https://tong.visitkorea.or.kr/cms/resource/68/3488068_image2_1.jpg",
+     "thumb": "https://tong.visitkorea.or.kr/cms/resource/68/3488068_image2_1.jpg",
+     "licenseCode": "Type1",
+     "license": "공공누리 1유형(출처표시)",
+     "source": "한국관광공사",
+     "usable": true,
+     "rights": "AUTO"
     }
    ]
   },
@@ -393528,7 +394087,7 @@
    "feedId": "TA-4071803",
    "contentId": "4071803",
    "contentTypeId": "14",
-   "modifiedtime": "20261210090633",
+   "modifiedtime": "20261223133622",
    "n": "정읍시립박물관",
    "a": "전북특별자치도 정읍시 내장산로 370-12 (부전동)",
    "ar": "호남",
@@ -393552,7 +394111,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.instagram.com/jeongeup_city__museum/정읍시",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-12-14",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/07/4071807_image2_1.jpg",
@@ -404389,6 +404948,31 @@
    ]
   },
   {
+   "feedId": "TA-4267576",
+   "contentId": "4267576",
+   "contentTypeId": "28",
+   "modifiedtime": "20261223100322",
+   "n": "대구광역시장애인국민체육센터",
+   "a": "대구광역시 수성구 유니버시아드로42길 125 (대흥동)",
+   "ar": "경북",
+   "r": "수성구",
+   "k": [
+    "레포츠",
+    "시장"
+   ],
+   "sub": "시장",
+   "why": "대구광역시장애인국민체육센터는 대구 수성구에 있는 실내체육관이다.",
+   "summary": "대구광역시장애인국민체육센터는 대구 수성구에 있는 실내체육관이다. 2019년 준공한 뒤 3년 단위 위탁으로 운영되고 있으며, 지금 위탁 기간은 2027년 말까지다. 생활체육부터 전문체육까지 여러 체육활동을 할 수 있어 건강을 돌보는 곳이면서 전문 선수로 성장할 수 있는 기회의 장이기도 하다. 비장애인도 함께 어울려 운동할 수 있으며, 2층에는 다목적체육관과 당구장이, 4층에는 탁구장이 있다. 준공한 해에 장애인국민체력인증센터 사업이 확정되었고, 2020년에는 디지털북 체험공간 조성 사업이 확정되었다. 2023년 최우수 공공체육시설에 선정된 데 이어 2024년에는 최우수 장애인체육시설로 뽑혔다. 대구시의 민간위탁 운영평가에서는 2021년과 2024년에 '가' 등급을 받았다.",
+   "closed": "매월 둘째·넷째 일요일과 법정공휴일·대체공휴일·임시공휴일·근로자의 날",
+   "homepage": "http://dasadgym.or.kr",
+   "lat": 35.8248861862,
+   "lng": 128.6847775935,
+   "coordState": "SOURCE_PROVIDED",
+   "sourceUrl": "http://dasadgym.or.kr",
+   "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
+   "checkedAt": "2026-12-28"
+  },
+  {
    "feedId": "TA-4268509",
    "contentId": "4268509",
    "contentTypeId": "12",
@@ -404410,6 +404994,31 @@
    "sourceUrl": "http://www.dssiseol.or.kr/pages/sisul/page.html?mc=1050",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
    "checkedAt": "2026-12-24"
+  },
+  {
+   "feedId": "TA-4268521",
+   "contentId": "4268521",
+   "contentTypeId": "12",
+   "modifiedtime": "20261223092753",
+   "n": "왕송호수공원",
+   "a": "경기도 의왕시 왕송못동로 307 (월암동)",
+   "ar": "경기",
+   "r": "의왕시",
+   "k": [
+    "관광지",
+    "공원",
+    "호수"
+   ],
+   "sub": "호수",
+   "why": "왕송호수공원은 의왕시 월암동 왕송호수 주변에 2002년 조성된 생태 학습 공원이다.",
+   "summary": "왕송호수공원은 의왕시 월암동 왕송호수 주변에 2002년 조성된 생태 학습 공원이다. 면적은 57,724㎡이다. 아이들과 함께 풀과 꽃, 나무, 새를 살펴보며 자연을 배울 수 있다. 연꽃이 피는 호숫가에서 도시락을 먹으며 소풍과 생태 체험을 함께 할 수도 있다. 시민의 건강과 환경을 생각해 금연과 금주를 실천하는 로하스공원으로 지정되어 있다. 공원 안에는 습지식물과 수서생물을 관찰할 수 있는 습지대가 있다. 물레방아와 실개천이 있는 도섭지도 마련되어 있다. 왕송호수로 날아오는 새를 지켜볼 수 있는 전망대와 동물을 가까이에서 볼 수 있는 미니동물원도 있다. 산책로로는 자연숲 산책길과 황토산책길, 꽃 산책길이 있다. 잣나무숲과 잔디광장, 방문자 안내소도 공원 안에 있다.",
+   "homepage": "http://www.uiwang.go.kr/culture/UWTOURSEE0109",
+   "lat": 37.3071076256,
+   "lng": 126.9531457731,
+   "coordState": "SOURCE_PROVIDED",
+   "sourceUrl": "http://www.uiwang.go.kr/culture/UWTOURSEE0109",
+   "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
+   "checkedAt": "2026-12-28"
   },
   {
    "feedId": "TA-4268666",
@@ -408616,7 +409225,7 @@
    "feedId": "TA-594065",
    "contentId": "594065",
    "contentTypeId": "14",
-   "modifiedtime": "20261117174808",
+   "modifiedtime": "20261218173520",
    "n": "방림원",
    "a": "제주특별자치도 제주시 한경면 용금로 864",
    "ar": "제주",
@@ -408640,7 +409249,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://www.banglimwon.com",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-18",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/74/3553174_image2_1.jpg",
@@ -408963,7 +409572,7 @@
    "feedId": "TA-601489",
    "contentId": "601489",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084803",
+   "modifiedtime": "20261218162100",
    "n": "서귀포해양도립공원",
    "a": "제주특별자치도 서귀포시 남성중로 43 (서홍동)",
    "ar": "제주",
@@ -408985,7 +409594,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.data.go.kr/data/15101578/openapi.do",
    "sourceLabel": "한국관광공사 TourAPI (contentId 601489)",
-   "checkedAt": "2026-11-15",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/87/3035387_image2_1.jpg",
@@ -420120,7 +420729,7 @@
    "feedId": "TA-894087",
    "contentId": "894087",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084803",
+   "modifiedtime": "20261218165820",
    "n": "무섬마을",
    "a": "경상북도 영주시 문수면 무섬로234번길 31-12",
    "ar": "경북",
@@ -420143,7 +420752,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "https://www.yeongju.go.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/08/3513808_image2_1.jpg",
@@ -421502,7 +422111,7 @@
    "feedId": "TA-970052",
    "contentId": "970052",
    "contentTypeId": "12",
-   "modifiedtime": "20261111084803",
+   "modifiedtime": "20261218165820",
    "n": "세빛섬",
    "a": "서울특별시 서초구 올림픽대로 2085-14 (반포동)",
    "ar": "서울",
@@ -421524,7 +422133,7 @@
    "coordState": "SOURCE_PROVIDED",
    "sourceUrl": "http://www.somesevit.co.kr",
    "sourceLabel": "한국관광공사 TourAPI · 공식 홈페이지",
-   "checkedAt": "2026-11-18",
+   "checkedAt": "2026-12-28",
    "photos": [
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/10/3515810_image2_1.jpg",
@@ -424486,96 +425095,6 @@
    ]
   },
   {
-   "feedId": "TA-E-4185155",
-   "contentId": "4185155",
-   "contentTypeId": "15",
-   "modifiedtime": "20261203182013",
-   "name": "2026 강릉 로컬 푸드 팝업스토어",
-   "start_date": "2026-12-01",
-   "end_date": "2026-12-27",
-   "place_name": "성남동 공영주차장",
-   "address": "강원특별자치도 강릉시 성남동 109-1",
-   "region": "강원",
-   "city": "강릉시",
-   "hours": "11:00~21:00",
-   "fee": "무료",
-   "organizer": "강릉시, 문화체육관광부, 강원특별자치도",
-   "phone": "033-655-3230",
-   "why": "2026 강릉 로컬 푸드 팝업스토어는 문화체육관광부, 강원특별자치도, 강릉시가 주최하고 강릉문화재단이 주관하는 겨울 시즌 먹거리 행사이다.",
-   "summary": "2026 강릉 로컬 푸드 팝업스토어는 문화체육관광부, 강원특별자치도, 강릉시가 주최하고 강릉문화재단이 주관하는 겨울 시즌 먹거리 행사이다. 강릉 구도심 관광 활성화와 지역 식재료 소비 촉진을 목적으로, 성남동 공영주차장을 27일간 팝업스토어로 운영한다. 행사는 2026년 12월 1일부터 27일까지 매일 오전 11시부터 오후 9시까지 열린다. 공모로 선정된 10팀이 각자의 부스에서 강릉 지역 특산물(감자·옥수수·초당두부·문어 등)을 1가지 이상 사용한 겨울 먹거리를 직접 조리해 판매하며, 메뉴는 총 34종, 가격은 3,000원부터 25,000원까지이다. 행사장에는 난방기구를 갖춘 '겨울 쉼터' 콘셉트의 취식 공간 20동이 있어, 구매한 음식을 텐트 안에서 먹을 수 있다. 행사장은 강릉중앙시장과 월화거리 인근에…",
-   "sub": "행사",
-   "source_url": "https://localfoodfesta.kr",
-   "source_label": "한국관광공사 TourAPI · 행사 홈페이지",
-   "lat": 37.7517354875,
-   "lng": 128.8966076947,
-   "checkedAt": "2026-12-04",
-   "photos": [
-    {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/56/4185156_image2_1.jpg",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/56/4185156_image3_1.jpg",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
-     "source": "한국관광공사",
-     "usable": true,
-     "rights": "AUTO_NOEDIT"
-    }
-   ]
-  },
-  {
-   "feedId": "TA-E-3439947",
-   "contentId": "3439947",
-   "contentTypeId": "15",
-   "modifiedtime": "20261204141628",
-   "name": "강남아이즈 미디어 윈터페스타",
-   "start_date": "2026-12-03",
-   "end_date": "2026-12-27",
-   "place_name": "삼성역 5번 출구 무역센터 디지털 미디어 일대 광장",
-   "address": "서울특별시 강남구 테헤란로 지하538 (삼성동) 서울 강남구 삼성역(무역센터) 5번출구",
-   "region": "서울",
-   "city": "강남구",
-   "hours": "12:00 ~ 22:00",
-   "fee": "무료",
-   "organizer": "강남아이즈",
-   "phone": "02-552-1281",
-   "why": "2026 강남아이즈 미디어 윈터페스타는 2026년 12월 3일부터 12월 27일까지 서울 삼성역 일대에서 개최되는 겨울 축제이다.",
-   "summary": "2026 강남아이즈 미디어 윈터페스타는 2026년 12월 3일부터 12월 27일까지 서울 삼성역 일대에서 개최되는 겨울 축제이다. 삼성역 광장을 중심으로 초대형 미디어아트 퍼포먼스와 문화공연, 시민 참여형 이벤트 등 다양한 프로그램으로 구성된 행사이다. 축제의 주요 프로그램은 하루 14회 진행되는 초대형 미디어아트쇼와 팝페라, R&B, K-POP, 밴드, 마술 등 다양한 장르의 버스킹 공연이다. 버스킹 공연은 축제 기간 중 총 12회차 진행될 예정이며, 개막쇼에는 홍보대사 츄(CHUU)의 축하공연이 예정되어 있다. 이 밖에도 매일 새로운 브랜드의 상품을 선보이는 브랜디데이 이벤트와 12월 24일 크리스마스이브에 진행되는 사일런트 디제잉 파티가 주요 프로그램으로 마련되어 있다. 또한 행사장 내 푸드 스트리트에…",
-   "sub": "행사",
-   "source_url": "https://gangnameyes.com/event/festival",
-   "source_label": "한국관광공사 TourAPI · 행사 홈페이지",
-   "lat": 37.5088619974,
-   "lng": 127.0630730098,
-   "checkedAt": "2026-12-05",
-   "photos": [
-    {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/54/3579654_image2_1.jpg",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/54/3579654_image3_1.jpg",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
-     "source": "한국관광공사",
-     "usable": true,
-     "rights": "AUTO_NOEDIT"
-    },
-    {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/52/3579652_image2_1.jpg",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/52/3579652_image2_1.jpg",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
-     "source": "한국관광공사",
-     "usable": true,
-     "rights": "AUTO_NOEDIT"
-    },
-    {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/59/4184559_image2_1.png",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/59/4184559_image2_1.png",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
-     "source": "한국관광공사",
-     "usable": true,
-     "rights": "AUTO_NOEDIT"
-    }
-   ]
-  },
-  {
    "feedId": "TA-E-3576410",
    "contentId": "3576410",
    "contentTypeId": "15",
@@ -424911,45 +425430,6 @@
    ]
   },
   {
-   "feedId": "TA-E-4115260",
-   "contentId": "4115260",
-   "contentTypeId": "15",
-   "modifiedtime": "20260928135832",
-   "name": "쿼드, 연극의 질문들：〈서안화차〉",
-   "start_date": "2026-12-16",
-   "end_date": "2026-12-27",
-   "place_name": "대학로극장 쿼드",
-   "address": "서울특별시 종로구 동숭길 122 (동숭동)",
-   "region": "서울",
-   "city": "종로구",
-   "hours": "- 평일 19:30- 주말 15:00※ 월요일 공연 없음",
-   "fee": "전석 50,000원※ 자세한 이용요금 및 할인정보는 공식 홈페이지 참조",
-   "organizer": "서울문화재단 대학로극장 쿼드",
-   "phone": "1577-0369",
-   "why": "중국 서안의 여산릉을 향해 달려가는 기차 안, 상곤은 곧 마주하게 될 진시황의 지하 궁전과 셀 수 없이 많은 병마용에 대한 기대로 가득 차 있다.",
-   "summary": "중국 서안의 여산릉을 향해 달려가는 기차 안, 상곤은 곧 마주하게 될 진시황의 지하 궁전과 셀 수 없이 많은 병마용에 대한 기대로 가득 차 있다. 상곤이 유한한 삶 속에서 영원을 욕망했던 진시황의 모습과 자신의 삶에서 ‘한 번도 온전히 가져보지 못한 것’들에 대한 떠올릴 때, 기차는 어느덧 서안에 도착한다. 중국인 어머니를 둔 한국 사람, 한 번도 온전히 보답받지 못한 사랑을 가진 사람. 진시황의 불멸 욕망 앞에 선 상곤의 삶의 욕망은 무엇일까? 평생을 ‘주변’에서 살아 온 상곤이 가장 거대한 이야기 앞에 서서 자신을 본다. 그 거대한 욕망 앞에서 이제야 상곤 자신의 이야기를 들여다본다.",
-   "theme": [
-    "궁"
-   ],
-   "sub": "공연",
-   "source_url": "https://www.quad.or.kr",
-   "source_label": "한국관광공사 TourAPI · 행사 홈페이지",
-   "lat": 37.5836990003,
-   "lng": 127.0037166586,
-   "checkedAt": "2026-10-17",
-   "photos": [
-    {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/61/4115261_image2_1.png",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/61/4115261_image3_1.png",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
-     "source": "한국관광공사",
-     "usable": true,
-     "rights": "AUTO_NOEDIT"
-    }
-   ]
-  },
-  {
    "feedId": "TA-E-2640874",
    "contentId": "2640874",
    "contentTypeId": "15",
@@ -425061,42 +425541,6 @@
    ]
   },
   {
-   "feedId": "TA-E-4181749",
-   "contentId": "4181749",
-   "contentTypeId": "15",
-   "modifiedtime": "20261218154612",
-   "name": "횡성 트윙클 크리스마스가든 축제",
-   "start_date": "2026-12-18",
-   "end_date": "2026-12-27",
-   "place_name": "횡성문화체육공원 일원 (부대행사장: 횡성 3·1공원)",
-   "address": "강원특별자치도 횡성군 횡성읍 문예로 75 횡성문화체육공원 일원 (부대행사장: 횡성 3·1공원)",
-   "region": "강원",
-   "city": "횡성군",
-   "hours": "17:00~21:00",
-   "fee": "입장 무료 (상품 구매 비용 별도)",
-   "organizer": "(재)횡성문화관광재단",
-   "phone": "033-808-8007033-808-8009",
-   "why": "횡성 트윙클 크리스마스가든은 (재)횡성문화관광재단이 겨울철 관광 비수기 극복과 야간관광 활성화를 위해 처음 선보이는 겨울 축제이다.",
-   "summary": "횡성 트윙클 크리스마스가든은 (재)횡성문화관광재단이 겨울철 관광 비수기 극복과 야간관광 활성화를 위해 처음 선보이는 겨울 축제이다. 축제는 2026년 12월 18일부터 27일까지 10일간 매일 17시부터 21시까지 횡성문화체육공원 일원과 횡성 3·1공원에서 열린다. '화이트 트윙클 빌리지(WHITE TWINKLE VILLAGE)'를 콘셉트로, 순백의 화이트 트리와 골드빛 별빛 오브제로 축제장 전체를 눈 내리는 겨울 마을처럼 연출한다. 축제장은 화이트 LED 트리와 스노우 연출로 꾸민 '스노우포레스트', 지오데식 돔과 유럽형 크리스마스마켓, 불멍존이 모인 '크리스마스빌리지', 별빛 게이트와 대형 눈사람 조형물, 일루미네이션 포토존으로 구성된 '트윙클파크'로 나뉜다. 매일 저녁에는 겨울밤 재즈 공연인 트윙클 콘…",
-   "sub": "축제",
-   "source_url": "https://www.data.go.kr/data/15101578/openapi.do",
-   "source_label": "한국관광공사 TourAPI (contentId 4181749)",
-   "lat": 37.4886360325,
-   "lng": 127.9752016946,
-   "checkedAt": "2026-12-19",
-   "photos": [
-    {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/50/4181750_image2_1.jpg",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/50/4181750_image3_1.jpg",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
-     "source": "한국관광공사",
-     "usable": true,
-     "rights": "AUTO_NOEDIT"
-    }
-   ]
-  },
-  {
    "feedId": "TA-E-3434800",
    "contentId": "3434800",
    "contentTypeId": "15",
@@ -425154,42 +425598,6 @@
    ]
   },
   {
-   "feedId": "TA-E-4271041",
-   "contentId": "4271041",
-   "contentTypeId": "15",
-   "modifiedtime": "20261216113014",
-   "name": "ACC 윈터 페스타",
-   "start_date": "2026-12-18",
-   "end_date": "2026-12-27",
-   "place_name": "국립아시아문화전당 아시아 문화광장",
-   "address": "전남광주통합특별시 동구 문화전당로 38 (광산동) 국립아시아문화전당 아시아 문화광장",
-   "region": "호남",
-   "city": "동구",
-   "hours": "17:00 ~ 21:00",
-   "fee": "무료 (단, 회전목마 탑승비용 1,000원 유료, 코스튬 복장 대여 2,000원)",
-   "organizer": "국립아시아문화전당",
-   "phone": "1899-5566",
-   "why": "2026 ACC 윈터 페스타(ACC Winter Festa)는 문화체육관광부 국립아시아문화전당(ACC)이 연말을 맞아 광주광역시 동구 아시아문화광장 야외 일대에…",
-   "summary": "2026 ACC 윈터 페스타(ACC Winter Festa)는 문화체육관광부 국립아시아문화전당(ACC)이 연말을 맞아 광주광역시 동구 아시아문화광장 야외 일대에서 개최하는 도심형 겨울 축제이다. 2026년 12월 18일(금)부터 27일(일)까지 총 10일간 열리며, 운영 시간은 매일 오후 5시부터 밤 9시까지이다. 입장료는 무료로 누구나 자유롭게 관람하고 체험할 수 있다. 지역 경제와 야간 관광 활성화를 목표로 기획된 이번 행사는 유럽의 겨울 마켓을 모티브로 조성되었다. 광장 일대에는 높이 15m 규모의 대형 눈꽃 트리와 야간 경관 조명이 설치되며, 매일 오후 6시, 7시, 8시 정각에 눈꽃 연출이 진행된다. 어린이문화원 앞에는 40인승 회전목마가 배치되어 현장 접수 및 발권(이용료 1,000원)을 통해 탑…",
-   "sub": "행사",
-   "source_url": "https://www.acc.go.kr",
-   "source_label": "한국관광공사 TourAPI · 행사 홈페이지",
-   "lat": 35.1470573042,
-   "lng": 126.920031435,
-   "checkedAt": "2026-12-18",
-   "photos": [
-    {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/52/4271052_image2_1.png",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/52/4271052_image3_1.png",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
-     "source": "한국관광공사",
-     "usable": true,
-     "rights": "AUTO_NOEDIT"
-    }
-   ]
-  },
-  {
    "feedId": "TA-E-4127713",
    "contentId": "4127713",
    "contentTypeId": "15",
@@ -425238,60 +425646,6 @@
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/96/4279096_image2_1.jpg",
      "thumb": "https://tong.visitkorea.or.kr/cms/resource/96/4279096_image2_1.jpg",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
-     "source": "한국관광공사",
-     "usable": true,
-     "rights": "AUTO_NOEDIT"
-    }
-   ]
-  },
-  {
-   "feedId": "TA-E-2828431",
-   "contentId": "2828431",
-   "contentTypeId": "15",
-   "modifiedtime": "20261202144339",
-   "name": "한강페스티벌",
-   "start_date": "2026-12-19",
-   "end_date": "2026-12-27",
-   "place_name": "여의도한강공원 이벤트광장 등",
-   "address": "서울시 영등포구 여의도동 8 여의도한강공원",
-   "region": "서울",
-   "city": "영등포구",
-   "hours": "프로그램별로 다름",
-   "fee": "무료(일부 프로그램 유료)",
-   "organizer": "서울특별시 미래한강본부",
-   "phone": "02-120",
-   "why": "한 해의 끝자락, 겨울 한강에는 지친 마음에는 포근한 위로를, 새로운 시작을 기다리는 마음에는 따뜻한 격려를 전하는 올해의 마지막 축제가 기다린다.",
-   "summary": "한 해의 끝자락, 겨울 한강에는 지친 마음에는 포근한 위로를, 새로운 시작을 기다리는 마음에는 따뜻한 격려를 전하는 올해의 마지막 축제가 기다린다. 희망과 행복이 덩굴처럼 뻗어 나가는 당초문, 진흙 속에서도 아름답게 피어나는 연꽃의 연화문, 네 잎을 활짝 피운 주화문이 드리운 이색 강변 쉼터에서 숨을 고르면, 다음 계절로 내디딜 용기가 피어난다. 내일을 그리는 커다란 도화지가 된 한강의 겨울 하늘에 새해의 바람을 가득 담은 연을 더 멀리, 더 높이 띄워 보낼 수 있다. 연말연시의 복작거림 속에서 고요한 하루를 보내고 싶다면, 시간이 조금 더 천천히 흐르는 강물 위에서 요트와 크루즈 체험이 준비되어 있다. 반짝이는 서울의 불빛을 가만히 바라보면, 아쉬운 만큼 올해가 더욱 아름답게 기억된다. 아이처럼 신나게 웃…",
-   "sub": "축제",
-   "source_url": "https://www.seoul.go.kr/festa/hangang/y2026",
-   "source_label": "한국관광공사 TourAPI · 행사 홈페이지",
-   "lat": 37.5263474738,
-   "lng": 126.9335954317,
-   "checkedAt": "2026-12-04",
-   "photos": [
-    {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/96/4183996_image2_1.jpg",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/96/4183996_image3_1.jpg",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
-     "source": "한국관광공사",
-     "usable": true,
-     "rights": "AUTO_NOEDIT"
-    },
-    {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/95/4183995_image2_1.jpg",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/95/4183995_image2_1.jpg",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
-     "source": "한국관광공사",
-     "usable": true,
-     "rights": "AUTO_NOEDIT"
-    },
-    {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/97/4183997_image2_1.jpg",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/97/4183997_image2_1.jpg",
      "licenseCode": "Type3",
      "license": "공공누리 3유형(출처표시·변경금지)",
      "source": "한국관광공사",
@@ -425538,117 +425892,6 @@
     {
      "url": "https://tong.visitkorea.or.kr/cms/resource/78/4175778_image2_1.jpg",
      "thumb": "https://tong.visitkorea.or.kr/cms/resource/78/4175778_image2_1.jpg",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
-     "source": "한국관광공사",
-     "usable": true,
-     "rights": "AUTO_NOEDIT"
-    }
-   ]
-  },
-  {
-   "feedId": "TA-E-2933428",
-   "contentId": "2933428",
-   "contentTypeId": "15",
-   "modifiedtime": "20261120161246",
-   "name": "울산 성남동 눈꽃축제",
-   "start_date": "2026-12-24",
-   "end_date": "2026-12-27",
-   "place_name": "울산 중구 성남동 젊음의거리 일원",
-   "address": "울산광역시 중구 젊음의거리 15 (성남동) 젊음의거리 일원",
-   "region": "경남",
-   "city": "중구",
-   "hours": "14:00~20:00 *공연시간은 상황에 따라 변경할 수 있습니다",
-   "fee": "무료",
-   "organizer": "청춘문화기획단",
-   "phone": "010-4825-0560",
-   "why": "성남동 눈꽃축제는 눈을 보기 어려운 울산 원도심에서 겨울 분위기를 즐길 수 있도록 기획된 도심형 겨울 축제이다.",
-   "summary": "성남동 눈꽃축제는 눈을 보기 어려운 울산 원도심에서 겨울 분위기를 즐길 수 있도록 기획된 도심형 겨울 축제이다. 2006년에 시작해 2026년 제20회를 맞이하며, 청춘문화기획단이 주최·주관하고 울산 중구가 후원한다. 축제는 2026년 12월 24일부터 12월 27일까지 울산 중구 성남동 젊음의거리 일원에서 무료로 운영된다. 행사 기간 동안 젊음의거리를 중심으로 인공눈 연출과 트리숲이 조성되며, 눈사람 체험장과 포토존, 크리스마스 합창대회, 무대공연, 퍼레이드, 윈터 버블쇼 등 다양한 프로그램이 진행된다. 또한 먹거리마켓과 프리마켓이 함께 운영되어 방문객에게 볼거리와 즐길 거리를 제공한다.",
-   "sub": "축제",
-   "source_url": "https://ulsansnow.com",
-   "source_label": "한국관광공사 TourAPI · 행사 홈페이지",
-   "lat": 35.5535380301,
-   "lng": 129.3173082015,
-   "checkedAt": "2026-11-28",
-   "photos": [
-    {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/64/3586264_image2_1.jpg",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/64/3586264_image3_1.jpg",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
-     "source": "한국관광공사",
-     "usable": true,
-     "rights": "AUTO_NOEDIT"
-    },
-    {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/61/3586261_image2_1.jpg",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/61/3586261_image2_1.jpg",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
-     "source": "한국관광공사",
-     "usable": true,
-     "rights": "AUTO_NOEDIT"
-    },
-    {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/80/4168480_image2_1.jpg",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/80/4168480_image2_1.jpg",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
-     "source": "한국관광공사",
-     "usable": true,
-     "rights": "AUTO_NOEDIT"
-    }
-   ]
-  },
-  {
-   "feedId": "TA-E-3067459",
-   "contentId": "3067459",
-   "contentTypeId": "15",
-   "modifiedtime": "20261202162319",
-   "name": "대천겨울바다사랑축제",
-   "start_date": "2026-12-24",
-   "end_date": "2026-12-27",
-   "place_name": "보령머드테마파크, 머드광장",
-   "address": "충청남도 보령시 고잠2길 55 (신흑동) 보령머드테마파크, 머드광장",
-   "region": "충청",
-   "city": "보령시",
-   "hours": "13:00~20:00 (일 10:00~15:00)",
-   "fee": "입장료 무료(일부 프로그램 유료)",
-   "organizer": "보령시",
-   "phone": "041-930-0891",
-   "why": "‘사랑, 빛 그리고 바다’를 주제로 펼쳐지는 대천겨울바다사랑축제는 겨울밤의 대천바다를 아름다운 빛으로 물들이고, 연인과 가족이 함께 즐길 수 있는 다채로운 체험…",
-   "summary": "‘사랑, 빛 그리고 바다’를 주제로 펼쳐지는 대천겨울바다사랑축제는 겨울밤의 대천바다를 아름다운 빛으로 물들이고, 연인과 가족이 함께 즐길 수 있는 다채로운 체험과 공연 프로그램을 선보이는 보령의 대표 겨울축제이다. 야간경관조명 점등식을 시작으로 대천해수욕장 앞 머드광장 일원에서는 겨울밤의 낭만을 더하는 야간경관조명이 펼쳐지며, 크리스마스 소품 만들기, 족욕체험, 먹거리 등 다양한 체험과 즐길 거리를 제공한다. 주요 프로그램으로는 크리스마스의 설렘 속 새로운 인연을 만나는 로테이션 소개팅 ‘솔로다방’, 가족과 함께 특별한 추억을 만드는 ‘패블리투어’, 사랑하는 연인과 낭만적인 시간을 보내는 ‘러블리투어’, 어린이들을 위한 ‘키즈데이’ 등이 마련되어 있다. 여기에 겨울밤의 낭만을 화려하게 장식할 ‘로맨틱 불꽃쇼…",
-   "theme": [
-    "체험"
-   ],
-   "sub": "체험축제",
-   "source_url": "http://mudfestival.or.kr",
-   "source_label": "한국관광공사 TourAPI · 행사 홈페이지",
-   "lat": 36.3149930238,
-   "lng": 126.5134166434,
-   "checkedAt": "2026-12-04",
-   "photos": [
-    {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/66/4184066_image2_1.jpg",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/66/4184066_image3_1.jpg",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
-     "source": "한국관광공사",
-     "usable": true,
-     "rights": "AUTO_NOEDIT"
-    },
-    {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/63/4184063_image2_1.jpg",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/63/4184063_image2_1.jpg",
-     "licenseCode": "Type3",
-     "license": "공공누리 3유형(출처표시·변경금지)",
-     "source": "한국관광공사",
-     "usable": true,
-     "rights": "AUTO_NOEDIT"
-    },
-    {
-     "url": "https://tong.visitkorea.or.kr/cms/resource/37/4184237_image2_1.jpg",
-     "thumb": "https://tong.visitkorea.or.kr/cms/resource/37/4184237_image2_1.jpg",
      "licenseCode": "Type3",
      "license": "공공누리 3유형(출처표시·변경금지)",
      "source": "한국관광공사",
