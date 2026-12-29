@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: 단위 시험
-        run: python -m unittest collector.test_collector collector.test_durunubi collector.test_culture
+        run: python -m unittest collector.test_collector collector.test_durunubi collector.test_culture collector.test_festival_std
       - name: 수집
         timeout-minutes: 50     # 코드 안의 시간 한도(40분)가 먼저 작동 — 이건 최후의 안전장치
         env:
@@ -69,6 +69,22 @@ jobs:
           CULTURE_KEY: ${{ secrets.CULTURE_KEY }}
           TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
         run: python -m collector.culture --probe
+      - name: 전국문화축제표준데이터 수집(행사 보충)
+        timeout-minutes: 10
+        continue-on-error: true   # 실패해도 다른 수집·저장에는 영향 없음 · 키가 없으면 건너뜀
+        env:
+          FESTIVAL_KEY: ${{ secrets.FESTIVAL_KEY }}
+          CULTURE_KEY: ${{ secrets.CULTURE_KEY }}
+          TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
+        run: python -m collector.festival_std --out feed
+      - name: 축제 표준데이터 응답 확인(직접 실행했을 때만)
+        if: github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        env:
+          FESTIVAL_KEY: ${{ secrets.FESTIVAL_KEY }}
+          CULTURE_KEY: ${{ secrets.CULTURE_KEY }}
+          TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
+        run: python -m collector.festival_std --probe
       - name: 피드 1차 저장(핵심 수집 결과 — 뒤 단계가 취소돼도 남김)
         run: |
           git config user.name  "gungri-collector"
