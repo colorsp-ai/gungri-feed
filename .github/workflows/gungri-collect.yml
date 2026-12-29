@@ -2,6 +2,7 @@ name: 궁리 자동 수집 (TourAPI)
 on:
   schedule:
     - cron: '10 20 * * *'   # 매일 05:10 (한국시간)
+    - cron: '10 8 * * *'    # 매일 17:10 (한국시간) — 하루 2회로 밀린 항목을 더 빨리 처리
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -11,7 +12,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 75   # 수집 25분 + 일자리 2분 + 길 5분 + AI 키워드 최대 20분 + 저장 여유
+    timeout-minutes: 100   # 수집 25분 + 일자리 2분 + 길 5분 + AI 키워드 최대 20분 + 저장 여유
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,9 +21,9 @@ jobs:
         with:
           python-version: '3.11'
       - name: 단위 시험
-        run: python -m unittest collector.test_collector collector.test_durunubi
+        run: python -m unittest collector.test_collector collector.test_durunubi collector.test_culture
       - name: 수집
-        timeout-minutes: 35     # 코드 안의 시간 한도(25분)가 먼저 작동 — 이건 최후의 안전장치
+        timeout-minutes: 50     # 코드 안의 시간 한도(40분)가 먼저 작동 — 이건 최후의 안전장치
         env:
           TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
         run: python -m collector.run --out feed
@@ -54,6 +55,20 @@ jobs:
         env:
           DURUNUBI_KEY: ${{ secrets.DURUNUBI_KEY }}
         run: python -m collector.durunubi --out feed
+      - name: 문화포털 공연·전시 수집(행사 보충)
+        timeout-minutes: 10
+        continue-on-error: true   # 실패해도 다른 수집·저장에는 영향 없음 · 키가 없으면 건너뜀
+        env:
+          CULTURE_KEY: ${{ secrets.CULTURE_KEY }}
+          TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
+        run: python -m collector.culture --out feed
+      - name: 문화포털 응답 확인(직접 실행했을 때만)
+        if: github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        env:
+          CULTURE_KEY: ${{ secrets.CULTURE_KEY }}
+          TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
+        run: python -m collector.culture --probe
       - name: 피드 1차 저장(핵심 수집 결과 — 뒤 단계가 취소돼도 남김)
         run: |
           git config user.name  "gungri-collector"
