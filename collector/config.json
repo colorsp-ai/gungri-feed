@@ -1,10 +1,10 @@
 {
   "_설명": "궁리 자동 수집기 설정. 값만 바꾸면 되고 코드는 고치지 않아도 됩니다.",
   "mobileApp": "GUNGRI",
-  "dailyCallBudget": 900,
-  "maxDetailsPerRun": 200,
-  "listSeconds": 780,
-  "maxSeconds": 1500,
+  "dailyCallBudget": 480,
+  "maxDetailsPerRun": 300,
+  "listSeconds": 600,
+  "maxSeconds": 2400,
   "listPagesPerQuery": 3,
   "numOfRows": 100,
   "regions": [
@@ -244,6 +244,31 @@
   ],
   "nameQueriesPerList": {
     "mountain100": 10,
-    "citytour": 30
+    "citytour": 20
+  },
+  "culture": {
+    "_설명": "문화포털 공연·전시(행사 보충). 서울은 seoulNear 구만, 경기·인천은 전부. maxSpanDays 초과(상설)는 제외",
+    "keepRegions": [
+      "경기",
+      "서울",
+      "인천"
+    ],
+    "seoulNear": [
+      "광진구",
+      "성동구",
+      "중랑구",
+      "동대문구",
+      "노원구",
+      "도봉구",
+      "강북구",
+      "성북구",
+      "강동구",
+      "송파구",
+      "종로구",
+      "중구"
+    ],
+    "daysAhead": 60,
+    "maxSpanDays": 120,
+    "excludeRealm": []
   }
 }

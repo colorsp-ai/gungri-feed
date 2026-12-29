@@ -1,0 +1,6 @@
+<response><header><resultCode>00</resultCode><resultMsg>NORMAL SERVICE.</resultMsg></header><body><totalCount>4</totalCount><items>
+<item><seq>1001</seq><title>구리 겨울 음악회</title><startDate>20260105</startDate><endDate>20260106</endDate><place>구리아트홀</place><realmName>음악</realmName><area>경기</area><sigungu>구리시</sigungu><price>무료</price><gpsX>127.13</gpsX><gpsY>37.60</gpsY></item>
+<item><seq>1002</seq><title>남양주 사진전</title><startDate>20260101</startDate><endDate>20260131</endDate><place>남양주시립박물관</place><realmName>전시</realmName><area>경기</area><sigungu>남양주시</sigungu></item>
+<item><seq>1003</seq><title>부산 뮤지컬</title><startDate>20260101</startDate><endDate>20260131</endDate><place>부산극장</place><realmName>연극</realmName><area>부산</area><sigungu>해운대구</sigungu></item>
+<item><seq>1004</seq><title>상설 전시</title><startDate>20200101</startDate><endDate>20301231</endDate><place>박물관</place><realmName>전시</realmName><area>경기</area><sigungu>구리시</sigungu></item>
+</items></body></response>

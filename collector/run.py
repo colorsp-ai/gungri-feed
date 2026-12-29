@@ -222,26 +222,32 @@ def collect(api, cfg, state, today, max_details, log):
             cur[ln] = (pos + (done_k if done_k else 0)) % len(its)
     kw_hits.sort(key=lambda x: x[4])  # 지방(False) 먼저
     # 2) 행사 (오늘 이후 시작 또는 진행 중)
-    start = (today - datetime.timedelta(days=30)).strftime('%Y%m%d')
+    start = (today - datetime.timedelta(days=cfg.get('festivalDaysBack', 90))).strftime('%Y%m%d')
     horizon = (today + datetime.timedelta(days=cfg['festivalDaysAhead'])).strftime('%Y%m%d')
-    for page in range(1, cfg['listPagesPerQuery'] * 3 + 1):
-        try:
-            r = api.festivals(start, page=page, rows=cfg['numOfRows'])
-            okq += 1
-        except TourAPIError as e:
-            log.append(f'행사 목록 건너뜀: {e}'); badq += 1; break
-        for it in r['items']:
-            cid, mt = str(it.get('contentid')), str(it.get('modifiedtime') or '')
-            end = str(it.get('eventenddate') or '99999999'); st = str(it.get('eventstartdate') or '0')
-            if end < today.strftime('%Y%m%d') or st > horizon or excluded(mapping.clean(it.get('title')), cfg) or is_excluded_id('EVENT', cid, cfg):
-                continue
-            lab = mapping.region_of(it)
-            if lab and lab not in region_labels(cfg):
-                continue  # 설정한 권역 밖 행사는 받지 않음
-            if seen.get(cid) != mt:
-                events.append(('EVENT', cid, '15', mt))
-        if page * cfg['numOfRows'] >= r['total']:
-            break
+    ev_seen = set()
+    # 수도권(구리·남양주 가까운 곳)은 권역을 지정해 따로 먼저 받는다 — 전국 목록만 받으면 9쪽에서 잘려 빠지는 행사가 생김
+    for ev_reg in list(cfg.get('eventRegions', ['41', '11', '28'])) + [None]:
+        for page in range(1, (cfg['listPagesPerQuery'] * 3 if ev_reg is None else cfg['listPagesPerQuery']) + 1):
+            try:
+                r = api.festivals(start, page=page, rows=cfg['numOfRows'], ldong_regn=ev_reg)
+                okq += 1
+            except TourAPIError as e:
+                log.append(f'행사 목록 건너뜀({ev_reg or "전국"}): {e}'); badq += 1; break
+            for it in r['items']:
+                cid, mt = str(it.get('contentid')), str(it.get('modifiedtime') or '')
+                if cid in ev_seen:
+                    continue
+                end = str(it.get('eventenddate') or '99999999'); st = str(it.get('eventstartdate') or '0')
+                if end < today.strftime('%Y%m%d') or st > horizon or excluded(mapping.clean(it.get('title')), cfg) or is_excluded_id('EVENT', cid, cfg):
+                    continue
+                lab = mapping.region_of(it)
+                if lab and lab not in region_labels(cfg):
+                    continue  # 설정한 권역 밖 행사는 받지 않음
+                ev_seen.add(cid)
+                if seen.get(cid) != mt:
+                    events.append(('EVENT', cid, '15', mt))
+            if page * cfg['numOfRows'] >= r['total']:
+                break
     # 순서: 행사 먼저(기간이 있어 늦으면 쓸모없음) → 장소는 권역·유형을 번갈아(한 권역만 몰리지 않게)
     if okq == 0 and badq:
         raise TourAPIError('목록 조회가 모두 실패했습니다(TourAPI 서버가 응답하지 않음). 잠시 뒤 다시 실행해 주세요')
