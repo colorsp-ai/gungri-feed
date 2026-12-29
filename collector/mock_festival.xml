@@ -1,0 +1,6 @@
+<response><header><resultCode>00</resultCode><resultMsg>NORMAL SERVICE.</resultMsg></header><body><items>
+<item><fstvlNm>구리 한강 해맞이 축제</fstvlNm><opar>구리한강시민공원</opar><fstvlStartDate>2027-01-01</fstvlStartDate><fstvlEndDate>2027-01-01</fstvlEndDate><fstvlCo>새해 첫 해를 함께 맞이합니다. 먹거리 장터도 열립니다.</fstvlCo><mnnstNm>구리시</mnnstNm><phoneNumber>031-000-0000</phoneNumber><homepageUrl>https://www.guri.go.kr</homepageUrl><rdnmadr>경기도 구리시 토평동 1</rdnmadr><latitude>37.57</latitude><longitude>127.14</longitude></item>
+<item><fstvlNm>남양주 겨울 빛축제</fstvlNm><opar>다산공원</opar><fstvlStartDate>2026-12-20</fstvlStartDate><fstvlEndDate>2027-01-20</fstvlEndDate><rdnmadr>경기도 남양주시 다산동 2</rdnmadr></item>
+<item><fstvlNm>부산 불꽃축제</fstvlNm><fstvlStartDate>2027-01-02</fstvlStartDate><fstvlEndDate>2027-01-02</fstvlEndDate><rdnmadr>부산광역시 수영구 1</rdnmadr></item>
+<item><fstvlNm>작년 축제</fstvlNm><fstvlStartDate>2025-10-01</fstvlStartDate><fstvlEndDate>2025-10-03</fstvlEndDate><rdnmadr>경기도 구리시 1</rdnmadr></item>
+</items></body></response>

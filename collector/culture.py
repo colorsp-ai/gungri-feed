@@ -132,7 +132,7 @@ def collect(c, key, today, fetcher=fetch):
             reg = keep(it, c, today)
             if reg and mapping.clean(pick(it, 'title')):
                 out.append(record(it, reg, today.isoformat()))
-        if not items or (total is not None and page * c['rows'] >= total):
+        if not items or len(items) < c['rows'] or (total is not None and page * c['rows'] >= total):
             break
     return out, total_seen
 
